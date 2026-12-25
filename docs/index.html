@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hanzi Studio — Calm Mandarin &amp; Calligraphy Practice</title>
+    <meta
+      name="description"
+      content="An offline-first Mandarin Chinese learning app built with Tauri, React, and Rust. Tone-colored pinyin, SM-2 spaced repetition, real stroke-order tracing, and over-the-air lesson packs."
+    />
+    <meta property="og:title" content="Hanzi Studio — Calm Mandarin &amp; Calligraphy Practice" />
+    <meta
+      property="og:description"
+      content="Offline-first HSK 1 Mandarin app with real stroke-order tracing, SM-2 review, and zero-reinstall lesson packs."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C23B2B'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36' font-family='sans-serif' font-weight='700' fill='%23FFFDF9'%3E%E6%B1%89%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#top" class="brand" aria-label="Hanzi Studio home">
+          <span class="seal" aria-hidden="true">汉</span>
+          <span class="brand-text">
+            <strong>Hanzi Studio</strong>
+            <span class="brand-sub">HSK 1 · Mandarin Atelier</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="#pillars">Method</a>
+          <a href="#updates">Lesson Packs</a>
+          <a href="#curriculum">Curriculum</a>
+          <a href="#download" class="nav-cta">Download</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Open-source desktop &amp; mobile Mandarin app</p>
+            <h1>
+              <strong>Learn Chinese.</strong>
+              <span class="serif-lead">Calmly, one stroke at a time.</span>
+            </h1>
+            <p class="hero-desc">
+              No noisy streaks or ad-heavy gimmicks. Hanzi Studio pairs tone-colored pinyin,
+              SM-2 spaced repetition, and real stroke-order tracing on warm rice paper — with
+              local SQLite storage and over-the-air lesson packs.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#download" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Download App
+              </a>
+              <a
+                href="https://github.com/99S7CK1GC/hanzi-studio"
+                class="btn btn-secondary"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                </svg>
+                View Source
+              </a>
+            </div>
+
+            <dl class="hero-facts">
+              <div>
+                <dt>Units</dt>
+                <dd id="fact-units">10</dd>
+              </div>
+              <div>
+                <dt>Vocabulary</dt>
+                <dd id="fact-items">60 words</dd>
+              </div>
+              <div>
+                <dt>Stroke templates</dt>
+                <dd id="fact-strokes">24 chars</dd>
+              </div>
+              <div>
+                <dt>Storage</dt>
+                <dd>Offline SQLite</dd>
+              </div>
+            </dl>
+          </div>
+
+          <aside class="studio-card" aria-label="Interactive calligraphy practice">
+            <div class="studio-head">
+              <div>
+                <p class="studio-kicker">Interactive Tianzige · Try tracing</p>
+                <div class="studio-meta">
+                  <span id="demo-char" class="studio-char">书</span>
+                  <div>
+                    <strong id="demo-pinyin">shū</strong>
+                    <span id="demo-meaning" class="muted">book · 4 strokes</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="studio-controls">
+                <button type="button" id="btn-animate" class="chip-btn">Animate</button>
+                <button type="button" id="btn-clear" class="chip-btn">Clear</button>
+              </div>
+            </div>
+
+            <div class="tianzige-frame">
+              <svg
+                id="tianzige-svg"
+                viewBox="0 0 1000 1000"
+                role="img"
+                aria-label="Interactive Mandarin stroke order canvas"
+              >
+                <rect x="16" y="16" width="968" height="968" rx="40" class="grid-border" />
+                <line x1="500" y1="24" x2="500" y2="976" class="grid-axis" />
+                <line x1="24" y1="500" x2="976" y2="500" class="grid-axis" />
+                <line x1="36" y1="36" x2="964" y2="964" class="grid-diag" />
+                <line x1="964" y1="36" x2="36" y2="964" class="grid-diag" />
+                <g id="ghost-layer"></g>
+                <g id="demo-layer"></g>
+                <g id="draw-layer"></g>
+              </svg>
+            </div>
+
+            <div class="char-picker" id="char-picker" role="tablist" aria-label="Choose character to trace"></div>
+            <p class="studio-note">
+              Trace directly over the faint guides with mouse or touch. Stroke medians sourced from
+              <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noreferrer">Make Me a Hanzi</a>.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="pillars" class="band band-paper">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">How it works</p>
+            <h2>Built for retention, not noise.</h2>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar">
+              <span class="pillar-num">01</span>
+              <h3>Tone-Colored Pinyin</h3>
+              <p>
+                Every syllable carries a consistent visual tone anchor so your eyes learn melody
+                alongside meaning from your very first greeting.
+              </p>
+              <div class="tone-row" aria-label="Five Mandarin tones">
+                <span class="tone-pill t1">1st mā</span>
+                <span class="tone-pill t2">2nd má</span>
+                <span class="tone-pill t3">3rd mǎ</span>
+                <span class="tone-pill t4">4th mà</span>
+                <span class="tone-pill t5">5th ma</span>
+              </div>
+            </article>
+
+            <article class="pillar">
+              <span class="pillar-num">02</span>
+              <h3>SM-2 Spaced Repetition</h3>
+              <p>
+                Reviews schedule automatically inside a local SQLite database. Rate cards Again,
+                Hard, Good, or Easy — progress stays on your device, even completely offline.
+              </p>
+              <p class="pillar-caption">Local DB · zero account required · daily XP goal</p>
+            </article>
+
+            <article class="pillar">
+              <span class="pillar-num">03</span>
+              <h3>Guided Stroke Validation</h3>
+              <p>
+                Every writing character ships with arc-length-resampled stroke paths evaluated in
+                Rust. Watch the animated stroke order, then draw it yourself.
+              </p>
+              <p class="pillar-caption">Rust backend · 0..1000 Tianzige coordinate space</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="updates" class="band">
+        <div class="container">
+          <div class="updates-grid">
+            <div>
+              <p class="eyebrow">Over-the-air lesson packs</p>
+              <h2>New units without reinstalling the app.</h2>
+              <p class="section-lead">
+                The baseline HSK 1 deck ships inside the binary. Future batches arrive as small
+                signed-by-hash JSON packs verified against SHA-256 and merged live into the app.
+              </p>
+              <div class="manifest-pill" id="manifest-status">
+                <span>Latest pack: <strong>hsk1_pack2 v1.0.0</strong> (Units 5–10)</span>
+              </div>
+            </div>
+
+            <ol class="ota-steps">
+              <li>
+                <span class="step-index">1</span>
+                <div>
+                  <h3>Fetch <code>manifest.json</code></h3>
+                  <p>Checks GitHub for new or revised pack versions with zero login required.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-index">2</span>
+                <div>
+                  <h3>Verify SHA-256 &amp; schema</h3>
+                  <p>The Rust backend checks the digest, validates tones &amp; strokes, and writes atomically.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-index">3</span>
+                <div>
+                  <h3>Upsert &amp; reload live</h3>
+                  <p>New units appear immediately across Learn, Review, Write, and Daily Challenge.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="curriculum" class="band band-paper">
+        <div class="container">
+          <div class="section-head curriculum-head">
+            <div>
+              <p class="eyebrow">Curriculum</p>
+              <h2>Units 1–10 ready out of the box.</h2>
+              <p class="section-sub">
+                4 baseline units embedded inside the app, plus 6 more delivered via Pack 2.
+              </p>
+            </div>
+            <div class="filter-group" role="tablist" aria-label="Filter units">
+              <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All (10)</button>
+              <button type="button" class="filter-btn" data-filter="Baseline" role="tab" aria-selected="false">Baseline (4)</button>
+              <button type="button" class="filter-btn" data-filter="Pack 2" role="tab" aria-selected="false">Pack 2 (6)</button>
+            </div>
+          </div>
+
+          <div class="units-grid" id="units-grid"></div>
+        </div>
+      </section>
+
+      <section id="download" class="band">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Get Hanzi Studio</p>
+            <h2>Download or build from source.</h2>
+          </div>
+
+          <div class="download-grid">
+            <article class="dl-card dl-card-primary">
+              <div class="dl-head">
+                <h3>Release Installers</h3>
+                <span class="badge">v0.1.0</span>
+              </div>
+              <p class="muted">
+                Grab prebuilt packages from GitHub Releases as they are published. Once installed,
+                open <strong>Progress → Check for Lesson Updates</strong> to pull Pack 2 and future units.
+              </p>
+              <div class="dl-actions">
+                <a
+                  href="https://github.com/99S7CK1GC/hanzi-studio/releases/latest"
+                  class="btn btn-primary"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open GitHub Releases
+                </a>
+                <a
+                  href="https://github.com/99S7CK1GC/hanzi-studio/releases"
+                  class="btn btn-secondary"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  All Releases
+                </a>
+              </div>
+              <p class="dl-note">
+                Prebuilt binaries appear here after the first release tag is published. Until then, build locally from source.
+              </p>
+            </article>
+
+            <article class="dl-card">
+              <div class="dl-head">
+                <h3>Build from Source</h3>
+                <span class="badge badge-muted">Tauri v2 · Rust</span>
+              </div>
+              <p class="muted">
+                Runs on Linux, macOS, Windows, and Android via Tauri v2 with React 19 and bundled SQLite.
+              </p>
+              <pre class="code-box"><code id="build-cmd">git clone https://github.com/99S7CK1GC/hanzi-studio.git
+cd hanzi-studio
+npm install
+npm run tauri build</code></pre>
+              <button type="button" id="btn-copy-cmd" class="chip-btn">Copy commands</button>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="seal seal-sm" aria-hidden="true">汉</span>
+          <div>
+            <strong>Hanzi Studio</strong>
+            <p>Offline-first Mandarin Chinese learning with real calligraphy feedback.</p>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a href="https://github.com/99S7CK1GC/hanzi-studio" target="_blank" rel="noreferrer">GitHub Repo</a>
+          <a href="https://raw.githubusercontent.com/99S7CK1GC/hanzi-studio/main/content/manifest.json" target="_blank" rel="noreferrer">manifest.json</a>
+          <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noreferrer">Stroke data</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./site-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
