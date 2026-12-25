@@ -7,13 +7,17 @@ import {
   ChevronRight,
   Eye,
   EyeOff,
+  Layers,
   Minus,
   Plus,
+  RotateCcw,
+  Shuffle,
   Volume2,
   X,
 } from "lucide-react";
 import { speakMandarin, stopSpeaking } from "../audio";
 import { AudioButton, Badge, ProgressBar } from "../components/ui";
+import { getStoryCover } from "../lib/artwork";
 import type { UserSettings } from "../types";
 
 interface StoryCatalogEntry {
@@ -117,6 +121,10 @@ export function StoriesView({ settings }: StoriesViewProps) {
   const [selectedWord, setSelectedWord] = useState<string | null>(null);
   const [speakingIdx, setSpeakingIdx] = useState<number | null>(null);
   const [progress, setProgress] = useState<StoryProgressMap>(() => loadProgress());
+  const [flashcardsOpen, setFlashcardsOpen] = useState(false);
+  const [cardIdx, setCardIdx] = useState(0);
+  const [cardFlipped, setCardFlipped] = useState(false);
+  const [shuffleSeed, setShuffleSeed] = useState(0);
 
   useEffect(() => {
     let alive = true;
@@ -147,10 +155,13 @@ export function StoriesView({ settings }: StoriesViewProps) {
     };
   }, []);
 
-  const openBook = async (entry: StoryCatalogEntry) => {
+  const openBook = async (entry: StoryCatalogEntry, openCards = false) => {
     setBookLoading(true);
     setError(null);
     setSelectedWord(null);
+    setFlashcardsOpen(openCards);
+    setCardIdx(0);
+    setCardFlipped(false);
     stopSpeaking();
     try {
       const res = await fetch(entry.file);
@@ -177,6 +188,8 @@ export function StoriesView({ settings }: StoriesViewProps) {
     setChapterIdx(clamped);
     setSelectedWord(null);
     setSpeakingIdx(null);
+    setCardIdx(0);
+    setCardFlipped(false);
     stopSpeaking();
     setProgress((prev) => {
       const cur = prev[activeBook.id] ?? { read: [], lastChapter: 0 };
@@ -228,6 +241,32 @@ export function StoriesView({ settings }: StoriesViewProps) {
     return dict[selectedWord] ?? null;
   }, [selectedWord, dict]);
 
+  const chapterFlashcards = useMemo(() => {
+    if (!activeBook) return [];
+    const ch = activeBook.chapters[chapterIdx];
+    if (!ch) return [];
+    const freq = new Map<string, number>();
+    for (const para of ch.paragraphs) {
+      for (const tok of para.tokens) {
+        if (!tok || PUNCT_RE.test(tok) || !dict[tok]) continue;
+        freq.set(tok, (freq.get(tok) ?? 0) + 1);
+      }
+    }
+    const list = Array.from(freq.entries())
+      .map(([word, count]) => ({ word, count, entry: dict[word] }))
+      .sort((a, b) => (b.word.length !== a.word.length ? b.word.length - a.word.length : b.count - a.count))
+      .slice(0, 12);
+    if (shuffleSeed > 0) {
+      let s = shuffleSeed;
+      for (let i = list.length - 1; i > 0; i--) {
+        s = (s * 1103515245 + 12345) & 0x7fffffff;
+        const j = s % (i + 1);
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+    }
+    return list;
+  }, [activeBook, chapterIdx, dict, shuffleSeed]);
+
   if (loading) {
     return (
       <div className="hs-card" style={{ padding: 32, textAlign: "center" }}>
@@ -254,6 +293,8 @@ export function StoriesView({ settings }: StoriesViewProps) {
     const chapter = activeBook.chapters[chapterIdx];
     const readList = progress[activeBook.id]?.read ?? [];
     const isRead = readList.includes(chapter.index);
+    const coverSrc = getStoryCover(activeBook.id);
+    const currentCard = chapterFlashcards[cardIdx] ?? null;
 
     return (
       <div className="story-reader">
@@ -265,6 +306,7 @@ export function StoriesView({ settings }: StoriesViewProps) {
               stopSpeaking();
               setSpeakingIdx(null);
               setSelectedWord(null);
+              setFlashcardsOpen(false);
               setActiveBook(null);
             }}
           >
@@ -323,10 +365,134 @@ export function StoriesView({ settings }: StoriesViewProps) {
               {showEn ? <Eye size={14} /> : <EyeOff size={14} />}
               <span>EN</span>
             </button>
+            <button
+              type="button"
+              className={`story-tool-btn ${flashcardsOpen ? "story-tool-btn--active" : ""}`}
+              onClick={() => {
+                setFlashcardsOpen((v) => !v);
+                setCardFlipped(false);
+              }}
+              aria-label="Toggle chapter flashcards"
+              title="Chapter picture flashcards"
+            >
+              <Layers size={14} />
+              <span>Cards</span>
+            </button>
           </div>
         </div>
 
+        {flashcardsOpen && currentCard && (
+          <section className="hs-card story-flashcard-panel" aria-label="Chapter scene flashcards">
+            <div className="story-flashcard-head">
+              <div>
+                <div className="hs-eyebrow">Chapter {chapter.index} Flashcards</div>
+                <h3>
+                  {cardIdx + 1} / {chapterFlashcards.length} key words
+                </h3>
+              </div>
+              <div style={{ display: "flex", gap: 6 }}>
+                <button
+                  type="button"
+                  className="story-tool-btn"
+                  onClick={() => {
+                    setShuffleSeed((s) => s + 1);
+                    setCardIdx(0);
+                    setCardFlipped(false);
+                  }}
+                  title="Shuffle flashcards"
+                >
+                  <Shuffle size={14} />
+                </button>
+                <button
+                  type="button"
+                  className="story-tool-btn"
+                  onClick={() => setCardFlipped(false)}
+                  title="Reset card"
+                >
+                  <RotateCcw size={14} />
+                </button>
+                <button
+                  type="button"
+                  className="story-tool-btn"
+                  onClick={() => setFlashcardsOpen(false)}
+                  aria-label="Close flashcards"
+                >
+                  <X size={15} />
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className={`story-flashcard ${cardFlipped ? "story-flashcard--flipped" : ""}`}
+              onClick={() => {
+                const next = !cardFlipped;
+                setCardFlipped(next);
+                if (next) void speakMandarin(currentCard.word, settings.audio_rate);
+              }}
+            >
+              {coverSrc && (
+                <div className="story-flashcard-art" aria-hidden="true">
+                  <img src={coverSrc} alt="" />
+                  <span className="story-flashcard-art-tag">{activeBook.title_en}</span>
+                </div>
+              )}
+              <div className="story-flashcard-face">
+                <span className="zh story-flashcard-zh">{currentCard.word}</span>
+                {cardFlipped ? (
+                  <div className="story-flashcard-back">
+                    <span className="story-flashcard-py">{currentCard.entry.p}</span>
+                    <span className="story-flashcard-def">{currentCard.entry.d}</span>
+                    {currentCard.entry.l && <Badge tone="info">{currentCard.entry.l}</Badge>}
+                  </div>
+                ) : (
+                  <span className="story-flashcard-hint muted">Tap card to reveal pinyin &amp; meaning</span>
+                )}
+              </div>
+            </button>
+
+            <div className="story-flashcard-nav">
+              <button
+                type="button"
+                className="hs-btn hs-btn--secondary hs-btn--sm"
+                onClick={() => {
+                  setCardIdx((i) => (i - 1 + chapterFlashcards.length) % chapterFlashcards.length);
+                  setCardFlipped(false);
+                }}
+              >
+                <ChevronLeft size={15} /> Prev
+              </button>
+              <AudioButton
+                compact
+                label={`Pronounce ${currentCard.word}`}
+                onClick={() => void speakMandarin(currentCard.word, settings.audio_rate)}
+              />
+              <button
+                type="button"
+                className="hs-btn hs-btn--secondary hs-btn--sm"
+                onClick={() => {
+                  setCardIdx((i) => (i + 1) % chapterFlashcards.length);
+                  setCardFlipped(false);
+                }}
+              >
+                Next <ChevronRight size={15} />
+              </button>
+            </div>
+          </section>
+        )}
+
         <article className="story-page hs-card">
+          {coverSrc && (
+            <div className="story-reader-banner" aria-hidden="true">
+              <img
+                src={coverSrc}
+                alt=""
+                onError={(e) => {
+                  (e.currentTarget.parentElement as HTMLElement | null)?.remove();
+                }}
+              />
+            </div>
+          )}
           <header className="story-chapter-head">
             <div className="story-chapter-meta">
               <Badge tone="accent">{activeBook.level}</Badge>
@@ -479,11 +645,25 @@ export function StoriesView({ settings }: StoriesViewProps) {
           const saved = progress[book.id];
           const readCount = saved?.read?.length ?? 0;
           const nextCh = saved && saved.lastChapter > 0 ? saved.lastChapter + 1 : 1;
+          const coverSrc = getStoryCover(book.id);
           return (
             <article key={book.id} className="story-card hs-card">
-              <div className="story-card-cover" aria-hidden="true">
-                <span className="zh story-card-cover-zh">{book.title_zh}</span>
-                <span className="story-card-cover-lvl">{book.level}</span>
+              <div className={`story-card-cover ${coverSrc ? "story-card-cover--art" : ""}`}>
+                {coverSrc && (
+                  <img
+                    src={coverSrc}
+                    alt={`${book.title_en} cover illustration`}
+                    className="story-card-cover-img"
+                    loading="eager"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                  />
+                )}
+                <div className="story-card-cover-overlay">
+                  <span className="zh story-card-cover-zh">{book.title_zh}</span>
+                  <span className="story-card-cover-lvl">{book.level}</span>
+                </div>
               </div>
 
               <div className="story-card-body">
@@ -521,19 +701,29 @@ export function StoriesView({ settings }: StoriesViewProps) {
                 </div>
 
                 <div className="story-card-foot">
-                  <button
-                    type="button"
-                    className="hs-btn hs-btn--primary"
-                    disabled={bookLoading}
-                    onClick={() => void openBook(book)}
-                  >
-                    <BookOpen size={16} />
-                    {bookLoading
-                      ? "Opening…"
-                      : readCount > 0 || (saved?.lastChapter ?? 0) > 0
-                        ? `Continue Ch. ${nextCh}`
-                        : "Start Reading"}
-                  </button>
+                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                    <button
+                      type="button"
+                      className="hs-btn hs-btn--primary"
+                      disabled={bookLoading}
+                      onClick={() => void openBook(book, false)}
+                    >
+                      <BookOpen size={16} />
+                      {bookLoading
+                        ? "Opening…"
+                        : readCount > 0 || (saved?.lastChapter ?? 0) > 0
+                          ? `Continue Ch. ${nextCh}`
+                          : "Start Reading"}
+                    </button>
+                    <button
+                      type="button"
+                      className="hs-btn hs-btn--secondary"
+                      disabled={bookLoading}
+                      onClick={() => void openBook(book, true)}
+                    >
+                      <Layers size={15} /> Flashcards
+                    </button>
+                  </div>
                   <span className="muted" style={{ fontSize: 12 }}>
                     {book.source_name}
                   </span>

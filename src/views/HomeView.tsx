@@ -14,6 +14,7 @@ import {
 import { speakMandarin } from "../audio";
 import { ToneHanzi, TonePinyin } from "../components/ToneText";
 import { AudioButton, Badge, ProgressBar, ProgressRing } from "../components/ui";
+import { getUnitImage, getUnitMotif } from "../lib/artwork";
 import type {
   ActiveLessonRequest,
   AnalyticsSnapshot,
@@ -183,64 +184,81 @@ export function HomeView({
       <div className="home-grid">
         <div className="home-main">
           {nextUnit && (
-            <section className="home-hero">
-              <span className="home-hero-watermark" aria-hidden="true">
-                学
-              </span>
-              <div className="home-hero-top">
-                <Badge tone={completedUnitSet.has(nextUnit.id) ? "ok" : "accent"}>
-                  {completedUnitSet.has(nextUnit.id)
-                    ? `Unit ${nextUnit.id} Complete · Review`
-                    : `Next Up · Unit ${nextUnit.id}`}
-                </Badge>
-                <span className="muted" style={{ fontSize: 13, fontWeight: 600 }}>
-                  ~{nextSublesson?.est_minutes ?? nextUnit.est_minutes ?? 8} min
-                </span>
-              </div>
-
-              <div>
-                <h2 className="home-hero-title">
-                  {cleanTitle(nextUnit.title)}
-                  {nextSublesson ? ` — ${nextSublesson.title}` : ""}
-                </h2>
-                <p className="home-hero-desc">
-                  {nextUnit.subtitle}
-                  {nextUnit.outcome ? ` · ${nextUnit.outcome}` : ""}
-                </p>
-              </div>
-
-              <div className="home-hero-progress">
-                <div className="home-hero-progress-meta">
-                  <span>
-                    Unit progress: {unitDoneCount} / {nextUnitLessons.length} lessons
+            <section className="home-hero home-hero--illustrated">
+              <div className="home-hero-content">
+                <div className="home-hero-top">
+                  <Badge tone={completedUnitSet.has(nextUnit.id) ? "ok" : "accent"}>
+                    {completedUnitSet.has(nextUnit.id)
+                      ? `Unit ${nextUnit.id} Complete · Review`
+                      : `Next Up · Unit ${nextUnit.id}`}
+                  </Badge>
+                  <span className="muted" style={{ fontSize: 13, fontWeight: 600 }}>
+                    ~{nextSublesson?.est_minutes ?? nextUnit.est_minutes ?? 8} min
                   </span>
-                  <span>{nextUnitItems.length} words</span>
                 </div>
-                <ProgressBar
-                  value={unitDoneCount}
-                  max={Math.max(1, nextUnitLessons.length)}
-                  tone="accent"
-                  size="md"
-                  label="Current unit progress"
-                />
-              </div>
 
-              <div className="home-hero-actions">
-                <button
-                  type="button"
-                  className="hs-btn hs-btn--primary hs-btn--lg"
-                  onClick={handleContinue}
-                >
-                  <Play size={16} fill="currentColor" />
-                  Continue Learning
-                </button>
-                <button
-                  type="button"
-                  className="hs-btn hs-btn--secondary hs-btn--lg"
-                  onClick={() => onNavigate("path", nextUnit.id)}
-                >
-                  Open Unit Plan
-                </button>
+                <div>
+                  <h2 className="home-hero-title">
+                    {cleanTitle(nextUnit.title)}
+                    {nextSublesson ? ` — ${nextSublesson.title}` : ""}
+                  </h2>
+                  <p className="home-hero-desc">
+                    {nextUnit.subtitle}
+                    {nextUnit.outcome ? ` · ${nextUnit.outcome}` : ""}
+                  </p>
+                </div>
+
+                <div className="home-hero-progress">
+                  <div className="home-hero-progress-meta">
+                    <span>
+                      Unit progress: {unitDoneCount} / {nextUnitLessons.length} lessons
+                    </span>
+                    <span>{nextUnitItems.length} words</span>
+                  </div>
+                  <ProgressBar
+                    value={unitDoneCount}
+                    max={Math.max(1, nextUnitLessons.length)}
+                    tone="accent"
+                    size="md"
+                    label="Current unit progress"
+                  />
+                </div>
+
+                <div className="home-hero-actions">
+                  <button
+                    type="button"
+                    className="hs-btn hs-btn--primary hs-btn--lg"
+                    onClick={handleContinue}
+                  >
+                    <Play size={16} fill="currentColor" />
+                    Continue Learning
+                  </button>
+                  <button
+                    type="button"
+                    className="hs-btn hs-btn--secondary hs-btn--lg"
+                    onClick={() => onNavigate("path", nextUnit.id)}
+                  >
+                    Open Unit Plan
+                  </button>
+                </div>
+              </div>
+              <div className="home-hero-art" aria-hidden="true">
+                {getUnitImage(nextUnit.id) ? (
+                  <img
+                    src={getUnitImage(nextUnit.id)!}
+                    alt=""
+                    loading="eager"
+                    onError={(e) => {
+                      e.currentTarget.style.display = "none";
+                    }}
+                  />
+                ) : (
+                  <div
+                    className={`unit-motif-plate unit-motif-plate--${getUnitMotif(nextUnit.id).tone} unit-motif-plate--banner`}
+                  >
+                    <span className="zh unit-motif-zh">{getUnitMotif(nextUnit.id).hanzi}</span>
+                  </div>
+                )}
               </div>
             </section>
           )}
@@ -369,21 +387,41 @@ export function HomeView({
               {curriculum.units.slice(0, 6).map((u) => {
                 const done = completedUnitSet.has(u.id);
                 const isCurrent = !done && nextUnit?.id === u.id;
+                const imgSrc = getUnitImage(u.id);
+                const motif = getUnitMotif(u.id);
                 return (
                   <button
                     key={u.id}
                     type="button"
-                    className={`path-strip-item ${
+                    className={`path-strip-item path-strip-item--art ${
                       done ? "path-strip-item--done" : isCurrent ? "path-strip-item--current" : ""
                     }`}
                     onClick={() => onNavigate("path", u.id)}
                   >
-                    <span className="path-strip-num">
-                      <span>Unit {u.id}</span>
-                      {done && <CheckCircle2 size={14} className="ok-text" />}
-                      {isCurrent && <Badge tone="accent">Now</Badge>}
-                    </span>
-                    <span className="path-strip-title">{cleanTitle(u.title)}</span>
+                    <div className="path-strip-art" aria-hidden="true">
+                      {imgSrc ? (
+                        <img
+                          src={imgSrc}
+                          alt=""
+                          loading="lazy"
+                          onError={(e) => {
+                            e.currentTarget.style.display = "none";
+                          }}
+                        />
+                      ) : (
+                        <div className={`unit-motif-plate unit-motif-plate--${motif.tone}`}>
+                          <span className="zh unit-motif-zh">{motif.hanzi}</span>
+                        </div>
+                      )}
+                    </div>
+                    <div className="path-strip-body">
+                      <span className="path-strip-num">
+                        <span>Unit {u.id}</span>
+                        {done && <CheckCircle2 size={14} className="ok-text" />}
+                        {isCurrent && <Badge tone="accent">Now</Badge>}
+                      </span>
+                      <span className="path-strip-title">{cleanTitle(u.title)}</span>
+                    </div>
                   </button>
                 );
               })}

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { speakMandarin } from "../audio";
 import { Badge, ProgressBar } from "../components/ui";
+import { getUnitImage, getUnitMotif } from "../lib/artwork";
 import type {
   ActiveLessonRequest,
   AnalyticsSnapshot,
@@ -186,6 +187,8 @@ export function PathView({
               const score = unitScoreMap.get(unit.id);
               const lessons = unit.lesson_plan ?? [];
               const doneLessons = lessons.filter((l) => completedLessonMap.has(l.id)).length;
+              const thumbSrc = getUnitImage(unit.id);
+              const motif = getUnitMotif(unit.id);
               return (
                 <button
                   key={unit.id}
@@ -195,8 +198,27 @@ export function PathView({
                   } ${selectedUnit?.id === unit.id ? "path-node--selected" : ""}`}
                   onClick={() => setSelectedId(unit.id)}
                 >
-                  <span className="path-node-circle">
-                    {done ? <CheckCircle2 size={18} /> : unit.id}
+                  <span className="path-node-thumb">
+                    {thumbSrc ? (
+                      <img
+                        src={thumbSrc}
+                        alt=""
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
+                      />
+                    ) : (
+                      <span
+                        className={`unit-motif-plate unit-motif-plate--${motif.tone} unit-motif-plate--thumb`}
+                        aria-hidden="true"
+                      >
+                        <span className="zh unit-motif-zh">{motif.hanzi}</span>
+                      </span>
+                    )}
+                    <span className="path-node-circle">
+                      {done ? <CheckCircle2 size={14} /> : unit.id}
+                    </span>
                   </span>
                   <span className="path-node-copy">
                     <strong>{cleanTitle(unit.title)}</strong>
@@ -218,10 +240,29 @@ export function PathView({
           )}
         </div>
 
-        {selectedUnit && (
-          <aside className="hs-card path-inspector" aria-label="Unit details">
-            <div>
-              <div style={{ display: "flex", gap: 8, marginBottom: 8, flexWrap: "wrap" }}>
+        {selectedUnit && (() => {
+          const bannerSrc = getUnitImage(selectedUnit.id);
+          const selectedMotif = getUnitMotif(selectedUnit.id);
+          return (
+          <aside className="hs-card path-inspector path-inspector--illustrated" aria-label="Unit details">
+            <div className="path-inspector-banner">
+              {bannerSrc ? (
+                <img
+                  src={bannerSrc}
+                  alt={`Illustration for Unit ${selectedUnit.id}: ${cleanTitle(selectedUnit.title)}`}
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                />
+              ) : (
+                <div
+                  className={`unit-motif-plate unit-motif-plate--${selectedMotif.tone} unit-motif-plate--banner`}
+                  aria-hidden="true"
+                >
+                  <span className="zh unit-motif-zh">{selectedMotif.hanzi}</span>
+                </div>
+              )}
+              <div className="path-inspector-banner-scrim">
                 <Badge tone={completedUnitSet.has(selectedUnit.id) ? "ok" : "accent"}>
                   Unit {selectedUnit.id} · {selectedUnit.level ?? "HSK 1"}
                 </Badge>
@@ -229,6 +270,9 @@ export function PathView({
                   <Badge>~{selectedUnit.est_minutes} min</Badge>
                 )}
               </div>
+            </div>
+            <div className="path-inspector-body">
+            <div>
               <h2 className="display-font" style={{ fontSize: 27 }}>
                 {cleanTitle(selectedUnit.title)}
               </h2>
@@ -360,8 +404,10 @@ export function PathView({
             >
               <Play size={16} fill="currentColor" /> Start Full Unit Session
             </button>
+            </div>
           </aside>
-        )}
+          );
+        })()}
       </div>
     </div>
   );
