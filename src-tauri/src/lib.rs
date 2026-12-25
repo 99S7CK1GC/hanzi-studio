@@ -283,6 +283,90 @@ fn synthesize_tts(state: State<'_, AppState>, text: String) -> Result<Option<Vec
     state.tts.synthesize_optional(&text)
 }
 
+#[tauri::command]
+fn get_settings(state: State<'_, AppState>) -> Result<db::UserSettings, String> {
+    let conn = state
+        .db
+        .lock()
+        .map_err(|_| "Database lock poisoned".to_string())?;
+    db::load_settings(&conn)
+}
+
+#[tauri::command]
+fn update_settings(
+    state: State<'_, AppState>,
+    settings: db::UserSettings,
+) -> Result<db::UserSettings, String> {
+    let conn = state
+        .db
+        .lock()
+        .map_err(|_| "Database lock poisoned".to_string())?;
+    db::save_settings(&conn, &settings)
+}
+
+#[allow(clippy::too_many_arguments)]
+#[tauri::command]
+fn record_study_session(
+    state: State<'_, AppState>,
+    mode: String,
+    unit_id: Option<u32>,
+    duration_secs: u32,
+    items_seen: u32,
+    correct_count: u32,
+    total_count: u32,
+    exercise_breakdown: Option<Vec<db::ExerciseStat>>,
+) -> Result<db::AnalyticsSnapshot, String> {
+    let now = now_epoch_secs();
+    let mut conn = state
+        .db
+        .lock()
+        .map_err(|_| "Database lock poisoned".to_string())?;
+    db::record_session(
+        &mut conn,
+        &mode,
+        unit_id,
+        duration_secs,
+        items_seen,
+        correct_count,
+        total_count,
+        now,
+        exercise_breakdown.as_deref(),
+    )?;
+    db::load_analytics(&conn, now)
+}
+
+#[tauri::command]
+fn complete_sublesson(
+    state: State<'_, AppState>,
+    lesson_id: String,
+    unit_id: u32,
+    score: u32,
+) -> Result<UserProgress, String> {
+    let now = now_epoch_secs();
+    let mut guard = state
+        .progress
+        .lock()
+        .map_err(|_| "Progress lock poisoned".to_string())?;
+    srs::award_xp(&mut guard, 15 + score.min(100) / 10, now);
+    let mut conn = state
+        .db
+        .lock()
+        .map_err(|_| "Database lock poisoned".to_string())?;
+    db::save_progress(&mut conn, &guard)?;
+    db::record_lesson_completion(&conn, &lesson_id, unit_id, score, now)?;
+    Ok(guard.clone())
+}
+
+#[tauri::command]
+fn get_analytics(state: State<'_, AppState>) -> Result<db::AnalyticsSnapshot, String> {
+    let now = now_epoch_secs();
+    let conn = state
+        .db
+        .lock()
+        .map_err(|_| "Database lock poisoned".to_string())?;
+    db::load_analytics(&conn, now)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -326,6 +410,11 @@ pub fn run() {
             update_daily_goal,
             reset_progress,
             synthesize_tts,
+            get_settings,
+            update_settings,
+            record_study_session,
+            complete_sublesson,
+            get_analytics,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Hanzi Studio");

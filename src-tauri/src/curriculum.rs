@@ -5,11 +5,80 @@ use std::path::Path;
 
 const EMBEDDED_HSK1: &str = include_str!("../content/hsk1.json");
 
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct GrammarExample {
+    pub zh: String,
+    pub py: String,
+    pub en: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct GrammarPoint {
+    pub id: String,
+    pub title: String,
+    pub pattern: String,
+    pub explanation: String,
+    #[serde(default)]
+    pub examples: Vec<GrammarExample>,
+    #[serde(default)]
+    pub common_mistake: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct DialogueLine {
+    pub speaker: String,
+    #[serde(default)]
+    pub role: String,
+    pub zh: String,
+    pub py: String,
+    pub en: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct Dialogue {
+    pub title: String,
+    #[serde(default)]
+    pub context: String,
+    #[serde(default)]
+    pub lines: Vec<DialogueLine>,
+    #[serde(default)]
+    pub question: String,
+    #[serde(default)]
+    pub choices: Vec<String>,
+    #[serde(default)]
+    pub answer_idx: usize,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct LessonDef {
+    pub id: String,
+    pub kind: String,
+    pub title: String,
+    #[serde(default)]
+    pub subtitle: String,
+    #[serde(default)]
+    pub est_minutes: u32,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Unit {
     pub id: u32,
     pub title: String,
     pub subtitle: String,
+    #[serde(default)]
+    pub level: String,
+    #[serde(default)]
+    pub est_minutes: u32,
+    #[serde(default)]
+    pub objectives: Vec<String>,
+    #[serde(default)]
+    pub outcome: String,
+    #[serde(default)]
+    pub grammar: Vec<GrammarPoint>,
+    #[serde(default)]
+    pub dialogue: Option<Dialogue>,
+    #[serde(default)]
+    pub lesson_plan: Vec<LessonDef>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -23,6 +92,10 @@ pub struct VocabItem {
     pub example_zh: String,
     pub example_py: String,
     pub example_en: String,
+    #[serde(default)]
+    pub part_of_speech: String,
+    #[serde(default)]
+    pub note: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -31,6 +104,12 @@ pub struct StrokeChar {
     pub pinyin: String,
     pub meaning: String,
     pub strokes: Vec<Vec<[f64; 2]>>,
+    #[serde(default)]
+    pub radical: String,
+    #[serde(default)]
+    pub radical_meaning: String,
+    #[serde(default)]
+    pub tip: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -211,6 +290,13 @@ mod tests {
                 id: 1,
                 title: "Unit 1 · Updated".into(),
                 subtitle: "Updated subtitle".into(),
+                level: "HSK 1".into(),
+                est_minutes: 10,
+                objectives: vec![],
+                outcome: String::new(),
+                grammar: vec![],
+                dialogue: None,
+                lesson_plan: vec![],
             }],
             items: vec![VocabItem {
                 id: "u1_nihao".into(),
@@ -222,6 +308,8 @@ mod tests {
                 example_zh: "你好！".into(),
                 example_py: "Nǐ hǎo!".into(),
                 example_en: "Hello!".into(),
+                part_of_speech: "greeting".into(),
+                note: String::new(),
             }],
             stroke_chars: vec![],
         };

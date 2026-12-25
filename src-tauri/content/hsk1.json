@@ -1,992 +1,1532 @@
 {
-    "units": [
+  "units": [
+    {
+      "id": 1,
+      "title": "Unit 1 · Greetings & Pronouns",
+      "subtitle": "Essential openings and personal pronouns",
+      "level": "HSK 1",
+      "est_minutes": 14,
+      "objectives": [
+        "Greet someone, thank them, and say goodbye naturally",
+        "Use the singular pronouns 我 (wǒ), 你 (nǐ), and 他 (tā)",
+        "Recognize third-tone sandhi in 你好 (nǐ hǎo → ní hǎo)"
+      ],
+      "outcome": "You can open and close a polite first conversation in Mandarin.",
+      "grammar": [
         {
-            "id": 1,
-            "title": "Unit 1 \u00b7 Greetings & Pronouns",
-            "subtitle": "Essential openings and personal pronouns"
+          "id": "u1_g1",
+          "title": "Third-Tone Sandhi (你好)",
+          "pattern": "3rd tone + 3rd tone → spoken as 2nd + 3rd",
+          "explanation": "When two third-tone syllables sit side by side, the first automatically rises like a second tone in speech. In writing, keep both tone marks as 3rd tone.",
+          "examples": [
+            {
+              "zh": "你好",
+              "py": "nǐ hǎo (spoken ní hǎo)",
+              "en": "Hello"
+            },
+            {
+              "zh": "很好",
+              "py": "hěn hǎo (spoken hén hǎo)",
+              "en": "Very good"
+            }
+          ],
+          "common_mistake": "Do not dip low twice in a row on 你好; let 你 glide up smoothly into 好."
         },
         {
-            "id": 2,
-            "title": "Unit 2 \u00b7 Numbers",
-            "subtitle": "Counting foundation from 1 to 10"
-        },
-        {
-            "id": 3,
-            "title": "Unit 3 \u00b7 Core Verbs",
-            "subtitle": "Being, having, eating, drinking, going, looking"
-        },
-        {
-            "id": 4,
-            "title": "Unit 4 \u00b7 People & Daily Life",
-            "subtitle": "Everyday nouns and size adjectives"
+          "id": "u1_g2",
+          "title": "Neutral Tone in Polite Words",
+          "pattern": "Stressed syllable + light neutral syllable",
+          "explanation": "In reduplicated polite expressions like 谢谢 (xièxie), the second syllable drops its tone and is pronounced lightly and briefly.",
+          "examples": [
+            {
+              "zh": "谢谢你！",
+              "py": "Xièxie nǐ!",
+              "en": "Thank you!"
+            },
+            {
+              "zh": "再见！",
+              "py": "Zàijiàn!",
+              "en": "Goodbye!"
+            }
+          ],
+          "common_mistake": "Avoid saying two heavy falling tones on 谢谢; keep the second -xie soft."
         }
-    ],
-    "items": [
+      ],
+      "dialogue": {
+        "title": "First Meeting",
+        "context": "Two classmates greet each other before class.",
+        "lines": [
+          {
+            "speaker": "Lin",
+            "role": "Student",
+            "zh": "你好！",
+            "py": "Nǐ hǎo!",
+            "en": "Hello!"
+          },
+          {
+            "speaker": "Hao",
+            "role": "Classmate",
+            "zh": "你好！谢谢你！",
+            "py": "Nǐ hǎo! Xièxie nǐ!",
+            "en": "Hello! Thank you!"
+          },
+          {
+            "speaker": "Lin",
+            "role": "Student",
+            "zh": "再见！",
+            "py": "Zàijiàn!",
+            "en": "Goodbye!"
+          },
+          {
+            "speaker": "Hao",
+            "role": "Classmate",
+            "zh": "再见！",
+            "py": "Zàijiàn!",
+            "en": "Goodbye!"
+          }
+        ],
+        "question": "How does Hao thank Lin?",
+        "choices": [
+          "再见！",
+          "谢谢你！",
+          "他好！",
+          "我叫好！"
+        ],
+        "answer_idx": 1
+      },
+      "lesson_plan": [
         {
-            "id": "u1_nihao",
-            "unit_id": 1,
-            "hanzi": "\u4f60\u597d",
-            "pinyin": "n\u01d0 h\u01ceo",
-            "tones": [
-                3,
-                3
-            ],
-            "meaning": "hello",
-            "example_zh": "\u4f60\u597d\uff0c\u5f88\u9ad8\u5174\u8ba4\u8bc6\u4f60\u3002",
-            "example_py": "N\u01d0 h\u01ceo, h\u011bn g\u0101ox\u00ecng r\u00e8nshi n\u01d0.",
-            "example_en": "Hello, nice to meet you."
+          "id": "u1-vocab",
+          "kind": "vocab",
+          "title": "Core Vocabulary",
+          "subtitle": "6 greeting & pronoun words",
+          "est_minutes": 4
         },
         {
-            "id": "u1_xiexie",
-            "unit_id": 1,
-            "hanzi": "\u8c22\u8c22",
-            "pinyin": "xi\u00e8xie",
-            "tones": [
-                4,
-                5
-            ],
-            "meaning": "thank you",
-            "example_zh": "\u8c22\u8c22\u4f60\u7684\u5e2e\u52a9\u3002",
-            "example_py": "Xi\u00e8xie n\u01d0 de b\u0101ngzh\u00f9.",
-            "example_en": "Thank you for your help."
+          "id": "u1-grammar",
+          "kind": "grammar",
+          "title": "Grammar & Tone Sandhi",
+          "subtitle": "3rd-tone shifts & neutral tone",
+          "est_minutes": 3
         },
         {
-            "id": "u1_zaijian",
-            "unit_id": 1,
-            "hanzi": "\u518d\u89c1",
-            "pinyin": "z\u00e0iji\u00e0n",
-            "tones": [
-                4,
-                4
-            ],
-            "meaning": "goodbye",
-            "example_zh": "\u660e\u5929\u89c1\uff0c\u518d\u89c1\uff01",
-            "example_py": "M\u00edngti\u0101n ji\u00e0n, z\u00e0iji\u00e0n!",
-            "example_en": "See you tomorrow, goodbye!"
+          "id": "u1-dialogue",
+          "kind": "dialogue",
+          "title": "Dialogue & Listening",
+          "subtitle": "First Meeting conversation",
+          "est_minutes": 4
         },
         {
-            "id": "u1_wo",
-            "unit_id": 1,
-            "hanzi": "\u6211",
-            "pinyin": "w\u01d2",
-            "tones": [
-                3
-            ],
-            "meaning": "I / me",
-            "example_zh": "\u6211\u5b66\u4e60\u4e2d\u6587\u3002",
-            "example_py": "W\u01d2 xu\u00e9x\u00ed Zh\u014dngw\u00e9n.",
-            "example_en": "I study Chinese."
-        },
-        {
-            "id": "u1_ni",
-            "unit_id": 1,
-            "hanzi": "\u4f60",
-            "pinyin": "n\u01d0",
-            "tones": [
-                3
-            ],
-            "meaning": "you",
-            "example_zh": "\u4f60\u559d\u8336\u5417\uff1f",
-            "example_py": "N\u01d0 h\u0113 ch\u00e1 ma?",
-            "example_en": "Do you drink tea?"
-        },
-        {
-            "id": "u1_ta",
-            "unit_id": 1,
-            "hanzi": "\u4ed6",
-            "pinyin": "t\u0101",
-            "tones": [
-                1
-            ],
-            "meaning": "he / him",
-            "example_zh": "\u4ed6\u662f\u6211\u7684\u670b\u53cb\u3002",
-            "example_py": "T\u0101 sh\u00ec w\u01d2 de p\u00e9ngyou.",
-            "example_en": "He is my friend."
-        },
-        {
-            "id": "u2_yi",
-            "unit_id": 2,
-            "hanzi": "\u4e00",
-            "pinyin": "y\u012b",
-            "tones": [
-                1
-            ],
-            "meaning": "one",
-            "example_zh": "\u6211\u6709\u4e00\u672c\u4e66\u3002",
-            "example_py": "W\u01d2 y\u01d2u y\u012b b\u011bn sh\u016b.",
-            "example_en": "I have one book."
-        },
-        {
-            "id": "u2_er",
-            "unit_id": 2,
-            "hanzi": "\u4e8c",
-            "pinyin": "\u00e8r",
-            "tones": [
-                4
-            ],
-            "meaning": "two",
-            "example_zh": "\u4eca\u5929\u4e8c\u6708\u5341\u65e5\u3002",
-            "example_py": "J\u012bnti\u0101n \u00e8r yu\u00e8 sh\u00ed r\u00ec.",
-            "example_en": "Today is February 10th."
-        },
-        {
-            "id": "u2_san",
-            "unit_id": 2,
-            "hanzi": "\u4e09",
-            "pinyin": "s\u0101n",
-            "tones": [
-                1
-            ],
-            "meaning": "three",
-            "example_zh": "\u684c\u4e0a\u6709\u4e09\u4e2a\u676f\u5b50\u3002",
-            "example_py": "Zhu\u014d sh\u00e0ng y\u01d2u s\u0101n g\u00e8 b\u0113izi.",
-            "example_en": "There are three cups on the table."
-        },
-        {
-            "id": "u2_si",
-            "unit_id": 2,
-            "hanzi": "\u56db",
-            "pinyin": "s\u00ec",
-            "tones": [
-                4
-            ],
-            "meaning": "four",
-            "example_zh": "\u4e00\u5e74\u6709\u56db\u4e2a\u5b63\u8282\u3002",
-            "example_py": "Y\u012b ni\u00e1n y\u01d2u s\u00ec g\u00e8 j\u00ecji\u00e9.",
-            "example_en": "A year has four seasons."
-        },
-        {
-            "id": "u2_wu",
-            "unit_id": 2,
-            "hanzi": "\u4e94",
-            "pinyin": "w\u01d4",
-            "tones": [
-                3
-            ],
-            "meaning": "five",
-            "example_zh": "\u73b0\u5728\u4e94\u70b9\u4e86\u3002",
-            "example_py": "Xi\u00e0nz\u00e0i w\u01d4 di\u01cen le.",
-            "example_en": "It is five o'clock now."
-        },
-        {
-            "id": "u2_shi",
-            "unit_id": 2,
-            "hanzi": "\u5341",
-            "pinyin": "sh\u00ed",
-            "tones": [
-                2
-            ],
-            "meaning": "ten",
-            "example_zh": "\u6211\u6709\u5341\u5757\u94b1\u3002",
-            "example_py": "W\u01d2 y\u01d2u sh\u00ed ku\u00e0i qi\u00e1n.",
-            "example_en": "I have ten yuan."
-        },
-        {
-            "id": "u3_shi",
-            "unit_id": 3,
-            "hanzi": "\u662f",
-            "pinyin": "sh\u00ec",
-            "tones": [
-                4
-            ],
-            "meaning": "to be",
-            "example_zh": "\u6211\u662f\u5b66\u751f\u3002",
-            "example_py": "W\u01d2 sh\u00ec xu\u00e9sheng.",
-            "example_en": "I am a student."
-        },
-        {
-            "id": "u3_you",
-            "unit_id": 3,
-            "hanzi": "\u6709",
-            "pinyin": "y\u01d2u",
-            "tones": [
-                3
-            ],
-            "meaning": "to have",
-            "example_zh": "\u4f60\u6709\u65f6\u95f4\u5417\uff1f",
-            "example_py": "N\u01d0 y\u01d2u sh\u00edji\u0101n ma?",
-            "example_en": "Do you have time?"
-        },
-        {
-            "id": "u3_chi",
-            "unit_id": 3,
-            "hanzi": "\u5403",
-            "pinyin": "ch\u012b",
-            "tones": [
-                1
-            ],
-            "meaning": "to eat",
-            "example_zh": "\u6211\u4eec\u5403\u7c73\u996d\u3002",
-            "example_py": "W\u01d2men ch\u012b m\u01d0f\u00e0n.",
-            "example_en": "We eat rice."
-        },
-        {
-            "id": "u3_he",
-            "unit_id": 3,
-            "hanzi": "\u559d",
-            "pinyin": "h\u0113",
-            "tones": [
-                1
-            ],
-            "meaning": "to drink",
-            "example_zh": "\u6211\u559d\u70ed\u8336\u3002",
-            "example_py": "W\u01d2 h\u0113 r\u00e8 ch\u00e1.",
-            "example_en": "I drink hot tea."
-        },
-        {
-            "id": "u3_qu",
-            "unit_id": 3,
-            "hanzi": "\u53bb",
-            "pinyin": "q\u00f9",
-            "tones": [
-                4
-            ],
-            "meaning": "to go",
-            "example_zh": "\u6211\u53bb\u5317\u4eac\u3002",
-            "example_py": "W\u01d2 q\u00f9 B\u011bij\u012bng.",
-            "example_en": "I am going to Beijing."
-        },
-        {
-            "id": "u3_kan",
-            "unit_id": 3,
-            "hanzi": "\u770b",
-            "pinyin": "k\u00e0n",
-            "tones": [
-                4
-            ],
-            "meaning": "to look / watch / read",
-            "example_zh": "\u6211\u770b\u4e66\u3002",
-            "example_py": "W\u01d2 k\u00e0n sh\u016b.",
-            "example_en": "I read a book."
-        },
-        {
-            "id": "u4_zhongguo",
-            "unit_id": 4,
-            "hanzi": "\u4e2d\u56fd",
-            "pinyin": "Zh\u014dnggu\u00f3",
-            "tones": [
-                1,
-                2
-            ],
-            "meaning": "China",
-            "example_zh": "\u6211\u60f3\u53bb\u4e2d\u56fd\u3002",
-            "example_py": "W\u01d2 xi\u01ceng q\u00f9 Zh\u014dnggu\u00f3.",
-            "example_en": "I want to go to China."
-        },
-        {
-            "id": "u4_ren",
-            "unit_id": 4,
-            "hanzi": "\u4eba",
-            "pinyin": "r\u00e9n",
-            "tones": [
-                2
-            ],
-            "meaning": "person / people",
-            "example_zh": "\u8fd9\u91cc\u6709\u5f88\u591a\u4eba\u3002",
-            "example_py": "Zh\u00e8l\u01d0 y\u01d2u h\u011bn du\u014d r\u00e9n.",
-            "example_en": "There are many people here."
-        },
-        {
-            "id": "u4_shui",
-            "unit_id": 4,
-            "hanzi": "\u6c34",
-            "pinyin": "shu\u01d0",
-            "tones": [
-                3
-            ],
-            "meaning": "water",
-            "example_zh": "\u8bf7\u7ed9\u6211\u4e00\u676f\u6c34\u3002",
-            "example_py": "Q\u01d0ng g\u011bi w\u01d2 y\u012b b\u0113i shu\u01d0.",
-            "example_en": "Please give me a glass of water."
-        },
-        {
-            "id": "u4_cha",
-            "unit_id": 4,
-            "hanzi": "\u8336",
-            "pinyin": "ch\u00e1",
-            "tones": [
-                2
-            ],
-            "meaning": "tea",
-            "example_zh": "\u4e2d\u56fd\u8336\u5f88\u597d\u559d\u3002",
-            "example_py": "Zh\u014dnggu\u00f3 ch\u00e1 h\u011bn h\u01ceoh\u0113.",
-            "example_en": "Chinese tea is very tasty."
-        },
-        {
-            "id": "u4_da",
-            "unit_id": 4,
-            "hanzi": "\u5927",
-            "pinyin": "d\u00e0",
-            "tones": [
-                4
-            ],
-            "meaning": "big / large",
-            "example_zh": "\u8fd9\u4e2a\u623f\u5b50\u5f88\u5927\u3002",
-            "example_py": "Zh\u00e8ge f\u00e1ngzi h\u011bn d\u00e0.",
-            "example_en": "This house is very big."
-        },
-        {
-            "id": "u4_xiao",
-            "unit_id": 4,
-            "hanzi": "\u5c0f",
-            "pinyin": "xi\u01ceo",
-            "tones": [
-                3
-            ],
-            "meaning": "small / little",
-            "example_zh": "\u90a3\u53ea\u5c0f\u732b\u5f88\u53ef\u7231\u3002",
-            "example_py": "N\u00e0 zh\u012b xi\u01ceo m\u0101o h\u011bn k\u011b'\u00e0i.",
-            "example_en": "That little cat is very cute."
+          "id": "u1-quiz",
+          "kind": "quiz",
+          "title": "Unit Mastery Quiz",
+          "subtitle": "Recall, listening & writing",
+          "est_minutes": 4
         }
-    ],
-    "stroke_chars": [
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Unit 2 · Numbers",
+      "subtitle": "Counting foundation from 1 to 10",
+      "level": "HSK 1",
+      "est_minutes": 12,
+      "objectives": [
+        "Count confidently using 一, 二, 三, 四, 五, and 十",
+        "Understand how 二 (èr) differs from 两 when counting later",
+        "Notice the tone shift rule for 一 (yī)"
+      ],
+      "outcome": "You can read and pronounce core digits used in prices, ages, and dates.",
+      "grammar": [
         {
-            "hanzi": "\u4e00",
-            "pinyin": "y\u012b",
-            "meaning": "one",
-            "strokes": [
-                [
-                    [
-                        140.0,
-                        500.0
-                    ],
-                    [
-                        860.0,
-                        500.0
-                    ]
-                ]
-            ]
+          "id": "u2_g1",
+          "title": "Numbers Before Nouns (Overview)",
+          "pattern": "Number + Measure Word + Noun",
+          "explanation": "Chinese numbers rarely attach directly to nouns; they use a measure word in between (which you will master in Unit 5 with 个).",
+          "examples": [
+            {
+              "zh": "一个人",
+              "py": "yí gè rén",
+              "en": "One person"
+            },
+            {
+              "zh": "三杯茶",
+              "py": "sān bēi chá",
+              "en": "Three cups of tea"
+            }
+          ],
+          "common_mistake": "Avoid saying 一人 or 三水 directly in everyday conversation."
         },
         {
-            "hanzi": "\u4e8c",
-            "pinyin": "\u00e8r",
-            "meaning": "two",
-            "strokes": [
-                [
-                    [
-                        220.0,
-                        340.0
-                    ],
-                    [
-                        780.0,
-                        340.0
-                    ]
-                ],
-                [
-                    [
-                        130.0,
-                        720.0
-                    ],
-                    [
-                        870.0,
-                        720.0
-                    ]
-                ]
-            ]
-        },
-        {
-            "hanzi": "\u4e09",
-            "pinyin": "s\u0101n",
-            "meaning": "three",
-            "strokes": [
-                [
-                    [
-                        210.0,
-                        260.0
-                    ],
-                    [
-                        790.0,
-                        260.0
-                    ]
-                ],
-                [
-                    [
-                        260.0,
-                        500.0
-                    ],
-                    [
-                        740.0,
-                        500.0
-                    ]
-                ],
-                [
-                    [
-                        130.0,
-                        760.0
-                    ],
-                    [
-                        870.0,
-                        760.0
-                    ]
-                ]
-            ]
-        },
-        {
-            "hanzi": "\u5341",
-            "pinyin": "sh\u00ed",
-            "meaning": "ten",
-            "strokes": [
-                [
-                    [
-                        130.0,
-                        440.0
-                    ],
-                    [
-                        870.0,
-                        440.0
-                    ]
-                ],
-                [
-                    [
-                        500.0,
-                        140.0
-                    ],
-                    [
-                        500.0,
-                        880.0
-                    ]
-                ]
-            ]
-        },
-        {
-            "hanzi": "\u4eba",
-            "pinyin": "r\u00e9n",
-            "meaning": "person",
-            "strokes": [
-                [
-                    [
-                        500.0,
-                        150.0
-                    ],
-                    [
-                        450.0,
-                        420.0
-                    ],
-                    [
-                        320.0,
-                        680.0
-                    ],
-                    [
-                        150.0,
-                        860.0
-                    ]
-                ],
-                [
-                    [
-                        450.0,
-                        430.0
-                    ],
-                    [
-                        600.0,
-                        650.0
-                    ],
-                    [
-                        850.0,
-                        860.0
-                    ]
-                ]
-            ]
-        },
-        {
-            "hanzi": "\u5927",
-            "pinyin": "d\u00e0",
-            "meaning": "big",
-            "strokes": [
-                [
-                    [
-                        150.0,
-                        390.0
-                    ],
-                    [
-                        850.0,
-                        390.0
-                    ]
-                ],
-                [
-                    [
-                        500.0,
-                        140.0
-                    ],
-                    [
-                        470.0,
-                        460.0
-                    ],
-                    [
-                        340.0,
-                        710.0
-                    ],
-                    [
-                        140.0,
-                        870.0
-                    ]
-                ],
-                [
-                    [
-                        480.0,
-                        440.0
-                    ],
-                    [
-                        630.0,
-                        670.0
-                    ],
-                    [
-                        860.0,
-                        870.0
-                    ]
-                ]
-            ]
-        },
-        {
-            "hanzi": "\u5c0f",
-            "pinyin": "xi\u01ceo",
-            "meaning": "small",
-            "strokes": [
-                [
-                    [
-                        500.0,
-                        150.0
-                    ],
-                    [
-                        500.0,
-                        840.0
-                    ],
-                    [
-                        420.0,
-                        770.0
-                    ]
-                ],
-                [
-                    [
-                        310.0,
-                        420.0
-                    ],
-                    [
-                        230.0,
-                        580.0
-                    ],
-                    [
-                        150.0,
-                        700.0
-                    ]
-                ],
-                [
-                    [
-                        690.0,
-                        420.0
-                    ],
-                    [
-                        780.0,
-                        560.0
-                    ],
-                    [
-                        860.0,
-                        700.0
-                    ]
-                ]
-            ]
-        },
-        {
-            "hanzi": "\u4e2d",
-            "pinyin": "zh\u014dng",
-            "meaning": "middle / China",
-            "strokes": [
-                [
-                    [
-                        220.0,
-                        340.0
-                    ],
-                    [
-                        250.0,
-                        640.0
-                    ]
-                ],
-                [
-                    [
-                        220.0,
-                        340.0
-                    ],
-                    [
-                        780.0,
-                        340.0
-                    ],
-                    [
-                        750.0,
-                        620.0
-                    ]
-                ],
-                [
-                    [
-                        250.0,
-                        620.0
-                    ],
-                    [
-                        750.0,
-                        620.0
-                    ]
-                ],
-                [
-                    [
-                        500.0,
-                        130.0
-                    ],
-                    [
-                        500.0,
-                        890.0
-                    ]
-                ]
-            ]
-        },
-        {
-            "hanzi": "\u6c34",
-            "pinyin": "shu\u01d0",
-            "meaning": "water",
-            "strokes": [
-                [
-                    [
-                        500.0,
-                        130.0
-                    ],
-                    [
-                        500.0,
-                        860.0
-                    ],
-                    [
-                        410.0,
-                        780.0
-                    ]
-                ],
-                [
-                    [
-                        180.0,
-                        430.0
-                    ],
-                    [
-                        390.0,
-                        430.0
-                    ],
-                    [
-                        290.0,
-                        650.0
-                    ],
-                    [
-                        140.0,
-                        800.0
-                    ]
-                ],
-                [
-                    [
-                        790.0,
-                        290.0
-                    ],
-                    [
-                        670.0,
-                        410.0
-                    ],
-                    [
-                        550.0,
-                        490.0
-                    ]
-                ],
-                [
-                    [
-                        530.0,
-                        470.0
-                    ],
-                    [
-                        680.0,
-                        650.0
-                    ],
-                    [
-                        860.0,
-                        810.0
-                    ]
-                ]
-            ]
-        },
-        {
-            "hanzi": "\u4f60",
-            "pinyin": "n\u01d0",
-            "meaning": "you",
-            "strokes": [
-                [
-                    [
-                        320.0,
-                        150.0
-                    ],
-                    [
-                        240.0,
-                        360.0
-                    ],
-                    [
-                        130.0,
-                        540.0
-                    ]
-                ],
-                [
-                    [
-                        250.0,
-                        370.0
-                    ],
-                    [
-                        250.0,
-                        870.0
-                    ]
-                ],
-                [
-                    [
-                        530.0,
-                        150.0
-                    ],
-                    [
-                        460.0,
-                        330.0
-                    ],
-                    [
-                        390.0,
-                        460.0
-                    ]
-                ],
-                [
-                    [
-                        470.0,
-                        340.0
-                    ],
-                    [
-                        830.0,
-                        340.0
-                    ],
-                    [
-                        740.0,
-                        460.0
-                    ]
-                ],
-                [
-                    [
-                        610.0,
-                        350.0
-                    ],
-                    [
-                        610.0,
-                        860.0
-                    ],
-                    [
-                        520.0,
-                        780.0
-                    ]
-                ],
-                [
-                    [
-                        450.0,
-                        520.0
-                    ],
-                    [
-                        380.0,
-                        660.0
-                    ],
-                    [
-                        330.0,
-                        750.0
-                    ]
-                ],
-                [
-                    [
-                        730.0,
-                        520.0
-                    ],
-                    [
-                        810.0,
-                        650.0
-                    ],
-                    [
-                        870.0,
-                        760.0
-                    ]
-                ]
-            ]
-        },
-        {
-            "hanzi": "\u597d",
-            "pinyin": "h\u01ceo",
-            "meaning": "good",
-            "strokes": [
-                [
-                    [
-                        290.0,
-                        170.0
-                    ],
-                    [
-                        210.0,
-                        560.0
-                    ],
-                    [
-                        420.0,
-                        740.0
-                    ]
-                ],
-                [
-                    [
-                        410.0,
-                        360.0
-                    ],
-                    [
-                        340.0,
-                        640.0
-                    ],
-                    [
-                        150.0,
-                        840.0
-                    ]
-                ],
-                [
-                    [
-                        130.0,
-                        440.0
-                    ],
-                    [
-                        460.0,
-                        390.0
-                    ]
-                ],
-                [
-                    [
-                        530.0,
-                        240.0
-                    ],
-                    [
-                        820.0,
-                        240.0
-                    ],
-                    [
-                        670.0,
-                        400.0
-                    ]
-                ],
-                [
-                    [
-                        670.0,
-                        400.0
-                    ],
-                    [
-                        680.0,
-                        860.0
-                    ],
-                    [
-                        580.0,
-                        780.0
-                    ]
-                ],
-                [
-                    [
-                        470.0,
-                        540.0
-                    ],
-                    [
-                        880.0,
-                        540.0
-                    ]
-                ]
-            ]
-        },
-        {
-            "hanzi": "\u6211",
-            "pinyin": "w\u01d2",
-            "meaning": "I / me",
-            "strokes": [
-                [
-                    [
-                        430.0,
-                        180.0
-                    ],
-                    [
-                        300.0,
-                        250.0
-                    ],
-                    [
-                        180.0,
-                        290.0
-                    ]
-                ],
-                [
-                    [
-                        140.0,
-                        440.0
-                    ],
-                    [
-                        840.0,
-                        370.0
-                    ]
-                ],
-                [
-                    [
-                        330.0,
-                        260.0
-                    ],
-                    [
-                        330.0,
-                        870.0
-                    ],
-                    [
-                        240.0,
-                        790.0
-                    ]
-                ],
-                [
-                    [
-                        140.0,
-                        660.0
-                    ],
-                    [
-                        450.0,
-                        540.0
-                    ]
-                ],
-                [
-                    [
-                        550.0,
-                        130.0
-                    ],
-                    [
-                        600.0,
-                        520.0
-                    ],
-                    [
-                        720.0,
-                        790.0
-                    ],
-                    [
-                        860.0,
-                        870.0
-                    ],
-                    [
-                        880.0,
-                        730.0
-                    ]
-                ],
-                [
-                    [
-                        800.0,
-                        460.0
-                    ],
-                    [
-                        650.0,
-                        670.0
-                    ],
-                    [
-                        450.0,
-                        830.0
-                    ]
-                ],
-                [
-                    [
-                        670.0,
-                        170.0
-                    ],
-                    [
-                        790.0,
-                        260.0
-                    ]
-                ]
-            ]
+          "id": "u2_g2",
+          "title": "The Changing Tone of 一 (yī)",
+          "pattern": "一 + 4th tone → yí | 一 + 1st/2nd/3rd → yì",
+          "explanation": "When counting alone (一二三), 一 keeps its 1st tone (yī). Before a 4th-tone syllable it rises (yí); before 1st, 2nd, or 3rd tones it falls (yì).",
+          "examples": [
+            {
+              "zh": "一、二、三",
+              "py": "yī, èr, sān",
+              "en": "One, two, three"
+            },
+            {
+              "zh": "十个人",
+              "py": "shí gè rén",
+              "en": "Ten people"
+            }
+          ],
+          "common_mistake": "Keep 一 as yī when reading phone numbers or counting aloud."
         }
-    ]
+      ],
+      "dialogue": {
+        "title": "Counting Apples",
+        "context": "Checking quantities at a kitchen table.",
+        "lines": [
+          {
+            "speaker": "Mei",
+            "zh": "一、二、三、四、五！",
+            "py": "Yī, èr, sān, sì, wǔ!",
+            "en": "One, two, three, four, five!"
+          },
+          {
+            "speaker": "Bo",
+            "zh": "十！",
+            "py": "Shí!",
+            "en": "Ten!"
+          },
+          {
+            "speaker": "Mei",
+            "zh": "谢谢！",
+            "py": "Xièxie!",
+            "en": "Thank you!"
+          }
+        ],
+        "question": "Which number does Bo say?",
+        "choices": [
+          "三 (3)",
+          "五 (5)",
+          "十 (10)",
+          "四 (4)"
+        ],
+        "answer_idx": 2
+      },
+      "lesson_plan": [
+        {
+          "id": "u2-vocab",
+          "kind": "vocab",
+          "title": "Numbers 1–5 & 10",
+          "subtitle": "6 foundational digits",
+          "est_minutes": 4
+        },
+        {
+          "id": "u2-grammar",
+          "kind": "grammar",
+          "title": "Counting Rules",
+          "subtitle": "yī tone shifts & number order",
+          "est_minutes": 3
+        },
+        {
+          "id": "u2-dialogue",
+          "kind": "dialogue",
+          "title": "Listening Drill",
+          "subtitle": "Counting practice & tone ID",
+          "est_minutes": 3
+        },
+        {
+          "id": "u2-quiz",
+          "kind": "quiz",
+          "title": "Unit Mastery Quiz",
+          "subtitle": "Digits & stroke writing",
+          "est_minutes": 3
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Unit 3 · Core Verbs",
+      "subtitle": "Being, having, eating, drinking, going, looking",
+      "level": "HSK 1",
+      "est_minutes": 16,
+      "objectives": [
+        "Link nouns with 是 (shì) and state possession with 有 (yǒu)",
+        "Form simple SVO sentences using 吃, 喝, 去, and 看",
+        "Remember that 是 is NOT used directly with adjectives like 好"
+      ],
+      "outcome": "You can build complete everyday sentences describing what people do and have.",
+      "grammar": [
+        {
+          "id": "u3_g1",
+          "title": "Basic SVO Word Order",
+          "pattern": "Subject + Verb + Object",
+          "explanation": "Like English, basic Mandarin statements place the subject first, then the verb, then the object. Verbs never conjugate for tense or person!",
+          "examples": [
+            {
+              "zh": "我喝茶。",
+              "py": "Wǒ hē chá.",
+              "en": "I drink tea."
+            },
+            {
+              "zh": "他看书。",
+              "py": "Tā kàn shū.",
+              "en": "He reads a book."
+            }
+          ],
+          "common_mistake": "Never add endings like -s or -ed to Mandarin verbs (e.g. 他吃, not a changed form)."
+        },
+        {
+          "id": "u3_g2",
+          "title": "Equating Nouns with 是 (shì)",
+          "pattern": "A + 是 + B (noun)",
+          "explanation": "Use 是 to identify or equate two nouns ('I am a student', 'He is Chinese'). Do not use 是 before simple adjectives.",
+          "examples": [
+            {
+              "zh": "我是中国人。",
+              "py": "Wǒ shì Zhōngguórén.",
+              "en": "I am Chinese."
+            },
+            {
+              "zh": "我有水。",
+              "py": "Wǒ yǒu shuǐ.",
+              "en": "I have water."
+            }
+          ],
+          "common_mistake": "Do NOT say 我是好; adjectives work without 是 (e.g. 我很好)."
+        }
+      ],
+      "dialogue": {
+        "title": "Tea Time",
+        "context": "Two friends talk about drinks and plans.",
+        "lines": [
+          {
+            "speaker": "Ana",
+            "zh": "你喝水吗？",
+            "py": "Nǐ hē shuǐ ma?",
+            "en": "Do you drink water?"
+          },
+          {
+            "speaker": "Wei",
+            "zh": "我喝茶。我有茶！",
+            "py": "Wǒ hē chá. Wǒ yǒu chá!",
+            "en": "I drink tea. I have tea!"
+          },
+          {
+            "speaker": "Ana",
+            "zh": "我也去喝茶。",
+            "py": "Wǒ yě qù hē chá.",
+            "en": "I am also going to drink tea."
+          }
+        ],
+        "question": "What does Wei say he has?",
+        "choices": [
+          "Water (水)",
+          "Tea (茶)",
+          "A book (书)",
+          "Rice (米饭)"
+        ],
+        "answer_idx": 1
+      },
+      "lesson_plan": [
+        {
+          "id": "u3-vocab",
+          "kind": "vocab",
+          "title": "6 Essential Verbs",
+          "subtitle": "是, 有, 吃, 喝, 去, 看",
+          "est_minutes": 4
+        },
+        {
+          "id": "u3-grammar",
+          "kind": "grammar",
+          "title": "SVO Order & 是",
+          "subtitle": "Sentence structure basics",
+          "est_minutes": 4
+        },
+        {
+          "id": "u3-dialogue",
+          "kind": "dialogue",
+          "title": "Tea Time Dialogue",
+          "subtitle": "Listening & tone recognition",
+          "est_minutes": 4
+        },
+        {
+          "id": "u3-quiz",
+          "kind": "quiz",
+          "title": "Unit Mastery Quiz",
+          "subtitle": "Build sentences & review",
+          "est_minutes": 4
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Unit 4 · People & Daily Life",
+      "subtitle": "Everyday nouns and size adjectives",
+      "level": "HSK 1",
+      "est_minutes": 15,
+      "objectives": [
+        "Name people, countries, and drinks with 中国, 人, 水, and 茶",
+        "Describe size with 大 (dà) and 小 (xiǎo)",
+        "Place adjectives directly after nouns using 很 when needed"
+      ],
+      "outcome": "You can introduce nationality and ask for tea or water while describing sizes.",
+      "grammar": [
+        {
+          "id": "u4_g1",
+          "title": "Nationality with 国 + 人",
+          "pattern": "Country + 人 (person)",
+          "explanation": "Add 人 (rén) directly after a country name to describe nationality. No extra suffix is needed.",
+          "examples": [
+            {
+              "zh": "中国人",
+              "py": "Zhōngguórén",
+              "en": "Chinese person"
+            },
+            {
+              "zh": "他是中国人。",
+              "py": "Tā shì Zhōngguórén.",
+              "en": "He is Chinese."
+            }
+          ],
+          "common_mistake": "Remember the verb 是 when forming a full sentence: 我是中国人."
+        },
+        {
+          "id": "u4_g2",
+          "title": "Describing with Adjectives",
+          "pattern": "Noun + (很) + Adjective",
+          "explanation": "Chinese adjectives act like verbs of being. Placing 大 or 小 before a noun modifies it directly (大茶杯 = big teacup).",
+          "examples": [
+            {
+              "zh": "很大",
+              "py": "hěn dà",
+              "en": "Very big / big"
+            },
+            {
+              "zh": "小水杯",
+              "py": "xiǎo shuǐbēi",
+              "en": "Small water cup"
+            }
+          ],
+          "common_mistake": "Skip 是 before 大 and 小; say 他很大 or 这个小."
+        }
+      ],
+      "dialogue": {
+        "title": "Offering a Drink",
+        "context": "A host welcomes a visitor at home.",
+        "lines": [
+          {
+            "speaker": "Host",
+            "zh": "你好！你是中国人吗？",
+            "py": "Nǐ hǎo! Nǐ shì Zhōngguórén ma?",
+            "en": "Hello! Are you Chinese?"
+          },
+          {
+            "speaker": "Guest",
+            "zh": "我是中国人。谢谢你！",
+            "py": "Wǒ shì Zhōngguórén. Xièxie nǐ!",
+            "en": "I am Chinese. Thank you!"
+          },
+          {
+            "speaker": "Host",
+            "zh": "喝茶还是喝水？",
+            "py": "Hē chá háishi hē shuǐ?",
+            "en": "Tea or water?"
+          },
+          {
+            "speaker": "Guest",
+            "zh": "我喝茶。",
+            "py": "Wǒ hē chá.",
+            "en": "I drink tea."
+          }
+        ],
+        "question": "Which drink does the guest choose?",
+        "choices": [
+          "Water (水)",
+          "Coffee (咖啡)",
+          "Tea (茶)",
+          "Juice"
+        ],
+        "answer_idx": 2
+      },
+      "lesson_plan": [
+        {
+          "id": "u4-vocab",
+          "kind": "vocab",
+          "title": "People, Drinks & Size",
+          "subtitle": "中国, 人, 水, 茶, 大, 小",
+          "est_minutes": 4
+        },
+        {
+          "id": "u4-grammar",
+          "kind": "grammar",
+          "title": "Nationality & Adjectives",
+          "subtitle": "Country+人 and size order",
+          "est_minutes": 3
+        },
+        {
+          "id": "u4-dialogue",
+          "kind": "dialogue",
+          "title": "Offering a Drink",
+          "subtitle": "Comprehension & ear drill",
+          "est_minutes": 4
+        },
+        {
+          "id": "u4-quiz",
+          "kind": "quiz",
+          "title": "Unit Mastery Quiz",
+          "subtitle": "Mixed review & calligraphy",
+          "est_minutes": 4
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "u1_nihao",
+      "unit_id": 1,
+      "hanzi": "你好",
+      "pinyin": "nǐ hǎo",
+      "tones": [
+        3,
+        3
+      ],
+      "meaning": "hello",
+      "example_zh": "你好，很高兴认识你。",
+      "example_py": "Nǐ hǎo, hěn gāoxìng rènshi nǐ.",
+      "example_en": "Hello, nice to meet you.",
+      "part_of_speech": "phrase",
+      "note": "Spoken as ní hǎo due to 3rd-tone sandhi."
+    },
+    {
+      "id": "u1_xiexie",
+      "unit_id": 1,
+      "hanzi": "谢谢",
+      "pinyin": "xièxie",
+      "tones": [
+        4,
+        5
+      ],
+      "meaning": "thank you",
+      "example_zh": "谢谢你的帮助。",
+      "example_py": "Xièxie nǐ de bāngzhù.",
+      "example_en": "Thank you for your help.",
+      "part_of_speech": "phrase",
+      "note": "Second syllable is light neutral tone."
+    },
+    {
+      "id": "u1_zaijian",
+      "unit_id": 1,
+      "hanzi": "再见",
+      "pinyin": "zàijiàn",
+      "tones": [
+        4,
+        4
+      ],
+      "meaning": "goodbye",
+      "example_zh": "明天见，再见！",
+      "example_py": "Míngtiān jiàn, zàijiàn!",
+      "example_en": "See you tomorrow, goodbye!",
+      "part_of_speech": "phrase",
+      "note": "Literally 'again see' (再 + 见)."
+    },
+    {
+      "id": "u1_wo",
+      "unit_id": 1,
+      "hanzi": "我",
+      "pinyin": "wǒ",
+      "tones": [
+        3
+      ],
+      "meaning": "I / me",
+      "example_zh": "我学习中文。",
+      "example_py": "Wǒ xuéxí Zhōngwén.",
+      "example_en": "I study Chinese.",
+      "part_of_speech": "pronoun",
+      "note": "Works for both 'I' and 'me' — no case change."
+    },
+    {
+      "id": "u1_ni",
+      "unit_id": 1,
+      "hanzi": "你",
+      "pinyin": "nǐ",
+      "tones": [
+        3
+      ],
+      "meaning": "you",
+      "example_zh": "你喝茶吗？",
+      "example_py": "Nǐ hē chá ma?",
+      "example_en": "Do you drink tea?",
+      "part_of_speech": "pronoun",
+      "note": "Use 您 (nín) for extra politeness with elders."
+    },
+    {
+      "id": "u1_ta",
+      "unit_id": 1,
+      "hanzi": "他",
+      "pinyin": "tā",
+      "tones": [
+        1
+      ],
+      "meaning": "he / him",
+      "example_zh": "他是我的朋友。",
+      "example_py": "Tā shì wǒ de péngyou.",
+      "example_en": "He is my friend.",
+      "part_of_speech": "pronoun",
+      "note": "Left radical 亻 means person; same sound as 她."
+    },
+    {
+      "id": "u2_yi",
+      "unit_id": 2,
+      "hanzi": "一",
+      "pinyin": "yī",
+      "tones": [
+        1
+      ],
+      "meaning": "one",
+      "example_zh": "我有一本书。",
+      "example_py": "Wǒ yǒu yī běn shū.",
+      "example_en": "I have one book.",
+      "part_of_speech": "number",
+      "note": "Single horizontal stroke — easiest Chinese character."
+    },
+    {
+      "id": "u2_er",
+      "unit_id": 2,
+      "hanzi": "二",
+      "pinyin": "èr",
+      "tones": [
+        4
+      ],
+      "meaning": "two",
+      "example_zh": "今天二月十日。",
+      "example_py": "Jīntiān èr yuè shí rì.",
+      "example_en": "Today is February 10th.",
+      "part_of_speech": "number",
+      "note": "Used for counting and digits; 两 is used before 个."
+    },
+    {
+      "id": "u2_san",
+      "unit_id": 2,
+      "hanzi": "三",
+      "pinyin": "sān",
+      "tones": [
+        1
+      ],
+      "meaning": "three",
+      "example_zh": "桌上有三个杯子。",
+      "example_py": "Zhuō shàng yǒu sān gè bēizi.",
+      "example_en": "There are three cups on the table.",
+      "part_of_speech": "number",
+      "note": "Three parallel horizontal strokes: short, shortest, longest."
+    },
+    {
+      "id": "u2_si",
+      "unit_id": 2,
+      "hanzi": "四",
+      "pinyin": "sì",
+      "tones": [
+        4
+      ],
+      "meaning": "four",
+      "example_zh": "一年有四个季节。",
+      "example_py": "Yī nián yǒu sì gè jìjié.",
+      "example_en": "A year has four seasons.",
+      "part_of_speech": "number",
+      "note": "Enclosing box radical 囗 represents four walls."
+    },
+    {
+      "id": "u2_wu",
+      "unit_id": 2,
+      "hanzi": "五",
+      "pinyin": "wǔ",
+      "tones": [
+        3
+      ],
+      "meaning": "five",
+      "example_zh": "现在五点了。",
+      "example_py": "Xiànzài wǔ diǎn le.",
+      "example_en": "It is five o'clock now.",
+      "part_of_speech": "number",
+      "note": "3rd dipping tone; trace top-down carefully."
+    },
+    {
+      "id": "u2_shi",
+      "unit_id": 2,
+      "hanzi": "十",
+      "pinyin": "shí",
+      "tones": [
+        2
+      ],
+      "meaning": "ten",
+      "example_zh": "我有十块钱。",
+      "example_py": "Wǒ yǒu shí kuài qián.",
+      "example_en": "I have ten yuan.",
+      "part_of_speech": "number",
+      "note": "Horizontal stroke first, then vertical cross."
+    },
+    {
+      "id": "u3_shi",
+      "unit_id": 3,
+      "hanzi": "是",
+      "pinyin": "shì",
+      "tones": [
+        4
+      ],
+      "meaning": "to be",
+      "example_zh": "我是学生。",
+      "example_py": "Wǒ shì xuésheng.",
+      "example_en": "I am a student.",
+      "part_of_speech": "verb",
+      "note": "Links two nouns; skip before simple adjectives."
+    },
+    {
+      "id": "u3_you",
+      "unit_id": 3,
+      "hanzi": "有",
+      "pinyin": "yǒu",
+      "tones": [
+        3
+      ],
+      "meaning": "to have",
+      "example_zh": "你有时间吗？",
+      "example_py": "Nǐ yǒu shíjiān ma?",
+      "example_en": "Do you have time?",
+      "part_of_speech": "verb",
+      "note": "Negated with 没 (没有), never 不."
+    },
+    {
+      "id": "u3_chi",
+      "unit_id": 3,
+      "hanzi": "吃",
+      "pinyin": "chī",
+      "tones": [
+        1
+      ],
+      "meaning": "to eat",
+      "example_zh": "我们吃米饭。",
+      "example_py": "Wǒmen chī mǐfàn.",
+      "example_en": "We eat rice.",
+      "part_of_speech": "verb",
+      "note": "Left radical 口 (mouth) hints at eating."
+    },
+    {
+      "id": "u3_he",
+      "unit_id": 3,
+      "hanzi": "喝",
+      "pinyin": "hē",
+      "tones": [
+        1
+      ],
+      "meaning": "to drink",
+      "example_zh": "我喝热茶。",
+      "example_py": "Wǒ hē rè chá.",
+      "example_en": "I drink hot tea.",
+      "part_of_speech": "verb",
+      "note": "Shares the 口 (mouth) radical with 吃."
+    },
+    {
+      "id": "u3_qu",
+      "unit_id": 3,
+      "hanzi": "去",
+      "pinyin": "qù",
+      "tones": [
+        4
+      ],
+      "meaning": "to go",
+      "example_zh": "我去北京。",
+      "example_py": "Wǒ qù Běijīng.",
+      "example_en": "I am going to Beijing.",
+      "part_of_speech": "verb",
+      "note": "Follow directly with a destination: 去学校."
+    },
+    {
+      "id": "u3_kan",
+      "unit_id": 3,
+      "hanzi": "看",
+      "pinyin": "kàn",
+      "tones": [
+        4
+      ],
+      "meaning": "to look / watch / read",
+      "example_zh": "我看书。",
+      "example_py": "Wǒ kàn shū.",
+      "example_en": "I read a book.",
+      "part_of_speech": "verb",
+      "note": "Means look, watch TV, or read a book (看书)."
+    },
+    {
+      "id": "u4_zhongguo",
+      "unit_id": 4,
+      "hanzi": "中国",
+      "pinyin": "Zhōngguó",
+      "tones": [
+        1,
+        2
+      ],
+      "meaning": "China",
+      "example_zh": "我想去中国。",
+      "example_py": "Wǒ xiǎng qù Zhōngguó.",
+      "example_en": "I want to go to China.",
+      "part_of_speech": "noun",
+      "note": "Literally 'Middle Kingdom' (中 + 国)."
+    },
+    {
+      "id": "u4_ren",
+      "unit_id": 4,
+      "hanzi": "人",
+      "pinyin": "rén",
+      "tones": [
+        2
+      ],
+      "meaning": "person / people",
+      "example_zh": "这里有很多人。",
+      "example_py": "Zhèlǐ yǒu hěn duō rén.",
+      "example_en": "There are many people here.",
+      "part_of_speech": "noun",
+      "note": "Attach to any country name to form nationality."
+    },
+    {
+      "id": "u4_shui",
+      "unit_id": 4,
+      "hanzi": "水",
+      "pinyin": "shuǐ",
+      "tones": [
+        3
+      ],
+      "meaning": "water",
+      "example_zh": "请给我一杯水。",
+      "example_py": "Qǐng gěi wǒ yī bēi shuǐ.",
+      "example_en": "Please give me a glass of water.",
+      "part_of_speech": "noun",
+      "note": "3rd dipping tone; pictograph of flowing water."
+    },
+    {
+      "id": "u4_cha",
+      "unit_id": 4,
+      "hanzi": "茶",
+      "pinyin": "chá",
+      "tones": [
+        2
+      ],
+      "meaning": "tea",
+      "example_zh": "中国茶很好喝。",
+      "example_py": "Zhōngguó chá hěn hǎohē.",
+      "example_en": "Chinese tea is very tasty.",
+      "part_of_speech": "noun",
+      "note": "2nd rising tone; tea leaves + wood radical."
+    },
+    {
+      "id": "u4_da",
+      "unit_id": 4,
+      "hanzi": "大",
+      "pinyin": "dà",
+      "tones": [
+        4
+      ],
+      "meaning": "big / large",
+      "example_zh": "这个房子很大。",
+      "example_py": "Zhège fángzi hěn dà.",
+      "example_en": "This house is very big.",
+      "part_of_speech": "adjective",
+      "note": "Pictograph of a person stretching arms wide."
+    },
+    {
+      "id": "u4_xiao",
+      "unit_id": 4,
+      "hanzi": "小",
+      "pinyin": "xiǎo",
+      "tones": [
+        3
+      ],
+      "meaning": "small / little",
+      "example_zh": "那只小猫很可爱。",
+      "example_py": "Nà zhī xiǎo māo hěn kě'ài.",
+      "example_en": "That little cat is very cute.",
+      "part_of_speech": "adjective",
+      "note": "Opposite of 大; middle hook first, then side dots."
+    }
+  ],
+  "stroke_chars": [
+    {
+      "hanzi": "一",
+      "pinyin": "yī",
+      "meaning": "one",
+      "strokes": [
+        [
+          [
+            140.0,
+            500.0
+          ],
+          [
+            860.0,
+            500.0
+          ]
+        ]
+      ],
+      "radical": "一",
+      "radical_meaning": "one",
+      "tip": "Draw steadily left to right with a subtle upward tilt."
+    },
+    {
+      "hanzi": "二",
+      "pinyin": "èr",
+      "meaning": "two",
+      "strokes": [
+        [
+          [
+            220.0,
+            340.0
+          ],
+          [
+            780.0,
+            340.0
+          ]
+        ],
+        [
+          [
+            130.0,
+            720.0
+          ],
+          [
+            870.0,
+            720.0
+          ]
+        ]
+      ],
+      "radical": "二",
+      "radical_meaning": "two",
+      "tip": "Top stroke shorter; bottom stroke wider to anchor the character."
+    },
+    {
+      "hanzi": "三",
+      "pinyin": "sān",
+      "meaning": "three",
+      "strokes": [
+        [
+          [
+            210.0,
+            260.0
+          ],
+          [
+            790.0,
+            260.0
+          ]
+        ],
+        [
+          [
+            260.0,
+            500.0
+          ],
+          [
+            740.0,
+            500.0
+          ]
+        ],
+        [
+          [
+            130.0,
+            760.0
+          ],
+          [
+            870.0,
+            760.0
+          ]
+        ]
+      ],
+      "radical": "一",
+      "radical_meaning": "one",
+      "tip": "Keep even spacing: medium, shortest, longest."
+    },
+    {
+      "hanzi": "十",
+      "pinyin": "shí",
+      "meaning": "ten",
+      "strokes": [
+        [
+          [
+            130.0,
+            440.0
+          ],
+          [
+            870.0,
+            440.0
+          ]
+        ],
+        [
+          [
+            500.0,
+            140.0
+          ],
+          [
+            500.0,
+            880.0
+          ]
+        ]
+      ],
+      "radical": "十",
+      "radical_meaning": "ten",
+      "tip": "Always horizontal first, then vertical straight down the center."
+    },
+    {
+      "hanzi": "人",
+      "pinyin": "rén",
+      "meaning": "person",
+      "strokes": [
+        [
+          [
+            500.0,
+            150.0
+          ],
+          [
+            450.0,
+            420.0
+          ],
+          [
+            320.0,
+            680.0
+          ],
+          [
+            150.0,
+            860.0
+          ]
+        ],
+        [
+          [
+            450.0,
+            430.0
+          ],
+          [
+            600.0,
+            650.0
+          ],
+          [
+            850.0,
+            860.0
+          ]
+        ]
+      ],
+      "radical": "人",
+      "radical_meaning": "person",
+      "tip": "Sweeping left stroke first, then right leg leaning against it."
+    },
+    {
+      "hanzi": "大",
+      "pinyin": "dà",
+      "meaning": "big",
+      "strokes": [
+        [
+          [
+            150.0,
+            390.0
+          ],
+          [
+            850.0,
+            390.0
+          ]
+        ],
+        [
+          [
+            500.0,
+            140.0
+          ],
+          [
+            470.0,
+            460.0
+          ],
+          [
+            340.0,
+            710.0
+          ],
+          [
+            140.0,
+            870.0
+          ]
+        ],
+        [
+          [
+            480.0,
+            440.0
+          ],
+          [
+            630.0,
+            670.0
+          ],
+          [
+            860.0,
+            870.0
+          ]
+        ]
+      ],
+      "radical": "大",
+      "radical_meaning": "big",
+      "tip": "Horizontal stroke first, then left-falling, then right-falling."
+    },
+    {
+      "hanzi": "小",
+      "pinyin": "xiǎo",
+      "meaning": "small",
+      "strokes": [
+        [
+          [
+            500.0,
+            150.0
+          ],
+          [
+            500.0,
+            840.0
+          ],
+          [
+            420.0,
+            770.0
+          ]
+        ],
+        [
+          [
+            310.0,
+            420.0
+          ],
+          [
+            230.0,
+            580.0
+          ],
+          [
+            150.0,
+            700.0
+          ]
+        ],
+        [
+          [
+            690.0,
+            420.0
+          ],
+          [
+            780.0,
+            560.0
+          ],
+          [
+            860.0,
+            700.0
+          ]
+        ]
+      ],
+      "radical": "小",
+      "radical_meaning": "small",
+      "tip": "Center vertical hook first, then left dot, then right dot."
+    },
+    {
+      "hanzi": "中",
+      "pinyin": "zhōng",
+      "meaning": "middle / China",
+      "strokes": [
+        [
+          [
+            220.0,
+            340.0
+          ],
+          [
+            250.0,
+            640.0
+          ]
+        ],
+        [
+          [
+            220.0,
+            340.0
+          ],
+          [
+            780.0,
+            340.0
+          ],
+          [
+            750.0,
+            620.0
+          ]
+        ],
+        [
+          [
+            250.0,
+            620.0
+          ],
+          [
+            750.0,
+            620.0
+          ]
+        ],
+        [
+          [
+            500.0,
+            130.0
+          ],
+          [
+            500.0,
+            890.0
+          ]
+        ]
+      ],
+      "radical": "丨",
+      "radical_meaning": "vertical",
+      "tip": "Close the box before dropping the final center line straight through."
+    },
+    {
+      "hanzi": "水",
+      "pinyin": "shuǐ",
+      "meaning": "water",
+      "strokes": [
+        [
+          [
+            500.0,
+            130.0
+          ],
+          [
+            500.0,
+            860.0
+          ],
+          [
+            410.0,
+            780.0
+          ]
+        ],
+        [
+          [
+            180.0,
+            430.0
+          ],
+          [
+            390.0,
+            430.0
+          ],
+          [
+            290.0,
+            650.0
+          ],
+          [
+            140.0,
+            800.0
+          ]
+        ],
+        [
+          [
+            790.0,
+            290.0
+          ],
+          [
+            670.0,
+            410.0
+          ],
+          [
+            550.0,
+            490.0
+          ]
+        ],
+        [
+          [
+            530.0,
+            470.0
+          ],
+          [
+            680.0,
+            650.0
+          ],
+          [
+            860.0,
+            810.0
+          ]
+        ]
+      ],
+      "radical": "水",
+      "radical_meaning": "water",
+      "tip": "Center vertical hook first, then left wing, then right strokes."
+    },
+    {
+      "hanzi": "你",
+      "pinyin": "nǐ",
+      "meaning": "you",
+      "strokes": [
+        [
+          [
+            320.0,
+            150.0
+          ],
+          [
+            240.0,
+            360.0
+          ],
+          [
+            130.0,
+            540.0
+          ]
+        ],
+        [
+          [
+            250.0,
+            370.0
+          ],
+          [
+            250.0,
+            870.0
+          ]
+        ],
+        [
+          [
+            530.0,
+            150.0
+          ],
+          [
+            460.0,
+            330.0
+          ],
+          [
+            390.0,
+            460.0
+          ]
+        ],
+        [
+          [
+            470.0,
+            340.0
+          ],
+          [
+            830.0,
+            340.0
+          ],
+          [
+            740.0,
+            460.0
+          ]
+        ],
+        [
+          [
+            610.0,
+            350.0
+          ],
+          [
+            610.0,
+            860.0
+          ],
+          [
+            520.0,
+            780.0
+          ]
+        ],
+        [
+          [
+            450.0,
+            520.0
+          ],
+          [
+            380.0,
+            660.0
+          ],
+          [
+            330.0,
+            750.0
+          ]
+        ],
+        [
+          [
+            730.0,
+            520.0
+          ],
+          [
+            810.0,
+            650.0
+          ],
+          [
+            870.0,
+            760.0
+          ]
+        ]
+      ],
+      "radical": "亻",
+      "radical_meaning": "person",
+      "tip": "Complete the left person radical 亻 before the right side 尔."
+    },
+    {
+      "hanzi": "好",
+      "pinyin": "hǎo",
+      "meaning": "good",
+      "strokes": [
+        [
+          [
+            290.0,
+            170.0
+          ],
+          [
+            210.0,
+            560.0
+          ],
+          [
+            420.0,
+            740.0
+          ]
+        ],
+        [
+          [
+            410.0,
+            360.0
+          ],
+          [
+            340.0,
+            640.0
+          ],
+          [
+            150.0,
+            840.0
+          ]
+        ],
+        [
+          [
+            130.0,
+            440.0
+          ],
+          [
+            460.0,
+            390.0
+          ]
+        ],
+        [
+          [
+            530.0,
+            240.0
+          ],
+          [
+            820.0,
+            240.0
+          ],
+          [
+            670.0,
+            400.0
+          ]
+        ],
+        [
+          [
+            670.0,
+            400.0
+          ],
+          [
+            680.0,
+            860.0
+          ],
+          [
+            580.0,
+            780.0
+          ]
+        ],
+        [
+          [
+            470.0,
+            540.0
+          ],
+          [
+            880.0,
+            540.0
+          ]
+        ]
+      ],
+      "radical": "女",
+      "radical_meaning": "woman",
+      "tip": "Write 女 on the left slightly narrower so 子 fits cleanly beside it."
+    },
+    {
+      "hanzi": "我",
+      "pinyin": "wǒ",
+      "meaning": "I / me",
+      "strokes": [
+        [
+          [
+            430.0,
+            180.0
+          ],
+          [
+            300.0,
+            250.0
+          ],
+          [
+            180.0,
+            290.0
+          ]
+        ],
+        [
+          [
+            140.0,
+            440.0
+          ],
+          [
+            840.0,
+            370.0
+          ]
+        ],
+        [
+          [
+            330.0,
+            260.0
+          ],
+          [
+            330.0,
+            870.0
+          ],
+          [
+            240.0,
+            790.0
+          ]
+        ],
+        [
+          [
+            140.0,
+            660.0
+          ],
+          [
+            450.0,
+            540.0
+          ]
+        ],
+        [
+          [
+            550.0,
+            130.0
+          ],
+          [
+            600.0,
+            520.0
+          ],
+          [
+            720.0,
+            790.0
+          ],
+          [
+            860.0,
+            870.0
+          ],
+          [
+            880.0,
+            730.0
+          ]
+        ],
+        [
+          [
+            800.0,
+            460.0
+          ],
+          [
+            650.0,
+            670.0
+          ],
+          [
+            450.0,
+            830.0
+          ]
+        ],
+        [
+          [
+            670.0,
+            170.0
+          ],
+          [
+            790.0,
+            260.0
+          ]
+        ]
+      ],
+      "radical": "戈",
+      "radical_meaning": "halberd",
+      "tip": "Finish the left cluster before sweeping the long diagonal hook."
+    }
+  ]
 }

@@ -1,226 +1,252 @@
-import { useEffect, useState } from "react";
-import {
-  BarChart3,
-  BookOpen,
-  Flame,
-  Layers,
-  PenTool,
-} from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { api } from "./api";
-import { LearnTab } from "./components/LearnTab";
-import { ProgressTab } from "./components/ProgressTab";
-import { ReviewTab } from "./components/ReviewTab";
-import { WriteTab } from "./components/WriteTab";
+import { AppShell } from "./components/layout/AppShell";
 import type {
+  ActiveLessonRequest,
+  AnalyticsSnapshot,
   AppTab,
   Curriculum,
-  DailyChallenge,
-  StrokeChar,
+  DailyChallengeResponse,
   UserProgress,
+  UserSettings,
 } from "./types";
-import "./App.css";
+import { HomeView } from "./views/HomeView";
+import { LessonRunner } from "./views/LessonRunner";
+import { ListenView } from "./views/ListenView";
+import { PathView } from "./views/PathView";
+import { ProgressView } from "./views/ProgressView";
+import { ReviewView } from "./views/ReviewView";
+import { SettingsView } from "./views/SettingsView";
+import { WriteView } from "./views/WriteView";
 
-export default function App() {
-  const [tab, setTab] = useState<AppTab>("learn");
+const DEFAULT_SETTINGS: UserSettings = {
+  display_name: "Learner",
+  audio_rate: 0.9,
+  show_tone_colors: true,
+  show_pinyin_hints: true,
+  theme: "light",
+};
+
+const EMPTY_ANALYTICS: AnalyticsSnapshot = {
+  total_study_secs: 0,
+  total_sessions: 0,
+  total_reviews: 0,
+  correct_reviews: 0,
+  accuracy_pct: 0,
+  weekly: [],
+  unit_scores: [],
+  exercise_stats: [],
+  completed_lessons: [],
+};
+
+export function App() {
+  const [tab, setTab] = useState<AppTab>("home");
+  const [pathUnitId, setPathUnitId] = useState<number | undefined>(undefined);
   const [curriculum, setCurriculum] = useState<Curriculum | null>(null);
   const [progress, setProgress] = useState<UserProgress | null>(null);
-  const [dailyChallenge, setDailyChallenge] = useState<DailyChallenge | null>(null);
-  const [dailyCompleted, setDailyCompleted] = useState(false);
-  const [selectedStrokeHanzi, setSelectedStrokeHanzi] = useState("");
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [settings, setSettings] = useState<UserSettings>(DEFAULT_SETTINGS);
+  const [analytics, setAnalytics] = useState<AnalyticsSnapshot>(EMPTY_ANALYTICS);
+  const [daily, setDaily] = useState<DailyChallengeResponse | null>(null);
+  const [activeLesson, setActiveLesson] = useState<ActiveLessonRequest | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const refreshState = useCallback(async () => {
+    try {
+      const [prog, anl, dly] = await Promise.all([
+        api.getProgress(),
+        api.getAnalytics(),
+        api.getDailyChallenge(),
+      ]);
+      setProgress(prog);
+      setAnalytics(anl);
+      setDaily(dly);
+    } catch {
+      // Non-fatal refresh error
+    }
+  }, []);
 
   useEffect(() => {
     let active = true;
-    async function bootstrap() {
-      try {
-        const [cur, prog, daily] = await Promise.all([
-          api.getCurriculum(),
-          api.getProgress(),
-          api.getDailyChallenge(),
-        ]);
+    void Promise.all([
+      api.getCurriculum(),
+      api.getProgress(),
+      api.getSettings().catch(() => DEFAULT_SETTINGS),
+      api.getAnalytics().catch(() => EMPTY_ANALYTICS),
+      api.getDailyChallenge().catch(() => null),
+    ])
+      .then(([curr, prog, set, anl, dly]) => {
         if (!active) return;
-        setCurriculum(cur);
+        setCurriculum(curr);
         setProgress(prog);
-        setDailyChallenge(daily.challenge);
-        setDailyCompleted(daily.completed);
-        if (cur.stroke_chars[0]) {
-          setSelectedStrokeHanzi(cur.stroke_chars[0].hanzi);
-        }
-      } catch (err) {
+        setSettings(set);
+        setAnalytics(anl);
+        setDaily(dly);
+      })
+      .catch((err: unknown) => {
         if (!active) return;
-        setLoadError(
-          err instanceof Error
-            ? err.message
-            : "Failed connecting to Hanzi Studio Tauri backend",
-        );
-      }
-    }
-    void bootstrap();
+        setError(err instanceof Error ? err.message : "Failed to initialize Hanzi Studio.");
+      });
     return () => {
       active = false;
     };
   }, []);
 
-  const handleProgressUpdated = (next: UserProgress) => {
-    setProgress(next);
-    if (dailyChallenge && next.daily_challenge_date === dailyChallenge.date) {
-      setDailyCompleted(true);
-    } else if (!next.daily_challenge_date) {
-      setDailyCompleted(false);
-    }
+  useEffect(() => {
+    document.documentElement.dataset.theme = settings.theme === "dark" ? "dark" : "light";
+  }, [settings.theme]);
+
+  const dueCount = useMemo(() => {
+    if (!curriculum || !progress) return 0;
+    const nowEpoch = Math.floor(Date.now() / 1000);
+    return curriculum.items.filter((item) => {
+      const card = progress.cards[item.id];
+      return !card || card.next_due_epoch <= nowEpoch;
+    }).length;
+  }, [curriculum, progress]);
+
+  const handleNavigate = (nextTab: AppTab, unitId?: number) => {
+    if (unitId !== undefined) setPathUnitId(unitId);
+    setTab(nextTab);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleCurriculumUpdated = (next: Curriculum) => {
-    setCurriculum(next);
-    if (
-      next.stroke_chars.length > 0 &&
-      !next.stroke_chars.some((c) => c.hanzi === selectedStrokeHanzi)
-    ) {
-      setSelectedStrokeHanzi(next.stroke_chars[0].hanzi);
-    }
+  const handleToggleTheme = () => {
+    const next: UserSettings = {
+      ...settings,
+      theme: settings.theme === "dark" ? "light" : "dark",
+    };
+    setSettings(next);
     void api
-      .getDailyChallenge()
-      .then((daily) => {
-        setDailyChallenge(daily.challenge);
-        setDailyCompleted(daily.completed);
-      })
+      .updateSettings(next)
+      .then((saved) => setSettings(saved))
       .catch(() => {});
   };
 
-  const handleQuickStroke = (char: StrokeChar) => {
-    setSelectedStrokeHanzi(char.hanzi);
-    setTab("write");
-  };
+  if (error) {
+    return (
+      <div className="hs-boot">
+        <span className="hs-brand-seal" aria-hidden="true">汉</span>
+        <h1 className="hs-page-title">Could not load Hanzi Studio</h1>
+        <p className="muted">{error}</p>
+      </div>
+    );
+  }
 
-  const nowEpoch = Math.floor(Date.now() / 1000);
-  const dueCount =
-    curriculum && progress
-      ? curriculum.items.filter((item) => {
-          const card = progress.cards[item.id];
-          return !card || card.next_due_epoch <= nowEpoch;
-        }).length
-      : 0;
+  if (!curriculum || !progress) {
+    return (
+      <div className="hs-boot">
+        <span className="hs-brand-seal" aria-hidden="true">汉</span>
+        <p className="muted">Opening your Mandarin atelier…</p>
+      </div>
+    );
+  }
+
+  if (activeLesson) {
+    return (
+      <LessonRunner
+        request={activeLesson}
+        curriculum={curriculum}
+        settings={settings}
+        onExit={() => setActiveLesson(null)}
+        onComplete={() => {
+          setActiveLesson(null);
+          void refreshState();
+        }}
+      />
+    );
+  }
 
   return (
-    <div className="app-shell">
-      <header className="app-header">
-        <div className="brand-lockup">
-          <span className="brand-seal" aria-hidden="true">
-            汉
-          </span>
-          <div>
-            <h1 className="brand-title">Hanzi Studio</h1>
-            <span className="brand-sub">HSK 1 · Mandarin Atelier</span>
-          </div>
-        </div>
+    <AppShell
+      tab={tab}
+      onSelectTab={(t) => handleNavigate(t)}
+      progress={progress}
+      settings={settings}
+      dueCount={dueCount}
+      onToggleTheme={handleToggleTheme}
+    >
+      {tab === "home" && (
+        <HomeView
+          curriculum={curriculum}
+          progress={progress}
+          settings={settings}
+          analytics={analytics}
+          daily={daily}
+          dueCount={dueCount}
+          onNavigate={handleNavigate}
+          onStartLesson={(req) => setActiveLesson(req)}
+        />
+      )}
 
-        {progress && (
-          <div className="header-stats">
-            <span className="stat-chip stat-chip--streak">
-              <Flame size={14} /> {progress.streak_days}d
-            </span>
-            <span className="stat-chip">
-              {progress.today_xp}/{progress.daily_goal_xp} XP
-            </span>
-          </div>
-        )}
-      </header>
+      {tab === "path" && (
+        <PathView
+          curriculum={curriculum}
+          progress={progress}
+          analytics={analytics}
+          settings={settings}
+          initialUnitId={pathUnitId}
+          onStartLesson={(req) => setActiveLesson(req)}
+        />
+      )}
 
-      <main className="app-main">
-        {loadError && (
-          <div className="empty-state-card">
-            <h3>Startup Error</h3>
-            <p className="muted">{loadError}</p>
-          </div>
-        )}
+      {tab === "review" && (
+        <ReviewView
+          curriculum={curriculum}
+          progress={progress}
+          settings={settings}
+          onProgressUpdated={setProgress}
+          onReviewed={() => {
+            void api.getAnalytics().then(setAnalytics).catch(() => {});
+          }}
+        />
+      )}
 
-        {!loadError && (!curriculum || !progress) && (
-          <div className="empty-state-card">
-            <p className="muted">Loading local HSK 1 deck and SQLite profile…</p>
-          </div>
-        )}
+      {tab === "listen" && (
+        <ListenView
+          curriculum={curriculum}
+          settings={settings}
+          onSessionLogged={() => {
+            void api.getAnalytics().then(setAnalytics).catch(() => {});
+          }}
+        />
+      )}
 
-        {curriculum && progress && (
-          <>
-            {tab === "learn" && (
-              <LearnTab
-                curriculum={curriculum}
-                progress={progress}
-                dailyChallenge={dailyChallenge}
-                dailyCompleted={dailyCompleted}
-                onProgressUpdated={handleProgressUpdated}
-                onQuickStroke={handleQuickStroke}
-              />
-            )}
+      {tab === "write" && (
+        <WriteView
+          curriculum={curriculum}
+          settings={settings}
+          onSessionLogged={() => {
+            void api.getAnalytics().then(setAnalytics).catch(() => {});
+          }}
+        />
+      )}
 
-            {tab === "review" && (
-              <ReviewTab
-                curriculum={curriculum}
-                progress={progress}
-                onProgressUpdated={handleProgressUpdated}
-              />
-            )}
+      {tab === "progress" && (
+        <ProgressView
+          curriculum={curriculum}
+          progress={progress}
+          analytics={analytics}
+        />
+      )}
 
-            {tab === "write" && (
-              <WriteTab
-                strokeChars={curriculum.stroke_chars}
-                selectedHanzi={selectedStrokeHanzi}
-                onSelectHanzi={setSelectedStrokeHanzi}
-              />
-            )}
-
-            {tab === "progress" && (
-              <ProgressTab
-                curriculum={curriculum}
-                progress={progress}
-                onProgressUpdated={handleProgressUpdated}
-                onCurriculumUpdated={handleCurriculumUpdated}
-              />
-            )}
-          </>
-        )}
-      </main>
-
-      <nav className="bottom-nav" aria-label="Primary navigation">
-        <button
-          type="button"
-          className={`nav-item ${tab === "learn" ? "nav-item--active" : ""}`}
-          onClick={() => setTab("learn")}
-        >
-          <BookOpen size={20} />
-          <span>Learn</span>
-        </button>
-
-        <button
-          type="button"
-          className={`nav-item ${tab === "review" ? "nav-item--active" : ""}`}
-          onClick={() => setTab("review")}
-        >
-          <span className="nav-icon-wrap">
-            <Layers size={20} />
-            {dueCount > 0 && <span className="nav-badge">{dueCount}</span>}
-          </span>
-          <span>Review</span>
-        </button>
-
-        <button
-          type="button"
-          className={`nav-item ${tab === "write" ? "nav-item--active" : ""}`}
-          onClick={() => setTab("write")}
-        >
-          <PenTool size={20} />
-          <span>Write</span>
-        </button>
-
-        <button
-          type="button"
-          className={`nav-item ${tab === "progress" ? "nav-item--active" : ""}`}
-          onClick={() => setTab("progress")}
-        >
-          <BarChart3 size={20} />
-          <span>Progress</span>
-        </button>
-      </nav>
-    </div>
+      {tab === "settings" && (
+        <SettingsView
+          curriculum={curriculum}
+          progress={progress}
+          settings={settings}
+          onSettingsChange={setSettings}
+          onProgressUpdated={setProgress}
+          onCurriculumUpdated={(next) => {
+            setCurriculum(next);
+            void refreshState();
+          }}
+          onResetComplete={() => {
+            void refreshState();
+          }}
+        />
+      )}
+    </AppShell>
   );
 }
+
+export default App;

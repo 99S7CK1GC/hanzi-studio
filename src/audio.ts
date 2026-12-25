@@ -22,14 +22,18 @@ export function stopSpeaking(): void {
 }
 
 /**
- * Speaks Mandarin text:
+ * Speaks Mandarin text with configurable playback speed:
  * 1) Uses Rust `synthesize_tts` WAV bytes when desktop `espeak-ng` is present.
  * 2) Falls back cleanly to Android/WebView `speechSynthesis` (`zh-CN`).
  */
-export async function speakMandarin(text: string): Promise<"wav" | "webspeech" | "unavailable"> {
+export async function speakMandarin(
+  text: string,
+  rate = 0.9,
+): Promise<"wav" | "webspeech" | "unavailable"> {
   const trimmed = text.trim();
   if (!trimmed) return "unavailable";
 
+  const safeRate = Math.max(0.5, Math.min(1.4, rate));
   stopSpeaking();
 
   try {
@@ -39,6 +43,7 @@ export async function speakMandarin(text: string): Promise<"wav" | "webspeech" |
       const blob = new Blob([bytes], { type: "audio/wav" });
       activeBlobUrl = URL.createObjectURL(blob);
       activeAudio = new Audio(activeBlobUrl);
+      activeAudio.playbackRate = safeRate;
       activeAudio.onended = cleanupAudio;
       activeAudio.onerror = cleanupAudio;
       await activeAudio.play();
@@ -52,7 +57,7 @@ export async function speakMandarin(text: string): Promise<"wav" | "webspeech" |
     return new Promise((resolve) => {
       const utter = new SpeechSynthesisUtterance(trimmed);
       utter.lang = "zh-CN";
-      utter.rate = 0.86;
+      utter.rate = safeRate;
       const voices = window.speechSynthesis.getVoices();
       const zhVoice = voices.find((v) => v.lang.toLowerCase().startsWith("zh"));
       if (zhVoice) {

@@ -13,8 +13,10 @@
     "windows": [
       {
         "title": "Hanzi Studio",
-        "width": 412,
-        "height": 880
+        "width": 1280,
+        "height": 820,
+        "minWidth": 900,
+        "minHeight": 620
       }
     ],
     "security": {
