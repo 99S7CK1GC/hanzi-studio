@@ -140,6 +140,8 @@ jobs:
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$APK" --clobber
+          elif [ -f .github/RELEASE_NOTES.md ]; then
+            gh release create "$TAG" "$APK" --title "Hanzi Studio $TAG" --notes-file .github/RELEASE_NOTES.md
           else
             gh release create "$TAG" "$APK" --title "Hanzi Studio $TAG" --notes "Android APK for Hanzi Studio $TAG."
           fi

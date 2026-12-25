@@ -49,6 +49,16 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
+      - name: Load release notes
+        id: notes
+        shell: bash
+        run: |
+          {
+            echo "body<<EOF_NOTES"
+            cat .github/RELEASE_NOTES.md
+            echo "EOF_NOTES"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Build and publish Tauri release
         uses: tauri-apps/tauri-action@v0
         env:
@@ -56,17 +66,7 @@ jobs:
         with:
           tagName: v__VERSION__
           releaseName: "Hanzi Studio v__VERSION__"
-          releaseBody: |
-            Desktop installers for **Hanzi Studio v__VERSION__** (Tauri v2 + React 19 + bundled SQLite).
-
-            ### What's New in v0.2.0
-            - **24 structured units (144 words, 52 stroke chars):** Units 1–4 are bundled offline; open **Settings → Check for Lesson Updates** to install **Packs 2–4 (Units 5–24)** in one tap without reinstalling.
-            - **Native human Mandarin audio:** 177 bundled MP3 recordings (`hugolpz/audio-cmn`, CC-BY-SA) with automatic fallback for full sentences.
-            - **Graded Stories & Scene Flashcards:** 2 complete CC BY 4.0 stories adapted from *一字一世界 by @pourteaux* (`chinesereader.net`) with offline tap-to-define glosses and interactive chapter flip flashcards.
-            - **Warm Rice-Paper Atelier art & motif plates:** 13 bundled editorial WebP illustrations plus cohesive woodblock motif plates across every unit and story.
-            - **Dark Mode:** Inkstone dark theme toggle in **Settings**.
-
-            Linux builds include `.AppImage`, `.deb`, and `.rpm`; Windows includes `.msi` and NSIS `.exe`; macOS includes `.dmg`. Android arm64 APK is attached separately by the Android APK workflow.
+          releaseBody: ${{ steps.notes.outputs.body }}
           releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}
