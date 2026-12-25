@@ -429,7 +429,7 @@ export function SettingsView({
               <div className="cap-row">
                 <CheckCircle2 size={16} className="ok-text" style={{ flexShrink: 0, marginTop: 2 }} />
                 <span>
-                  <strong>Mandarin audio:</strong> Local <code>espeak-ng</code> WAV synthesis with automatic Web Speech fallback &amp; speed control.
+                  <strong>Mandarin audio:</strong> Native human word recordings (CC-BY-SA via <code>hugolpz/audio-cmn</code> — Yue Tan &amp; Chen Wang), with local <code>espeak-ng</code> / Web Speech fallback for full sentences.
                 </span>
               </div>
               <div className="cap-row">
