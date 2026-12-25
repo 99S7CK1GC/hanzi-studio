@@ -8,7 +8,18 @@
       "version": "1.0.0",
       "file": "pack_02_u05_u10.json",
       "url": "https://raw.githubusercontent.com/99S7CK1GC/hanzi-studio/main/content/packs/pack_02_u05_u10.json",
-      "sha256": "7c5cc64243777bd0ebc6403ed52d7fd3cea9b1d6ccf1b5196d574a823da0482c",
+      "sha256": "9abfa9f4fe4501233463c759120c3c376e496e93c1a1c722b67ca2a980940c56",
+      "units": 6,
+      "items": 36,
+      "stroke_chars": 12
+    },
+    {
+      "id": "hsk1_pack3",
+      "title": "HSK 1–2 Pack 3 · Units 11–16",
+      "version": "1.0.0",
+      "file": "pack_03_u11_u16.json",
+      "url": "https://raw.githubusercontent.com/99S7CK1GC/hanzi-studio/main/content/packs/pack_03_u11_u16.json",
+      "sha256": "5c637874d768068379e015444041777e70f86b90e3cf324d7ba38f261c09179e",
       "units": 6,
       "items": 36,
       "stroke_chars": 12

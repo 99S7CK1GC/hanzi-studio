@@ -3,32 +3,705 @@
     {
       "id": 5,
       "title": "Unit 5 · Numbers 6–9 & Counting",
-      "subtitle": "Completing 0–9 and the core measure word 个"
+      "subtitle": "Completing 0–9 and the core measure word 个",
+      "level": "HSK 1",
+      "est_minutes": 15,
+      "objectives": [
+        "Complete the digits 0–9 with 零, 六, 七, 八, and 九",
+        "Use the universal measure word 个 (gè) between numbers and nouns"
+      ],
+      "outcome": "You can count any group of people or everyday objects from 0 to 10.",
+      "grammar": [
+        {
+          "id": "u5_g1",
+          "title": "The Measure Word 个 (gè)",
+          "pattern": "Number + 个 + Noun",
+          "explanation": "Whenever you count a noun in Mandarin, insert a measure word. 个 (gè) is the most common general measure word for people, apples, and everyday items.",
+          "examples": [
+            {
+              "zh": "一个人",
+              "py": "yí gè rén",
+              "en": "One person"
+            },
+            {
+              "zh": "六个苹果",
+              "py": "liù gè píngguǒ",
+              "en": "Six apples"
+            }
+          ],
+          "common_mistake": "Do not omit 个 when saying 'one person' or 'three friends' (三个人, 三个朋友)."
+        },
+        {
+          "id": "u5_g2",
+          "title": "Saying Zero with 零 (líng)",
+          "pattern": "Digit-by-digit reading for codes & years",
+          "explanation": "Read phone numbers and room numbers digit by digit using 零 for zero.",
+          "examples": [
+            {
+              "zh": "六七八九零",
+              "py": "liù qī bā jiǔ líng",
+              "en": "6-7-8-9-0"
+            },
+            {
+              "zh": "八个",
+              "py": "bā gè",
+              "en": "Eight (items)"
+            }
+          ],
+          "common_mistake": "Remember 零 is 2nd (rising) tone, líng."
+        }
+      ],
+      "dialogue": {
+        "title": "Counting Friends",
+        "context": "Checking how many seats are needed.",
+        "lines": [
+          {
+            "speaker": "Kai",
+            "zh": "有几个人？",
+            "py": "Yǒu jǐ gè rén?",
+            "en": "How many people are there?"
+          },
+          {
+            "speaker": "Min",
+            "zh": "六个人。",
+            "py": "Liù gè rén.",
+            "en": "Six people."
+          },
+          {
+            "speaker": "Kai",
+            "zh": "好，七个杯子。",
+            "py": "Hǎo, qī gè bēizi.",
+            "en": "Okay, seven cups."
+          }
+        ],
+        "question": "How many people does Min count?",
+        "choices": [
+          "Five (五)",
+          "Six (六)",
+          "Seven (七)",
+          "Eight (八)"
+        ],
+        "answer_idx": 1
+      },
+      "lesson_plan": [
+        {
+          "id": "u5-vocab",
+          "kind": "vocab",
+          "title": "Digits 6–9, 0 & 个",
+          "subtitle": "Complete 0–10 counting",
+          "est_minutes": 4
+        },
+        {
+          "id": "u5-grammar",
+          "kind": "grammar",
+          "title": "Measure Word 个",
+          "subtitle": "Number + 个 + Noun",
+          "est_minutes": 3
+        },
+        {
+          "id": "u5-dialogue",
+          "kind": "dialogue",
+          "title": "Counting Friends",
+          "subtitle": "Conversation & listening",
+          "est_minutes": 4
+        },
+        {
+          "id": "u5-quiz",
+          "kind": "quiz",
+          "title": "Unit Mastery Quiz",
+          "subtitle": "Measure words & strokes",
+          "est_minutes": 4
+        }
+      ]
     },
     {
       "id": 6,
       "title": "Unit 6 · Family & Friends",
-      "subtitle": "Parents, home, she, and plural marker 们"
+      "subtitle": "Parents, home, she, and plural marker 们",
+      "level": "HSK 1",
+      "est_minutes": 15,
+      "objectives": [
+        "Talk about family and friends using 爸爸, 妈妈, 家, 朋友, and 她",
+        "Pluralize pronouns and people nouns with 们 (men)"
+      ],
+      "outcome": "You can introduce your family members and talk about groups of people.",
+      "grammar": [
+        {
+          "id": "u6_g1",
+          "title": "Plural Marker 们 (men)",
+          "pattern": "Pronoun / People Noun + 们",
+          "explanation": "Attach the neutral-tone suffix 们 to pronouns (我们 we, 你们 you all, 他们 they) or people words (朋友们 friends) to make them plural.",
+          "examples": [
+            {
+              "zh": "我们是朋友。",
+              "py": "Wǒmen shì péngyou.",
+              "en": "We are friends."
+            },
+            {
+              "zh": "他们去北京。",
+              "py": "Tāmen qù Běijīng.",
+              "en": "They go to Beijing."
+            }
+          ],
+          "common_mistake": "Never use 们 after a specific number (say 三个人, not 三个人们)."
+        },
+        {
+          "id": "u6_g2",
+          "title": "Same Sound: 他 vs. 她",
+          "pattern": "他 (tā) = he | 她 (tā) = she",
+          "explanation": "Both 他 and 她 are pronounced identically as tā (1st tone). Only the left radical changes: 亻 (person) vs. 女 (woman).",
+          "examples": [
+            {
+              "zh": "她是我妈妈。",
+              "py": "Tā shì wǒ māma.",
+              "en": "She is my mom."
+            },
+            {
+              "zh": "他是我爸爸。",
+              "py": "Tā shì wǒ bàba.",
+              "en": "He is my dad."
+            }
+          ],
+          "common_mistake": "Do not try to pronounce 他 and 她 differently; context tells you who is meant in speech."
+        }
+      ],
+      "dialogue": {
+        "title": "Visiting Home",
+        "context": "Introducing a friend to mom.",
+        "lines": [
+          {
+            "speaker": "Tao",
+            "zh": "妈妈，她是我的朋友。",
+            "py": "Māma, tā shì wǒ de péngyou.",
+            "en": "Mom, she is my friend."
+          },
+          {
+            "speaker": "Mom",
+            "zh": "你好！欢迎来我家。",
+            "py": "Nǐ hǎo! Huānyíng lái wǒ jiā.",
+            "en": "Hello! Welcome to my home."
+          },
+          {
+            "speaker": "Friend",
+            "zh": "谢谢阿姨！",
+            "py": "Xièxie āyí!",
+            "en": "Thank you!"
+          }
+        ],
+        "question": "Who is Tao introducing to his mom?",
+        "choices": [
+          "His teacher",
+          "His dad",
+          "His friend",
+          "His brother"
+        ],
+        "answer_idx": 2
+      },
+      "lesson_plan": [
+        {
+          "id": "u6-vocab",
+          "kind": "vocab",
+          "title": "Family & Friends",
+          "subtitle": "爸爸, 妈妈, 家, 朋友, 她, 们",
+          "est_minutes": 4
+        },
+        {
+          "id": "u6-grammar",
+          "kind": "grammar",
+          "title": "Plurals & 他/她",
+          "subtitle": "Using 们 correctly",
+          "est_minutes": 3
+        },
+        {
+          "id": "u6-dialogue",
+          "kind": "dialogue",
+          "title": "Visiting Home",
+          "subtitle": "Natural family dialogue",
+          "est_minutes": 4
+        },
+        {
+          "id": "u6-quiz",
+          "kind": "quiz",
+          "title": "Unit Mastery Quiz",
+          "subtitle": "Recall, listening & 妈/她",
+          "est_minutes": 4
+        }
+      ]
     },
     {
       "id": 7,
       "title": "Unit 7 · Time & Days",
-      "subtitle": "Today, tomorrow, yesterday, hours, and years"
+      "subtitle": "Today, tomorrow, yesterday, hours, and years",
+      "level": "HSK 1",
+      "est_minutes": 16,
+      "objectives": [
+        "Talk about 今天, 明天, 昨天, 现在, 点, and 年",
+        "Place time words in the correct Chinese position (before the verb)"
+      ],
+      "outcome": "You can state when events happen today, tomorrow, or at a specific hour.",
+      "grammar": [
+        {
+          "id": "u7_g1",
+          "title": "Where Time Words Go",
+          "pattern": "Subject + Time + Verb  (or  Time + Subject + Verb)",
+          "explanation": "Unlike English (where 'tomorrow' often goes at the end), Mandarin puts time words right before the verb or at the very start of the sentence.",
+          "examples": [
+            {
+              "zh": "我明天去学校。",
+              "py": "Wǒ míngtiān qù xuéxiào.",
+              "en": "I go to school tomorrow."
+            },
+            {
+              "zh": "今天我很忙。",
+              "py": "Jīntiān wǒ hěn máng.",
+              "en": "Today I am busy."
+            }
+          ],
+          "common_mistake": "Avoid placing 今天 or 明天 at the end of the sentence."
+        },
+        {
+          "id": "u7_g2",
+          "title": "Telling the Hour with 点 (diǎn)",
+          "pattern": "Number + 点",
+          "explanation": "Say the hour number followed immediately by 点 (diǎn) to express o'clock. No verb is strictly needed: 现在三点 (It is 3 o'clock now).",
+          "examples": [
+            {
+              "zh": "现在八点。",
+              "py": "Xiànzài bā diǎn.",
+              "en": "It is 8 o'clock now."
+            },
+            {
+              "zh": "明天九点见。",
+              "py": "Míngtiān jiǔ diǎn jiàn.",
+              "en": "See you at 9 tomorrow."
+            }
+          ],
+          "common_mistake": "Remember you do not need 是 when telling the time with 现在."
+        }
+      ],
+      "dialogue": {
+        "title": "Making Plans",
+        "context": "Agreeing on a time to meet.",
+        "lines": [
+          {
+            "speaker": "Jin",
+            "zh": "现在几点？",
+            "py": "Xiànzài jǐ diǎn?",
+            "en": "What time is it now?"
+          },
+          {
+            "speaker": "Lian",
+            "zh": "现在五点。",
+            "py": "Xiànzài wǔ diǎn.",
+            "en": "It is five o'clock now."
+          },
+          {
+            "speaker": "Jin",
+            "zh": "我们明天去喝茶吧！",
+            "py": "Wǒmen míngtiān qù hē chá ba!",
+            "en": "Let's go drink tea tomorrow!"
+          }
+        ],
+        "question": "When do they plan to drink tea?",
+        "choices": [
+          "Yesterday (昨天)",
+          "Today (今天)",
+          "Tomorrow (明天)",
+          "Next year (明年)"
+        ],
+        "answer_idx": 2
+      },
+      "lesson_plan": [
+        {
+          "id": "u7-vocab",
+          "kind": "vocab",
+          "title": "Time & Days",
+          "subtitle": "今天, 明天, 昨天, 现在, 点, 年",
+          "est_minutes": 4
+        },
+        {
+          "id": "u7-grammar",
+          "kind": "grammar",
+          "title": "Time-Word Placement",
+          "subtitle": "Subject + Time + Verb",
+          "est_minutes": 4
+        },
+        {
+          "id": "u7-dialogue",
+          "kind": "dialogue",
+          "title": "Making Plans",
+          "subtitle": "Asking & telling hours",
+          "est_minutes": 4
+        },
+        {
+          "id": "u7-quiz",
+          "kind": "quiz",
+          "title": "Unit Mastery Quiz",
+          "subtitle": "Time phrases & 天/年",
+          "est_minutes": 4
+        }
+      ]
     },
     {
       "id": 8,
       "title": "Unit 8 · Questions & Negation",
-      "subtitle": "Asking yes/no, what, who, where, how, and not"
+      "subtitle": "Asking yes/no, what, who, where, how, and not",
+      "level": "HSK 1",
+      "est_minutes": 17,
+      "objectives": [
+        "Turn any statement into a yes/no question with 吗 (ma)",
+        "Ask who, what, where, and how without rearranging word order",
+        "Negate verbs and adjectives with 不 (bù)"
+      ],
+      "outcome": "You can ask everyday questions and answer 'no' naturally.",
+      "grammar": [
+        {
+          "id": "u8_g1",
+          "title": "Yes/No Questions with 吗 (ma)",
+          "pattern": "Statement + 吗？",
+          "explanation": "Keep the statement in exact normal word order and add the neutral-tone particle 吗 at the end.",
+          "examples": [
+            {
+              "zh": "你是学生吗？",
+              "py": "Nǐ shì xuéshēng ma?",
+              "en": "Are you a student?"
+            },
+            {
+              "zh": "你喝咖啡吗？",
+              "py": "Nǐ hē kāfēi ma?",
+              "en": "Do you drink coffee?"
+            }
+          ],
+          "common_mistake": "Never combine 吗 with question words like 什么 or 谁 in the same sentence."
+        },
+        {
+          "id": "u8_g2",
+          "title": "Negation & Tone Change of 不 (bù)",
+          "pattern": "不 + Verb/Adjective  (不 + 4th tone → bú)",
+          "explanation": "Place 不 right before the verb or adjective to negate it. When 不 precedes another 4th-tone syllable (like 不是, 不去), 不 rises to 2nd tone (bú).",
+          "examples": [
+            {
+              "zh": "我不喝茶。",
+              "py": "Wǒ bù hē chá.",
+              "en": "I don't drink tea."
+            },
+            {
+              "zh": "他不是老师。",
+              "py": "Tā bú shì lǎoshī.",
+              "en": "He is not a teacher."
+            }
+          ],
+          "common_mistake": "Do not negate 有 with 不; use 没 (méi yǒu) for 'do not have'."
+        }
+      ],
+      "dialogue": {
+        "title": "Asking Around",
+        "context": "Two new acquaintances chat at a café.",
+        "lines": [
+          {
+            "speaker": "Nora",
+            "zh": "你是谁？你去哪儿？",
+            "py": "Nǐ shì shéi? Nǐ qù nǎr?",
+            "en": "Who are you? Where are you going?"
+          },
+          {
+            "speaker": "Sam",
+            "zh": "我是学生。我去学校。",
+            "py": "Wǒ shì xuéshēng. Wǒ qù xuéxiào.",
+            "en": "I am a student. I'm going to school."
+          },
+          {
+            "speaker": "Nora",
+            "zh": "你喝咖啡吗？",
+            "py": "Nǐ hē kāfēi ma?",
+            "en": "Do you drink coffee?"
+          },
+          {
+            "speaker": "Sam",
+            "zh": "我不喝咖啡，我喝水。",
+            "py": "Wǒ bù hē kāfēi, wǒ hē shuǐ.",
+            "en": "I don't drink coffee; I drink water."
+          }
+        ],
+        "question": "Does Sam drink coffee?",
+        "choices": [
+          "Yes, every day",
+          "No, he drinks water",
+          "He drinks tea",
+          "He didn't answer"
+        ],
+        "answer_idx": 1
+      },
+      "lesson_plan": [
+        {
+          "id": "u8-vocab",
+          "kind": "vocab",
+          "title": "Questions & Negation",
+          "subtitle": "吗, 什么, 谁, 哪儿, 怎么, 不",
+          "est_minutes": 4
+        },
+        {
+          "id": "u8-grammar",
+          "kind": "grammar",
+          "title": "吗 & 不 Tone Rule",
+          "subtitle": "In-situ questions & negation",
+          "est_minutes": 4
+        },
+        {
+          "id": "u8-dialogue",
+          "kind": "dialogue",
+          "title": "Asking Around",
+          "subtitle": "Questions in real speech",
+          "est_minutes": 4
+        },
+        {
+          "id": "u8-quiz",
+          "kind": "quiz",
+          "title": "Unit Mastery Quiz",
+          "subtitle": "Question particles & 不",
+          "est_minutes": 5
+        }
+      ]
     },
     {
       "id": 9,
       "title": "Unit 9 · Food & Drinks",
-      "subtitle": "Meals, dishes, fruit, coffee, and cups"
+      "subtitle": "Meals, dishes, fruit, coffee, and cups",
+      "level": "HSK 1",
+      "est_minutes": 15,
+      "objectives": [
+        "Order common dishes and drinks: 米饭, 菜, 水果, 苹果, and 咖啡",
+        "Use 杯 (bēi) as the measure word for cups and glasses"
+      ],
+      "outcome": "You can order food and drinks simply and ask for cups of tea or coffee.",
+      "grammar": [
+        {
+          "id": "u9_g1",
+          "title": "Measure Word 杯 (bēi) for Drinks",
+          "pattern": "Number + 杯 + Drink",
+          "explanation": "Use 杯 (bēi, cup/glass) instead of 个 when counting drinks like tea, water, or coffee.",
+          "examples": [
+            {
+              "zh": "一杯咖啡",
+              "py": "yì bēi kāfēi",
+              "en": "One cup of coffee"
+            },
+            {
+              "zh": "两杯茶",
+              "py": "liǎng bēi chá",
+              "en": "Two cups of tea"
+            }
+          ],
+          "common_mistake": "Say 一杯水 rather than 一个水 when ordering a glass of water."
+        },
+        {
+          "id": "u9_g2",
+          "title": "Food Categories: 菜 & 水果",
+          "pattern": "米饭 (rice) + 菜 (dishes/sides)",
+          "explanation": "In Mandarin meals, 米饭 refers specifically to cooked rice while 菜 covers cooked dishes, vegetables, or sides served with it.",
+          "examples": [
+            {
+              "zh": "我吃米饭和菜。",
+              "py": "Wǒ chī mǐfàn hé cài.",
+              "en": "I eat rice and dishes."
+            },
+            {
+              "zh": "苹果是水果。",
+              "py": "Píngguǒ shì shuǐguǒ.",
+              "en": "Apples are fruit."
+            }
+          ],
+          "common_mistake": "Use 吃 for food and 喝 for drinks — never 吃咖啡."
+        }
+      ],
+      "dialogue": {
+        "title": "At the Café",
+        "context": "Ordering a simple snack and drink.",
+        "lines": [
+          {
+            "speaker": "Server",
+            "zh": "你好！你吃什么？",
+            "py": "Nǐ hǎo! Nǐ chī shénme?",
+            "en": "Hello! What will you eat?"
+          },
+          {
+            "speaker": "Guest",
+            "zh": "我吃米饭和菜。",
+            "py": "Wǒ chī mǐfàn hé cài.",
+            "en": "I'll have rice and dishes."
+          },
+          {
+            "speaker": "Server",
+            "zh": "你喝咖啡吗？",
+            "py": "Nǐ hē kāfēi ma?",
+            "en": "Do you want coffee?"
+          },
+          {
+            "speaker": "Guest",
+            "zh": "一杯咖啡，谢谢！",
+            "py": "Yì bēi kāfēi, xièxie!",
+            "en": "One cup of coffee, thank you!"
+          }
+        ],
+        "question": "How many cups of coffee does the guest order?",
+        "choices": [
+          "One cup (一杯)",
+          "Two cups (两杯)",
+          "None",
+          "Three cups (三杯)"
+        ],
+        "answer_idx": 0
+      },
+      "lesson_plan": [
+        {
+          "id": "u9-vocab",
+          "kind": "vocab",
+          "title": "Food & Drink Words",
+          "subtitle": "米饭, 菜, 水果, 苹果, 杯, 咖啡",
+          "est_minutes": 4
+        },
+        {
+          "id": "u9-grammar",
+          "kind": "grammar",
+          "title": "杯 & Meal Vocabulary",
+          "subtitle": "Counting cups & dishes",
+          "est_minutes": 3
+        },
+        {
+          "id": "u9-dialogue",
+          "kind": "dialogue",
+          "title": "At the Café",
+          "subtitle": "Ordering conversation",
+          "est_minutes": 4
+        },
+        {
+          "id": "u9-quiz",
+          "kind": "quiz",
+          "title": "Unit Mastery Quiz",
+          "subtitle": "Order drills & recall",
+          "est_minutes": 4
+        }
+      ]
     },
     {
       "id": 10,
       "title": "Unit 10 · School & Work",
-      "subtitle": "Books, study, teachers, students, and jobs"
+      "subtitle": "Books, study, teachers, students, and jobs",
+      "level": "HSK 1",
+      "est_minutes": 16,
+      "objectives": [
+        "Talk about school, study, and roles: 书, 学习, 老师, 学生, 学校, and 工作",
+        "Use 在 (at) and 去 (go to) naturally with places like 学校"
+      ],
+      "outcome": "You can introduce your role as a student or worker and talk about studying Mandarin.",
+      "grammar": [
+        {
+          "id": "u10_g1",
+          "title": "Action + Object: 学习 & 看书",
+          "pattern": "Verb + Object (学习中文 / 看书)",
+          "explanation": "Chinese pairs 学习 (to study) directly with the subject, while 'reading' in general is often expressed as 看书 (lit. 'look at book').",
+          "examples": [
+            {
+              "zh": "我学习中文。",
+              "py": "Wǒ xuéxí Zhōngwén.",
+              "en": "I study Chinese."
+            },
+            {
+              "zh": "学生在学校看书。",
+              "py": "Xuéshēng zài xuéxiào kàn shū.",
+              "en": "Students read at school."
+            }
+          ],
+          "common_mistake": "Keep 工作 as either a verb ('to work') or a noun ('a job') — both use the exact same characters."
+        },
+        {
+          "id": "u10_g2",
+          "title": "Location Before the Verb",
+          "pattern": "Subject + 在 + Place + Verb",
+          "explanation": "In Mandarin, where an action happens goes BEFORE the verb, right after the subject and time.",
+          "examples": [
+            {
+              "zh": "他在学校工作。",
+              "py": "Tā zài xuéxiào gōngzuò.",
+              "en": "He works at school."
+            },
+            {
+              "zh": "老师今天在学校。",
+              "py": "Lǎoshī jīntiān zài xuéxiào.",
+              "en": "The teacher is at school today."
+            }
+          ],
+          "common_mistake": "Say 我在学校学习, not 我学习在学校."
+        }
+      ],
+      "dialogue": {
+        "title": "Campus Chat",
+        "context": "Meeting someone outside the library.",
+        "lines": [
+          {
+            "speaker": "Yue",
+            "zh": "你是老师吗？",
+            "py": "Nǐ shì lǎoshī ma?",
+            "en": "Are you a teacher?"
+          },
+          {
+            "speaker": "Dan",
+            "zh": "我不是老师，我是学生。",
+            "py": "Wǒ bú shì lǎoshī, wǒ shì xuéshēng.",
+            "en": "I am not a teacher; I am a student."
+          },
+          {
+            "speaker": "Yue",
+            "zh": "你学习什么？",
+            "py": "Nǐ xuéxí shénme?",
+            "en": "What do you study?"
+          },
+          {
+            "speaker": "Dan",
+            "zh": "我学习中文，也看书。",
+            "py": "Wǒ xuéxí Zhōngwén, yě kàn shū.",
+            "en": "I study Chinese and also read books."
+          }
+        ],
+        "question": "What is Dan's role?",
+        "choices": [
+          "Teacher (老师)",
+          "Student (学生)",
+          "Chef",
+          "Server"
+        ],
+        "answer_idx": 1
+      },
+      "lesson_plan": [
+        {
+          "id": "u10-vocab",
+          "kind": "vocab",
+          "title": "School & Work",
+          "subtitle": "书, 学习, 老师, 学生, 学校, 工作",
+          "est_minutes": 4
+        },
+        {
+          "id": "u10-grammar",
+          "kind": "grammar",
+          "title": "Place Before Verb",
+          "subtitle": "在 + Place + Action",
+          "est_minutes": 4
+        },
+        {
+          "id": "u10-dialogue",
+          "kind": "dialogue",
+          "title": "Campus Chat",
+          "subtitle": "Introducing roles & study",
+          "est_minutes": 4
+        },
+        {
+          "id": "u10-quiz",
+          "kind": "quiz",
+          "title": "Unit Mastery Quiz",
+          "subtitle": "HSK 1 wrap-up & 书/生",
+          "est_minutes": 4
+        }
+      ]
     }
   ],
   "items": [
@@ -43,7 +716,9 @@
       "meaning": "six",
       "example_zh": "我有六个苹果。",
       "example_py": "Wǒ yǒu liù gè píngguǒ.",
-      "example_en": "I have six apples."
+      "example_en": "I have six apples.",
+      "part_of_speech": "number",
+      "note": "4th falling tone; sharp downward drop."
     },
     {
       "id": "u5_qi",
@@ -56,7 +731,9 @@
       "meaning": "seven",
       "example_zh": "现在七点了。",
       "example_py": "Xiànzài qī diǎn le.",
-      "example_en": "It is seven o'clock now."
+      "example_en": "It is seven o'clock now.",
+      "part_of_speech": "number",
+      "note": "1st high flat tone; keep steady pitch."
     },
     {
       "id": "u5_ba",
@@ -69,7 +746,9 @@
       "meaning": "eight",
       "example_zh": "她有八本书。",
       "example_py": "Tā yǒu bā běn shū.",
-      "example_en": "She has eight books."
+      "example_en": "She has eight books.",
+      "part_of_speech": "number",
+      "note": "Lucky number in Chinese culture (sounds like 'prosper')."
     },
     {
       "id": "u5_jiu",
@@ -82,7 +761,9 @@
       "meaning": "nine",
       "example_zh": "我们九点去学校。",
       "example_py": "Wǒmen jiǔ diǎn qù xuéxiào.",
-      "example_en": "We go to school at nine o'clock."
+      "example_en": "We go to school at nine o'clock.",
+      "part_of_speech": "number",
+      "note": "3rd dipping tone; often written with one curved sweep."
     },
     {
       "id": "u5_ling",
@@ -95,7 +776,9 @@
       "meaning": "zero",
       "example_zh": "今天零度。",
       "example_py": "Jīntiān líng dù.",
-      "example_en": "Today is zero degrees."
+      "example_en": "Today is zero degrees.",
+      "part_of_speech": "number",
+      "note": "Contains the rain radical 雨 on top."
     },
     {
       "id": "u5_ge",
@@ -108,7 +791,9 @@
       "meaning": "general measure word",
       "example_zh": "我有一个朋友。",
       "example_py": "Wǒ yǒu yī gè péngyou.",
-      "example_en": "I have one friend."
+      "example_en": "I have one friend.",
+      "part_of_speech": "measure",
+      "note": "Most versatile measure word; often neutral tone in fast speech."
     },
     {
       "id": "u6_baba",
@@ -122,7 +807,9 @@
       "meaning": "dad / father",
       "example_zh": "我爸爸喝茶。",
       "example_py": "Wǒ bàba hē chá.",
-      "example_en": "My dad drinks tea."
+      "example_en": "My dad drinks tea.",
+      "part_of_speech": "noun",
+      "note": "Second syllable drops to neutral tone."
     },
     {
       "id": "u6_mama",
@@ -136,7 +823,9 @@
       "meaning": "mom / mother",
       "example_zh": "我妈妈在家。",
       "example_py": "Wǒ māma zài jiā.",
-      "example_en": "My mom is at home."
+      "example_en": "My mom is at home.",
+      "part_of_speech": "noun",
+      "note": "Contains 女 (woman) radical on the left."
     },
     {
       "id": "u6_jia",
@@ -149,7 +838,9 @@
       "meaning": "home / family",
       "example_zh": "我家很大。",
       "example_py": "Wǒ jiā hěn dà.",
-      "example_en": "My home is very big."
+      "example_en": "My home is very big.",
+      "part_of_speech": "noun",
+      "note": "Roof 宀 over pig 豕 — historically signaled a household."
     },
     {
       "id": "u6_pengyou",
@@ -163,7 +854,9 @@
       "meaning": "friend",
       "example_zh": "他是我的朋友。",
       "example_py": "Tā shì wǒ de péngyou.",
-      "example_en": "He is my friend."
+      "example_en": "He is my friend.",
+      "part_of_speech": "noun",
+      "note": "Second syllable is light neutral tone."
     },
     {
       "id": "u6_ta_f",
@@ -176,7 +869,9 @@
       "meaning": "she / her",
       "example_zh": "她是老师。",
       "example_py": "Tā shì lǎoshī.",
-      "example_en": "She is a teacher."
+      "example_en": "She is a teacher.",
+      "part_of_speech": "pronoun",
+      "note": "Pronounced identically to 他 (tā); 女 marks female."
     },
     {
       "id": "u6_men",
@@ -189,7 +884,9 @@
       "meaning": "plural marker (people)",
       "example_zh": "我们都是学生。",
       "example_py": "Wǒmen dōu shì xuéshēng.",
-      "example_en": "We are all students."
+      "example_en": "We are all students.",
+      "part_of_speech": "particle",
+      "note": "Only pluralizes pronouns and people nouns."
     },
     {
       "id": "u7_jintian",
@@ -203,7 +900,9 @@
       "meaning": "today",
       "example_zh": "今天我工作。",
       "example_py": "Jīntiān wǒ gōngzuò.",
-      "example_en": "Today I work."
+      "example_en": "Today I work.",
+      "part_of_speech": "time",
+      "note": "Place before the verb or at the start of the sentence."
     },
     {
       "id": "u7_mingtian",
@@ -217,7 +916,9 @@
       "meaning": "tomorrow",
       "example_zh": "明天见！",
       "example_py": "Míngtiān jiàn!",
-      "example_en": "See you tomorrow!"
+      "example_en": "See you tomorrow!",
+      "part_of_speech": "time",
+      "note": "明 combines sun 日 and moon 月 = bright / next day."
     },
     {
       "id": "u7_zuotian",
@@ -231,7 +932,9 @@
       "meaning": "yesterday",
       "example_zh": "昨天我去中国。",
       "example_py": "Zuótiān wǒ qù Zhōngguó.",
-      "example_en": "Yesterday I went to China."
+      "example_en": "Yesterday I went to China.",
+      "part_of_speech": "time",
+      "note": "Refers to yesterday; no verb tense change needed."
     },
     {
       "id": "u7_xianzai",
@@ -245,7 +948,9 @@
       "meaning": "now",
       "example_zh": "现在几点？",
       "example_py": "Xiànzài jǐ diǎn?",
-      "example_en": "What time is it now?"
+      "example_en": "What time is it now?",
+      "part_of_speech": "time",
+      "note": "Now / right at this moment."
     },
     {
       "id": "u7_dian",
@@ -258,7 +963,9 @@
       "meaning": "o'clock / point",
       "example_zh": "我八点吃米饭。",
       "example_py": "Wǒ bā diǎn chī mǐfàn.",
-      "example_en": "I eat rice at eight o'clock."
+      "example_en": "I eat rice at eight o'clock.",
+      "part_of_speech": "measure",
+      "note": "Used for clock hours: 五点 = 5 o'clock."
     },
     {
       "id": "u7_nian",
@@ -271,7 +978,9 @@
       "meaning": "year",
       "example_zh": "今年我学习中文。",
       "example_py": "Jīnnián wǒ xuéxí Zhōngwén.",
-      "example_en": "This year I study Chinese."
+      "example_en": "This year I study Chinese.",
+      "part_of_speech": "time",
+      "note": "No measure word needed before 年: 一年, 两年."
     },
     {
       "id": "u8_ma",
@@ -284,7 +993,9 @@
       "meaning": "yes/no question particle",
       "example_zh": "你喝水吗？",
       "example_py": "Nǐ hē shuǐ ma?",
-      "example_en": "Do you drink water?"
+      "example_en": "Do you drink water?",
+      "part_of_speech": "particle",
+      "note": "Neutral tone; turns any statement into a yes/no question."
     },
     {
       "id": "u8_shenme",
@@ -298,7 +1009,9 @@
       "meaning": "what",
       "example_zh": "你吃什么？",
       "example_py": "Nǐ chī shénme?",
-      "example_en": "What are you eating?"
+      "example_en": "What are you eating?",
+      "part_of_speech": "pronoun",
+      "note": "Goes right where the answer would sit in the sentence."
     },
     {
       "id": "u8_shei",
@@ -311,7 +1024,9 @@
       "meaning": "who",
       "example_zh": "他是谁？",
       "example_py": "Tā shì shéi?",
-      "example_en": "Who is he?"
+      "example_en": "Who is he?",
+      "part_of_speech": "pronoun",
+      "note": "Also pronounced shuí in formal Mandarin."
     },
     {
       "id": "u8_nar",
@@ -324,7 +1039,9 @@
       "meaning": "where",
       "example_zh": "你去哪儿？",
       "example_py": "Nǐ qù nǎr?",
-      "example_en": "Where are you going?"
+      "example_en": "Where are you going?",
+      "part_of_speech": "pronoun",
+      "note": "Northern erhua form; 哪里 (nǎlǐ) means the same."
     },
     {
       "id": "u8_zenme",
@@ -338,7 +1055,9 @@
       "meaning": "how",
       "example_zh": "怎么去学校？",
       "example_py": "Zěnme qù xuéxiào?",
-      "example_en": "How do you get to school?"
+      "example_en": "How do you get to school?",
+      "part_of_speech": "adverb",
+      "note": "Asks 'how' or 'how come' before a verb."
     },
     {
       "id": "u8_bu",
@@ -351,7 +1070,9 @@
       "meaning": "not / no",
       "example_zh": "我不喝咖啡。",
       "example_py": "Wǒ bù hē kāfēi.",
-      "example_en": "I do not drink coffee."
+      "example_en": "I do not drink coffee.",
+      "part_of_speech": "adverb",
+      "note": "Shifts to 2nd tone (bú) before 4th-tone words like 不是."
     },
     {
       "id": "u9_mifan",
@@ -365,7 +1086,9 @@
       "meaning": "cooked rice",
       "example_zh": "他吃米饭。",
       "example_py": "Tā chī mǐfàn.",
-      "example_en": "He eats rice."
+      "example_en": "He eats rice.",
+      "part_of_speech": "noun",
+      "note": "Cooked white rice; 食 radical hints at food."
     },
     {
       "id": "u9_cai",
@@ -378,7 +1101,9 @@
       "meaning": "dish / vegetable",
       "example_zh": "中国菜很好吃。",
       "example_py": "Zhōngguó cài hěn hǎochī.",
-      "example_en": "Chinese food is delicious."
+      "example_en": "Chinese food is delicious.",
+      "part_of_speech": "noun",
+      "note": "Means both 'vegetable' and 'cooked dish'."
     },
     {
       "id": "u9_shuiguo",
@@ -392,7 +1117,9 @@
       "meaning": "fruit",
       "example_zh": "我喜欢吃水果。",
       "example_py": "Wǒ xǐhuan chī shuǐguǒ.",
-      "example_en": "I like eating fruit."
+      "example_en": "I like eating fruit.",
+      "part_of_speech": "noun",
+      "note": "Literally 'water fruit' (水 + 果)."
     },
     {
       "id": "u9_pingguo",
@@ -406,7 +1133,9 @@
       "meaning": "apple",
       "example_zh": "这个苹果很大。",
       "example_py": "Zhège píngguǒ hěn dà.",
-      "example_en": "This apple is very big."
+      "example_en": "This apple is very big.",
+      "part_of_speech": "noun",
+      "note": "Uses the general measure word 个."
     },
     {
       "id": "u9_bei",
@@ -419,7 +1148,9 @@
       "meaning": "cup / glass",
       "example_zh": "请喝一杯茶。",
       "example_py": "Qǐng hē yī bēi chá.",
-      "example_en": "Please drink a cup of tea."
+      "example_en": "Please drink a cup of tea.",
+      "part_of_speech": "measure",
+      "note": "Count drinks with 杯: 一杯茶, 两杯水."
     },
     {
       "id": "u9_kafei",
@@ -433,7 +1164,9 @@
       "meaning": "coffee",
       "example_zh": "妈妈喝一杯咖啡。",
       "example_py": "Māma hē yī bēi kāfēi.",
-      "example_en": "Mom drinks a cup of coffee."
+      "example_en": "Mom drinks a cup of coffee.",
+      "part_of_speech": "noun",
+      "note": "Loanword mimicking the sound of 'coffee'."
     },
     {
       "id": "u10_shu",
@@ -446,7 +1179,9 @@
       "meaning": "book",
       "example_zh": "我在看书。",
       "example_py": "Wǒ zài kàn shū.",
-      "example_en": "I am reading a book."
+      "example_en": "I am reading a book.",
+      "part_of_speech": "noun",
+      "note": "Read a book = 看书; buy a book = 买书."
     },
     {
       "id": "u10_xuexi",
@@ -460,7 +1195,9 @@
       "meaning": "to study / learn",
       "example_zh": "我每天学习中文。",
       "example_py": "Wǒ měitiān xuéxí Zhōngwén.",
-      "example_en": "I study Chinese every day."
+      "example_en": "I study Chinese every day.",
+      "part_of_speech": "verb",
+      "note": "Works for studying a language or any skill."
     },
     {
       "id": "u10_laoshi",
@@ -474,7 +1211,9 @@
       "meaning": "teacher",
       "example_zh": "老师好！",
       "example_py": "Lǎoshī hǎo!",
-      "example_en": "Hello, teacher!"
+      "example_en": "Hello, teacher!",
+      "part_of_speech": "noun",
+      "note": "Polite title placed after surname: 王老师."
     },
     {
       "id": "u10_xuesheng",
@@ -488,7 +1227,9 @@
       "meaning": "student",
       "example_zh": "你是学生吗？",
       "example_py": "Nǐ shì xuéshēng ma?",
-      "example_en": "Are you a student?"
+      "example_en": "Are you a student?",
+      "part_of_speech": "noun",
+      "note": "Lit. 'study life' (学 + 生); second syllable often light."
     },
     {
       "id": "u10_xuexiao",
@@ -502,7 +1243,9 @@
       "meaning": "school",
       "example_zh": "学校很大。",
       "example_py": "Xuéxiào hěn dà.",
-      "example_en": "The school is very big."
+      "example_en": "The school is very big.",
+      "part_of_speech": "noun",
+      "note": "School building or campus; follows 去 or 在."
     },
     {
       "id": "u10_gongzuo",
@@ -516,7 +1259,9 @@
       "meaning": "work / job",
       "example_zh": "爸爸在工作。",
       "example_py": "Bàba zài gōngzuò.",
-      "example_en": "Dad is working."
+      "example_en": "Dad is working.",
+      "part_of_speech": "verb/noun",
+      "note": "Means both 'to work' and 'a job'."
     }
   ],
   "stroke_chars": [
@@ -613,7 +1358,10 @@
             784.2
           ]
         ]
-      ]
+      ],
+      "radical": "八",
+      "radical_meaning": "eight",
+      "tip": "Top dot, horizontal bar, then balanced left and right legs."
     },
     {
       "hanzi": "七",
@@ -692,7 +1440,10 @@
             769.5
           ]
         ]
-      ]
+      ],
+      "radical": "一",
+      "radical_meaning": "one",
+      "tip": "Tilted horizontal first, then vertical-turn-hook sweeping right."
     },
     {
       "hanzi": "八",
@@ -759,7 +1510,10 @@
             735.4
           ]
         ]
-      ]
+      ],
+      "radical": "八",
+      "radical_meaning": "eight",
+      "tip": "Left stroke slightly higher; right stroke slightly longer."
     },
     {
       "hanzi": "九",
@@ -890,7 +1644,10 @@
             618.2
           ]
         ]
-      ]
+      ],
+      "radical": "乙",
+      "radical_meaning": "second",
+      "tip": "Downward left sweep first, then curved hook curving upward."
     },
     {
       "hanzi": "个",
@@ -987,7 +1744,10 @@
             891.6
           ]
         ]
-      ]
+      ],
+      "radical": "丨",
+      "radical_meaning": "line",
+      "tip": "Draw the roof chevron first, then drop the center vertical cleanly."
     },
     {
       "hanzi": "不",
@@ -1106,7 +1866,10 @@
             683.6
           ]
         ]
-      ]
+      ],
+      "radical": "一",
+      "radical_meaning": "one",
+      "tip": "Top bar, left sweep, straight center drop, then final right dot."
     },
     {
       "hanzi": "书",
@@ -1233,7 +1996,10 @@
             248.0
           ]
         ]
-      ]
+      ],
+      "radical": "乛",
+      "radical_meaning": "hook",
+      "tip": "Complete the turning bends first, vertical spine next, dot last."
     },
     {
       "hanzi": "妈",
@@ -1452,7 +2218,10 @@
             633.8
           ]
         ]
-      ]
+      ],
+      "radical": "女",
+      "radical_meaning": "woman",
+      "tip": "Keep 女 compact on the left; 马 balances the right half."
     },
     {
       "hanzi": "天",
@@ -1587,7 +2356,10 @@
             844.7
           ]
         ]
-      ]
+      ],
+      "radical": "大",
+      "radical_meaning": "big",
+      "tip": "Two horizontal bars (bottom slightly wider), then 人 below."
     },
     {
       "hanzi": "年",
@@ -1730,7 +2502,10 @@
             953.1
           ]
         ]
-      ]
+      ],
+      "radical": "干",
+      "radical_meaning": "dry",
+      "tip": "Left corner hook first, parallel bars next, center spine last."
     },
     {
       "hanzi": "她",
@@ -1965,7 +2740,10 @@
             615.2
           ]
         ]
-      ]
+      ],
+      "radical": "女",
+      "radical_meaning": "woman",
+      "tip": "Same left-to-right rhythm as 妈: 女 radical first, then 也."
     },
     {
       "hanzi": "生",
@@ -2102,7 +2880,10 @@
             810.5
           ]
         ]
-      ]
+      ],
+      "radical": "生",
+      "radical_meaning": "life",
+      "tip": "Short left tick, top bar, middle bar, vertical spine, base bar."
     }
   ]
 }
