@@ -238,9 +238,10 @@ pre {
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+  font-size: clamp(2.2rem, 4.2vw, 3.3rem);
   line-height: 1.08;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .hero h1 strong {
@@ -677,6 +678,7 @@ pre {
 }
 
 .unit-card {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -756,6 +758,7 @@ pre {
 }
 
 .dl-card {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -797,6 +800,7 @@ pre {
 
 .code-box {
   margin: 0;
+  max-width: 100%;
   padding: 16px;
   border-radius: var(--radius-sm);
   background: var(--footer-bg);
@@ -869,7 +873,7 @@ pre {
   .download-grid,
   .pillars-grid,
   .units-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-facts {
@@ -884,6 +888,10 @@ pre {
 @media (max-width: 600px) {
   .container {
     padding: 0 18px;
+  }
+
+  .dl-card {
+    padding: 20px;
   }
 
   .nav a:not(.nav-cta) {
