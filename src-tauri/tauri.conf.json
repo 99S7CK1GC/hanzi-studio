@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Hanzi Studio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "identifier": "com.ayoub.hanzistudio",
   "build": {
     "beforeDevCommand": "npm run dev",

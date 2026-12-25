@@ -57,11 +57,16 @@ jobs:
           tagName: v__VERSION__
           releaseName: "Hanzi Studio v__VERSION__"
           releaseBody: |
-            Desktop installers for **Hanzi Studio** (Tauri v2 + React 19 + bundled SQLite).
+            Desktop installers for **Hanzi Studio v__VERSION__** (Tauri v2 + React 19 + bundled SQLite).
 
-            After installing, open **Progress → Check for Lesson Updates** to pull Pack 2 (Units 5–10) and future over-the-air lesson packs.
+            ### What's New in v0.2.0
+            - **24 structured units (144 words, 52 stroke chars):** Units 1–4 are bundled offline; open **Settings → Check for Lesson Updates** to install **Packs 2–4 (Units 5–24)** in one tap without reinstalling.
+            - **Native human Mandarin audio:** 177 bundled MP3 recordings (`hugolpz/audio-cmn`, CC-BY-SA) with automatic fallback for full sentences.
+            - **Graded Stories & Scene Flashcards:** 2 complete CC BY 4.0 stories adapted from *一字一世界 by @pourteaux* (`chinesereader.net`) with offline tap-to-define glosses and interactive chapter flip flashcards.
+            - **Warm Rice-Paper Atelier art & motif plates:** 13 bundled editorial WebP illustrations plus cohesive woodblock motif plates across every unit and story.
+            - **Dark Mode:** Inkstone dark theme toggle in **Settings**.
 
-            Linux builds include `.AppImage`, `.deb`, and `.rpm`; Windows includes `.msi` and NSIS `.exe`; macOS includes `.dmg`.
+            Linux builds include `.AppImage`, `.deb`, and `.rpm`; Windows includes `.msi` and NSIS `.exe`; macOS includes `.dmg`. Android arm64 APK is attached separately by the Android APK workflow.
           releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}

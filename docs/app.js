@@ -140,7 +140,7 @@
     clearLayers();
   });
 
-  // Render friendly Units 1-10 cards with meaning reveal on hover/click
+  // Render friendly Units 1-24 cards with meaning reveal on hover/click
   const unitsGrid = document.getElementById("units-grid");
   if (unitsGrid) {
     data.units.forEach((unit) => {
