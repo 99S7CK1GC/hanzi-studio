@@ -1,0 +1,992 @@
+{
+    "units": [
+        {
+            "id": 1,
+            "title": "Unit 1 \u00b7 Greetings & Pronouns",
+            "subtitle": "Essential openings and personal pronouns"
+        },
+        {
+            "id": 2,
+            "title": "Unit 2 \u00b7 Numbers",
+            "subtitle": "Counting foundation from 1 to 10"
+        },
+        {
+            "id": 3,
+            "title": "Unit 3 \u00b7 Core Verbs",
+            "subtitle": "Being, having, eating, drinking, going, looking"
+        },
+        {
+            "id": 4,
+            "title": "Unit 4 \u00b7 People & Daily Life",
+            "subtitle": "Everyday nouns and size adjectives"
+        }
+    ],
+    "items": [
+        {
+            "id": "u1_nihao",
+            "unit_id": 1,
+            "hanzi": "\u4f60\u597d",
+            "pinyin": "n\u01d0 h\u01ceo",
+            "tones": [
+                3,
+                3
+            ],
+            "meaning": "hello",
+            "example_zh": "\u4f60\u597d\uff0c\u5f88\u9ad8\u5174\u8ba4\u8bc6\u4f60\u3002",
+            "example_py": "N\u01d0 h\u01ceo, h\u011bn g\u0101ox\u00ecng r\u00e8nshi n\u01d0.",
+            "example_en": "Hello, nice to meet you."
+        },
+        {
+            "id": "u1_xiexie",
+            "unit_id": 1,
+            "hanzi": "\u8c22\u8c22",
+            "pinyin": "xi\u00e8xie",
+            "tones": [
+                4,
+                5
+            ],
+            "meaning": "thank you",
+            "example_zh": "\u8c22\u8c22\u4f60\u7684\u5e2e\u52a9\u3002",
+            "example_py": "Xi\u00e8xie n\u01d0 de b\u0101ngzh\u00f9.",
+            "example_en": "Thank you for your help."
+        },
+        {
+            "id": "u1_zaijian",
+            "unit_id": 1,
+            "hanzi": "\u518d\u89c1",
+            "pinyin": "z\u00e0iji\u00e0n",
+            "tones": [
+                4,
+                4
+            ],
+            "meaning": "goodbye",
+            "example_zh": "\u660e\u5929\u89c1\uff0c\u518d\u89c1\uff01",
+            "example_py": "M\u00edngti\u0101n ji\u00e0n, z\u00e0iji\u00e0n!",
+            "example_en": "See you tomorrow, goodbye!"
+        },
+        {
+            "id": "u1_wo",
+            "unit_id": 1,
+            "hanzi": "\u6211",
+            "pinyin": "w\u01d2",
+            "tones": [
+                3
+            ],
+            "meaning": "I / me",
+            "example_zh": "\u6211\u5b66\u4e60\u4e2d\u6587\u3002",
+            "example_py": "W\u01d2 xu\u00e9x\u00ed Zh\u014dngw\u00e9n.",
+            "example_en": "I study Chinese."
+        },
+        {
+            "id": "u1_ni",
+            "unit_id": 1,
+            "hanzi": "\u4f60",
+            "pinyin": "n\u01d0",
+            "tones": [
+                3
+            ],
+            "meaning": "you",
+            "example_zh": "\u4f60\u559d\u8336\u5417\uff1f",
+            "example_py": "N\u01d0 h\u0113 ch\u00e1 ma?",
+            "example_en": "Do you drink tea?"
+        },
+        {
+            "id": "u1_ta",
+            "unit_id": 1,
+            "hanzi": "\u4ed6",
+            "pinyin": "t\u0101",
+            "tones": [
+                1
+            ],
+            "meaning": "he / him",
+            "example_zh": "\u4ed6\u662f\u6211\u7684\u670b\u53cb\u3002",
+            "example_py": "T\u0101 sh\u00ec w\u01d2 de p\u00e9ngyou.",
+            "example_en": "He is my friend."
+        },
+        {
+            "id": "u2_yi",
+            "unit_id": 2,
+            "hanzi": "\u4e00",
+            "pinyin": "y\u012b",
+            "tones": [
+                1
+            ],
+            "meaning": "one",
+            "example_zh": "\u6211\u6709\u4e00\u672c\u4e66\u3002",
+            "example_py": "W\u01d2 y\u01d2u y\u012b b\u011bn sh\u016b.",
+            "example_en": "I have one book."
+        },
+        {
+            "id": "u2_er",
+            "unit_id": 2,
+            "hanzi": "\u4e8c",
+            "pinyin": "\u00e8r",
+            "tones": [
+                4
+            ],
+            "meaning": "two",
+            "example_zh": "\u4eca\u5929\u4e8c\u6708\u5341\u65e5\u3002",
+            "example_py": "J\u012bnti\u0101n \u00e8r yu\u00e8 sh\u00ed r\u00ec.",
+            "example_en": "Today is February 10th."
+        },
+        {
+            "id": "u2_san",
+            "unit_id": 2,
+            "hanzi": "\u4e09",
+            "pinyin": "s\u0101n",
+            "tones": [
+                1
+            ],
+            "meaning": "three",
+            "example_zh": "\u684c\u4e0a\u6709\u4e09\u4e2a\u676f\u5b50\u3002",
+            "example_py": "Zhu\u014d sh\u00e0ng y\u01d2u s\u0101n g\u00e8 b\u0113izi.",
+            "example_en": "There are three cups on the table."
+        },
+        {
+            "id": "u2_si",
+            "unit_id": 2,
+            "hanzi": "\u56db",
+            "pinyin": "s\u00ec",
+            "tones": [
+                4
+            ],
+            "meaning": "four",
+            "example_zh": "\u4e00\u5e74\u6709\u56db\u4e2a\u5b63\u8282\u3002",
+            "example_py": "Y\u012b ni\u00e1n y\u01d2u s\u00ec g\u00e8 j\u00ecji\u00e9.",
+            "example_en": "A year has four seasons."
+        },
+        {
+            "id": "u2_wu",
+            "unit_id": 2,
+            "hanzi": "\u4e94",
+            "pinyin": "w\u01d4",
+            "tones": [
+                3
+            ],
+            "meaning": "five",
+            "example_zh": "\u73b0\u5728\u4e94\u70b9\u4e86\u3002",
+            "example_py": "Xi\u00e0nz\u00e0i w\u01d4 di\u01cen le.",
+            "example_en": "It is five o'clock now."
+        },
+        {
+            "id": "u2_shi",
+            "unit_id": 2,
+            "hanzi": "\u5341",
+            "pinyin": "sh\u00ed",
+            "tones": [
+                2
+            ],
+            "meaning": "ten",
+            "example_zh": "\u6211\u6709\u5341\u5757\u94b1\u3002",
+            "example_py": "W\u01d2 y\u01d2u sh\u00ed ku\u00e0i qi\u00e1n.",
+            "example_en": "I have ten yuan."
+        },
+        {
+            "id": "u3_shi",
+            "unit_id": 3,
+            "hanzi": "\u662f",
+            "pinyin": "sh\u00ec",
+            "tones": [
+                4
+            ],
+            "meaning": "to be",
+            "example_zh": "\u6211\u662f\u5b66\u751f\u3002",
+            "example_py": "W\u01d2 sh\u00ec xu\u00e9sheng.",
+            "example_en": "I am a student."
+        },
+        {
+            "id": "u3_you",
+            "unit_id": 3,
+            "hanzi": "\u6709",
+            "pinyin": "y\u01d2u",
+            "tones": [
+                3
+            ],
+            "meaning": "to have",
+            "example_zh": "\u4f60\u6709\u65f6\u95f4\u5417\uff1f",
+            "example_py": "N\u01d0 y\u01d2u sh\u00edji\u0101n ma?",
+            "example_en": "Do you have time?"
+        },
+        {
+            "id": "u3_chi",
+            "unit_id": 3,
+            "hanzi": "\u5403",
+            "pinyin": "ch\u012b",
+            "tones": [
+                1
+            ],
+            "meaning": "to eat",
+            "example_zh": "\u6211\u4eec\u5403\u7c73\u996d\u3002",
+            "example_py": "W\u01d2men ch\u012b m\u01d0f\u00e0n.",
+            "example_en": "We eat rice."
+        },
+        {
+            "id": "u3_he",
+            "unit_id": 3,
+            "hanzi": "\u559d",
+            "pinyin": "h\u0113",
+            "tones": [
+                1
+            ],
+            "meaning": "to drink",
+            "example_zh": "\u6211\u559d\u70ed\u8336\u3002",
+            "example_py": "W\u01d2 h\u0113 r\u00e8 ch\u00e1.",
+            "example_en": "I drink hot tea."
+        },
+        {
+            "id": "u3_qu",
+            "unit_id": 3,
+            "hanzi": "\u53bb",
+            "pinyin": "q\u00f9",
+            "tones": [
+                4
+            ],
+            "meaning": "to go",
+            "example_zh": "\u6211\u53bb\u5317\u4eac\u3002",
+            "example_py": "W\u01d2 q\u00f9 B\u011bij\u012bng.",
+            "example_en": "I am going to Beijing."
+        },
+        {
+            "id": "u3_kan",
+            "unit_id": 3,
+            "hanzi": "\u770b",
+            "pinyin": "k\u00e0n",
+            "tones": [
+                4
+            ],
+            "meaning": "to look / watch / read",
+            "example_zh": "\u6211\u770b\u4e66\u3002",
+            "example_py": "W\u01d2 k\u00e0n sh\u016b.",
+            "example_en": "I read a book."
+        },
+        {
+            "id": "u4_zhongguo",
+            "unit_id": 4,
+            "hanzi": "\u4e2d\u56fd",
+            "pinyin": "Zh\u014dnggu\u00f3",
+            "tones": [
+                1,
+                2
+            ],
+            "meaning": "China",
+            "example_zh": "\u6211\u60f3\u53bb\u4e2d\u56fd\u3002",
+            "example_py": "W\u01d2 xi\u01ceng q\u00f9 Zh\u014dnggu\u00f3.",
+            "example_en": "I want to go to China."
+        },
+        {
+            "id": "u4_ren",
+            "unit_id": 4,
+            "hanzi": "\u4eba",
+            "pinyin": "r\u00e9n",
+            "tones": [
+                2
+            ],
+            "meaning": "person / people",
+            "example_zh": "\u8fd9\u91cc\u6709\u5f88\u591a\u4eba\u3002",
+            "example_py": "Zh\u00e8l\u01d0 y\u01d2u h\u011bn du\u014d r\u00e9n.",
+            "example_en": "There are many people here."
+        },
+        {
+            "id": "u4_shui",
+            "unit_id": 4,
+            "hanzi": "\u6c34",
+            "pinyin": "shu\u01d0",
+            "tones": [
+                3
+            ],
+            "meaning": "water",
+            "example_zh": "\u8bf7\u7ed9\u6211\u4e00\u676f\u6c34\u3002",
+            "example_py": "Q\u01d0ng g\u011bi w\u01d2 y\u012b b\u0113i shu\u01d0.",
+            "example_en": "Please give me a glass of water."
+        },
+        {
+            "id": "u4_cha",
+            "unit_id": 4,
+            "hanzi": "\u8336",
+            "pinyin": "ch\u00e1",
+            "tones": [
+                2
+            ],
+            "meaning": "tea",
+            "example_zh": "\u4e2d\u56fd\u8336\u5f88\u597d\u559d\u3002",
+            "example_py": "Zh\u014dnggu\u00f3 ch\u00e1 h\u011bn h\u01ceoh\u0113.",
+            "example_en": "Chinese tea is very tasty."
+        },
+        {
+            "id": "u4_da",
+            "unit_id": 4,
+            "hanzi": "\u5927",
+            "pinyin": "d\u00e0",
+            "tones": [
+                4
+            ],
+            "meaning": "big / large",
+            "example_zh": "\u8fd9\u4e2a\u623f\u5b50\u5f88\u5927\u3002",
+            "example_py": "Zh\u00e8ge f\u00e1ngzi h\u011bn d\u00e0.",
+            "example_en": "This house is very big."
+        },
+        {
+            "id": "u4_xiao",
+            "unit_id": 4,
+            "hanzi": "\u5c0f",
+            "pinyin": "xi\u01ceo",
+            "tones": [
+                3
+            ],
+            "meaning": "small / little",
+            "example_zh": "\u90a3\u53ea\u5c0f\u732b\u5f88\u53ef\u7231\u3002",
+            "example_py": "N\u00e0 zh\u012b xi\u01ceo m\u0101o h\u011bn k\u011b'\u00e0i.",
+            "example_en": "That little cat is very cute."
+        }
+    ],
+    "stroke_chars": [
+        {
+            "hanzi": "\u4e00",
+            "pinyin": "y\u012b",
+            "meaning": "one",
+            "strokes": [
+                [
+                    [
+                        140.0,
+                        500.0
+                    ],
+                    [
+                        860.0,
+                        500.0
+                    ]
+                ]
+            ]
+        },
+        {
+            "hanzi": "\u4e8c",
+            "pinyin": "\u00e8r",
+            "meaning": "two",
+            "strokes": [
+                [
+                    [
+                        220.0,
+                        340.0
+                    ],
+                    [
+                        780.0,
+                        340.0
+                    ]
+                ],
+                [
+                    [
+                        130.0,
+                        720.0
+                    ],
+                    [
+                        870.0,
+                        720.0
+                    ]
+                ]
+            ]
+        },
+        {
+            "hanzi": "\u4e09",
+            "pinyin": "s\u0101n",
+            "meaning": "three",
+            "strokes": [
+                [
+                    [
+                        210.0,
+                        260.0
+                    ],
+                    [
+                        790.0,
+                        260.0
+                    ]
+                ],
+                [
+                    [
+                        260.0,
+                        500.0
+                    ],
+                    [
+                        740.0,
+                        500.0
+                    ]
+                ],
+                [
+                    [
+                        130.0,
+                        760.0
+                    ],
+                    [
+                        870.0,
+                        760.0
+                    ]
+                ]
+            ]
+        },
+        {
+            "hanzi": "\u5341",
+            "pinyin": "sh\u00ed",
+            "meaning": "ten",
+            "strokes": [
+                [
+                    [
+                        130.0,
+                        440.0
+                    ],
+                    [
+                        870.0,
+                        440.0
+                    ]
+                ],
+                [
+                    [
+                        500.0,
+                        140.0
+                    ],
+                    [
+                        500.0,
+                        880.0
+                    ]
+                ]
+            ]
+        },
+        {
+            "hanzi": "\u4eba",
+            "pinyin": "r\u00e9n",
+            "meaning": "person",
+            "strokes": [
+                [
+                    [
+                        500.0,
+                        150.0
+                    ],
+                    [
+                        450.0,
+                        420.0
+                    ],
+                    [
+                        320.0,
+                        680.0
+                    ],
+                    [
+                        150.0,
+                        860.0
+                    ]
+                ],
+                [
+                    [
+                        450.0,
+                        430.0
+                    ],
+                    [
+                        600.0,
+                        650.0
+                    ],
+                    [
+                        850.0,
+                        860.0
+                    ]
+                ]
+            ]
+        },
+        {
+            "hanzi": "\u5927",
+            "pinyin": "d\u00e0",
+            "meaning": "big",
+            "strokes": [
+                [
+                    [
+                        150.0,
+                        390.0
+                    ],
+                    [
+                        850.0,
+                        390.0
+                    ]
+                ],
+                [
+                    [
+                        500.0,
+                        140.0
+                    ],
+                    [
+                        470.0,
+                        460.0
+                    ],
+                    [
+                        340.0,
+                        710.0
+                    ],
+                    [
+                        140.0,
+                        870.0
+                    ]
+                ],
+                [
+                    [
+                        480.0,
+                        440.0
+                    ],
+                    [
+                        630.0,
+                        670.0
+                    ],
+                    [
+                        860.0,
+                        870.0
+                    ]
+                ]
+            ]
+        },
+        {
+            "hanzi": "\u5c0f",
+            "pinyin": "xi\u01ceo",
+            "meaning": "small",
+            "strokes": [
+                [
+                    [
+                        500.0,
+                        150.0
+                    ],
+                    [
+                        500.0,
+                        840.0
+                    ],
+                    [
+                        420.0,
+                        770.0
+                    ]
+                ],
+                [
+                    [
+                        310.0,
+                        420.0
+                    ],
+                    [
+                        230.0,
+                        580.0
+                    ],
+                    [
+                        150.0,
+                        700.0
+                    ]
+                ],
+                [
+                    [
+                        690.0,
+                        420.0
+                    ],
+                    [
+                        780.0,
+                        560.0
+                    ],
+                    [
+                        860.0,
+                        700.0
+                    ]
+                ]
+            ]
+        },
+        {
+            "hanzi": "\u4e2d",
+            "pinyin": "zh\u014dng",
+            "meaning": "middle / China",
+            "strokes": [
+                [
+                    [
+                        220.0,
+                        340.0
+                    ],
+                    [
+                        250.0,
+                        640.0
+                    ]
+                ],
+                [
+                    [
+                        220.0,
+                        340.0
+                    ],
+                    [
+                        780.0,
+                        340.0
+                    ],
+                    [
+                        750.0,
+                        620.0
+                    ]
+                ],
+                [
+                    [
+                        250.0,
+                        620.0
+                    ],
+                    [
+                        750.0,
+                        620.0
+                    ]
+                ],
+                [
+                    [
+                        500.0,
+                        130.0
+                    ],
+                    [
+                        500.0,
+                        890.0
+                    ]
+                ]
+            ]
+        },
+        {
+            "hanzi": "\u6c34",
+            "pinyin": "shu\u01d0",
+            "meaning": "water",
+            "strokes": [
+                [
+                    [
+                        500.0,
+                        130.0
+                    ],
+                    [
+                        500.0,
+                        860.0
+                    ],
+                    [
+                        410.0,
+                        780.0
+                    ]
+                ],
+                [
+                    [
+                        180.0,
+                        430.0
+                    ],
+                    [
+                        390.0,
+                        430.0
+                    ],
+                    [
+                        290.0,
+                        650.0
+                    ],
+                    [
+                        140.0,
+                        800.0
+                    ]
+                ],
+                [
+                    [
+                        790.0,
+                        290.0
+                    ],
+                    [
+                        670.0,
+                        410.0
+                    ],
+                    [
+                        550.0,
+                        490.0
+                    ]
+                ],
+                [
+                    [
+                        530.0,
+                        470.0
+                    ],
+                    [
+                        680.0,
+                        650.0
+                    ],
+                    [
+                        860.0,
+                        810.0
+                    ]
+                ]
+            ]
+        },
+        {
+            "hanzi": "\u4f60",
+            "pinyin": "n\u01d0",
+            "meaning": "you",
+            "strokes": [
+                [
+                    [
+                        320.0,
+                        150.0
+                    ],
+                    [
+                        240.0,
+                        360.0
+                    ],
+                    [
+                        130.0,
+                        540.0
+                    ]
+                ],
+                [
+                    [
+                        250.0,
+                        370.0
+                    ],
+                    [
+                        250.0,
+                        870.0
+                    ]
+                ],
+                [
+                    [
+                        530.0,
+                        150.0
+                    ],
+                    [
+                        460.0,
+                        330.0
+                    ],
+                    [
+                        390.0,
+                        460.0
+                    ]
+                ],
+                [
+                    [
+                        470.0,
+                        340.0
+                    ],
+                    [
+                        830.0,
+                        340.0
+                    ],
+                    [
+                        740.0,
+                        460.0
+                    ]
+                ],
+                [
+                    [
+                        610.0,
+                        350.0
+                    ],
+                    [
+                        610.0,
+                        860.0
+                    ],
+                    [
+                        520.0,
+                        780.0
+                    ]
+                ],
+                [
+                    [
+                        450.0,
+                        520.0
+                    ],
+                    [
+                        380.0,
+                        660.0
+                    ],
+                    [
+                        330.0,
+                        750.0
+                    ]
+                ],
+                [
+                    [
+                        730.0,
+                        520.0
+                    ],
+                    [
+                        810.0,
+                        650.0
+                    ],
+                    [
+                        870.0,
+                        760.0
+                    ]
+                ]
+            ]
+        },
+        {
+            "hanzi": "\u597d",
+            "pinyin": "h\u01ceo",
+            "meaning": "good",
+            "strokes": [
+                [
+                    [
+                        290.0,
+                        170.0
+                    ],
+                    [
+                        210.0,
+                        560.0
+                    ],
+                    [
+                        420.0,
+                        740.0
+                    ]
+                ],
+                [
+                    [
+                        410.0,
+                        360.0
+                    ],
+                    [
+                        340.0,
+                        640.0
+                    ],
+                    [
+                        150.0,
+                        840.0
+                    ]
+                ],
+                [
+                    [
+                        130.0,
+                        440.0
+                    ],
+                    [
+                        460.0,
+                        390.0
+                    ]
+                ],
+                [
+                    [
+                        530.0,
+                        240.0
+                    ],
+                    [
+                        820.0,
+                        240.0
+                    ],
+                    [
+                        670.0,
+                        400.0
+                    ]
+                ],
+                [
+                    [
+                        670.0,
+                        400.0
+                    ],
+                    [
+                        680.0,
+                        860.0
+                    ],
+                    [
+                        580.0,
+                        780.0
+                    ]
+                ],
+                [
+                    [
+                        470.0,
+                        540.0
+                    ],
+                    [
+                        880.0,
+                        540.0
+                    ]
+                ]
+            ]
+        },
+        {
+            "hanzi": "\u6211",
+            "pinyin": "w\u01d2",
+            "meaning": "I / me",
+            "strokes": [
+                [
+                    [
+                        430.0,
+                        180.0
+                    ],
+                    [
+                        300.0,
+                        250.0
+                    ],
+                    [
+                        180.0,
+                        290.0
+                    ]
+                ],
+                [
+                    [
+                        140.0,
+                        440.0
+                    ],
+                    [
+                        840.0,
+                        370.0
+                    ]
+                ],
+                [
+                    [
+                        330.0,
+                        260.0
+                    ],
+                    [
+                        330.0,
+                        870.0
+                    ],
+                    [
+                        240.0,
+                        790.0
+                    ]
+                ],
+                [
+                    [
+                        140.0,
+                        660.0
+                    ],
+                    [
+                        450.0,
+                        540.0
+                    ]
+                ],
+                [
+                    [
+                        550.0,
+                        130.0
+                    ],
+                    [
+                        600.0,
+                        520.0
+                    ],
+                    [
+                        720.0,
+                        790.0
+                    ],
+                    [
+                        860.0,
+                        870.0
+                    ],
+                    [
+                        880.0,
+                        730.0
+                    ]
+                ],
+                [
+                    [
+                        800.0,
+                        460.0
+                    ],
+                    [
+                        650.0,
+                        670.0
+                    ],
+                    [
+                        450.0,
+                        830.0
+                    ]
+                ],
+                [
+                    [
+                        670.0,
+                        170.0
+                    ],
+                    [
+                        790.0,
+                        260.0
+                    ]
+                ]
+            ]
+        }
+    ]
+}

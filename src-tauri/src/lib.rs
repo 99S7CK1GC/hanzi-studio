@@ -1,0 +1,269 @@
+mod curriculum;
+mod daily;
+mod db;
+mod srs;
+mod stroke;
+mod tts;
+
+use curriculum::{load_curriculum_with_overrides, Curriculum};
+use daily::{epoch_to_iso_date, generate_daily_challenge, DailyChallenge};
+use rusqlite::Connection;
+use serde::Serialize;
+use srs::{
+    apply_review, complete_daily, complete_unit, normalize_daily_view, now_epoch_secs,
+    CardProgress, UserProgress,
+};
+use std::path::PathBuf;
+use std::sync::{Mutex, RwLock};
+use stroke::{evaluate_stroke, StrokeResult};
+use tauri::{Manager, State};
+use tts::TtsEngine;
+
+pub struct AppState {
+    pub curriculum: RwLock<Curriculum>,
+    pub content_dir: PathBuf,
+    pub db: Mutex<Connection>,
+    pub progress: Mutex<UserProgress>,
+    pub tts: TtsEngine,
+}
+
+#[derive(Serialize)]
+pub struct DailyChallengeResponse {
+    pub challenge: DailyChallenge,
+    pub completed: bool,
+}
+
+#[derive(Serialize)]
+pub struct ReviewResponse {
+    pub card: CardProgress,
+    pub progress: UserProgress,
+}
+
+#[tauri::command]
+fn get_curriculum(state: State<'_, AppState>) -> Result<Curriculum, String> {
+    state
+        .curriculum
+        .read()
+        .map(|cur| cur.clone())
+        .map_err(|_| "Curriculum lock poisoned".into())
+}
+
+#[tauri::command]
+fn reload_curriculum(state: State<'_, AppState>) -> Result<Curriculum, String> {
+    let loaded = load_curriculum_with_overrides(&state.content_dir);
+    let mut cur = state
+        .curriculum
+        .write()
+        .map_err(|_| "Curriculum lock poisoned".to_string())?;
+    *cur = loaded.clone();
+    Ok(loaded)
+}
+
+#[tauri::command]
+fn get_progress(state: State<'_, AppState>) -> Result<UserProgress, String> {
+    let now = now_epoch_secs();
+    let mut guard = state
+        .progress
+        .lock()
+        .map_err(|_| "Progress lock poisoned".to_string())?;
+    normalize_daily_view(&mut guard, now);
+    Ok(guard.clone())
+}
+
+#[tauri::command]
+fn get_daily_challenge(state: State<'_, AppState>) -> Result<DailyChallengeResponse, String> {
+    let now = now_epoch_secs();
+    let today = epoch_to_iso_date(now);
+    let cur = state
+        .curriculum
+        .read()
+        .map_err(|_| "Curriculum lock poisoned".to_string())?;
+    let challenge = generate_daily_challenge(&cur, &today);
+    let completed = {
+        let guard = state
+            .progress
+            .lock()
+            .map_err(|_| "Progress lock poisoned".to_string())?;
+        guard.daily_challenge_date == today
+    };
+    Ok(DailyChallengeResponse {
+        challenge,
+        completed,
+    })
+}
+
+#[tauri::command]
+fn submit_review(
+    state: State<'_, AppState>,
+    id: String,
+    quality: u8,
+) -> Result<ReviewResponse, String> {
+    let now = now_epoch_secs();
+    let mut guard = state
+        .progress
+        .lock()
+        .map_err(|_| "Progress lock poisoned".to_string())?;
+    let card = apply_review(&mut guard, &id, quality, now);
+
+    let mut conn = state
+        .db
+        .lock()
+        .map_err(|_| "Database lock poisoned".to_string())?;
+    db::save_progress(&mut conn, &guard)?;
+    db::log_review(&conn, &id, quality.min(5), now)?;
+
+    Ok(ReviewResponse {
+        card,
+        progress: guard.clone(),
+    })
+}
+
+#[tauri::command]
+fn complete_lesson(
+    state: State<'_, AppState>,
+    unit_id: u32,
+    score: u32,
+) -> Result<UserProgress, String> {
+    let now = now_epoch_secs();
+    let mut guard = state
+        .progress
+        .lock()
+        .map_err(|_| "Progress lock poisoned".to_string())?;
+    complete_unit(&mut guard, unit_id, score, now);
+
+    let mut conn = state
+        .db
+        .lock()
+        .map_err(|_| "Database lock poisoned".to_string())?;
+    db::save_progress(&mut conn, &guard)?;
+    db::record_unit_score(&conn, unit_id, score, now)?;
+
+    Ok(guard.clone())
+}
+
+#[tauri::command]
+fn complete_daily_challenge(
+    state: State<'_, AppState>,
+    score: u32,
+) -> Result<UserProgress, String> {
+    let now = now_epoch_secs();
+    let mut guard = state
+        .progress
+        .lock()
+        .map_err(|_| "Progress lock poisoned".to_string())?;
+    complete_daily(&mut guard, score, now);
+
+    let mut conn = state
+        .db
+        .lock()
+        .map_err(|_| "Database lock poisoned".to_string())?;
+    db::save_progress(&mut conn, &guard)?;
+
+    Ok(guard.clone())
+}
+
+#[tauri::command]
+fn check_stroke(
+    state: State<'_, AppState>,
+    hanzi: String,
+    stroke_index: usize,
+    points: Vec<[f64; 2]>,
+) -> Result<StrokeResult, String> {
+    let cur = state
+        .curriculum
+        .read()
+        .map_err(|_| "Curriculum lock poisoned".to_string())?;
+    let ch = cur
+        .stroke_chars
+        .iter()
+        .find(|c| c.hanzi == hanzi)
+        .ok_or_else(|| "Character not found".to_string())?;
+    let target = ch
+        .strokes
+        .get(stroke_index)
+        .ok_or_else(|| "Invalid stroke_index".to_string())?;
+    Ok(evaluate_stroke(target, &points))
+}
+
+#[tauri::command]
+fn update_daily_goal(state: State<'_, AppState>, goal_xp: u32) -> Result<UserProgress, String> {
+    let clamped = goal_xp.clamp(10, 500);
+    let mut guard = state
+        .progress
+        .lock()
+        .map_err(|_| "Progress lock poisoned".to_string())?;
+    guard.daily_goal_xp = clamped;
+
+    let mut conn = state
+        .db
+        .lock()
+        .map_err(|_| "Database lock poisoned".to_string())?;
+    db::save_progress(&mut conn, &guard)?;
+
+    Ok(guard.clone())
+}
+
+#[tauri::command]
+fn reset_progress(state: State<'_, AppState>) -> Result<UserProgress, String> {
+    let mut guard = state
+        .progress
+        .lock()
+        .map_err(|_| "Progress lock poisoned".to_string())?;
+    let mut conn = state
+        .db
+        .lock()
+        .map_err(|_| "Database lock poisoned".to_string())?;
+    let cleared = db::reset_all(&mut conn)?;
+    *guard = cleared.clone();
+    Ok(cleared)
+}
+
+#[tauri::command]
+fn synthesize_tts(state: State<'_, AppState>, text: String) -> Result<Option<Vec<u8>>, String> {
+    state.tts.synthesize_optional(&text)
+}
+
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
+pub fn run() {
+    tauri::Builder::default()
+        .plugin(tauri_plugin_opener::init())
+        .setup(|app| {
+            let app_data_dir = app
+                .path()
+                .app_data_dir()
+                .map_err(|e| format!("Failed resolving app_data_dir: {}", e))?;
+            let content_dir = app_data_dir.join("content");
+            let db_path = app_data_dir.join("hanzi_studio.db");
+
+            let conn = db::open_db(&db_path)?;
+            let mut progress = db::load_progress(&conn)?;
+            normalize_daily_view(&mut progress, now_epoch_secs());
+
+            let curriculum = load_curriculum_with_overrides(&content_dir);
+
+            app.manage(AppState {
+                curriculum: RwLock::new(curriculum),
+                content_dir,
+                db: Mutex::new(conn),
+                progress: Mutex::new(progress),
+                tts: TtsEngine::new(),
+            });
+
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![
+            get_curriculum,
+            reload_curriculum,
+            get_progress,
+            get_daily_challenge,
+            submit_review,
+            complete_lesson,
+            complete_daily_challenge,
+            check_stroke,
+            update_daily_goal,
+            reset_progress,
+            synthesize_tts,
+        ])
+        .run(tauri::generate_context!())
+        .expect("error while running Hanzi Studio");
+}
