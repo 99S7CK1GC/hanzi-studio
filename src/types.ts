@@ -214,6 +214,7 @@ export interface PackManifest {
 export type AppTab =
   | "home"
   | "path"
+  | "stories"
   | "review"
   | "listen"
   | "write"

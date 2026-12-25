@@ -1,0 +1,30 @@
+[
+  {
+    "id": "the-ones-who-are-awake",
+    "file": "/stories/awake.json",
+    "title_zh": "醒着的人",
+    "title_py": "Xǐngzhe de Rén",
+    "title_en": "The Ones Who Are Awake",
+    "level": "HSK 1–2",
+    "difficulty": "Beginner",
+    "summary": "After moving into a quiet apartment, Zhou Yuan gets a late-night phone call that reconnects him with an old friend and forces him to look closely at his life.",
+    "chapter_count": 10,
+    "paragraph_count": 219,
+    "license": "CC BY 4.0",
+    "source_name": "一字一世界 by @pourteaux"
+  },
+  {
+    "id": "rain-in-beijing",
+    "file": "/stories/rain-in-beijing.json",
+    "title_zh": "北京有雨",
+    "title_py": "Běijīng Yǒu Yǔ",
+    "title_en": "Rain in Beijing",
+    "level": "HSK 2–3",
+    "difficulty": "Intermediate",
+    "summary": "On her twenty-ninth birthday in a rainy Beijing office, Xiaoyu meets a new colleague who quietly changes her routine, her friendships, and her year ahead.",
+    "chapter_count": 10,
+    "paragraph_count": 294,
+    "license": "CC BY 4.0",
+    "source_name": "一字一世界 by @pourteaux"
+  }
+]

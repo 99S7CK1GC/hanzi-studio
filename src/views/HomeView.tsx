@@ -333,6 +333,22 @@ export function HomeView({
                   </div>
                 </div>
               </button>
+
+              <button
+                type="button"
+                className="activity-card"
+                onClick={() => onNavigate("stories")}
+              >
+                <div className="activity-card-left">
+                  <span className="activity-icon activity-icon--accent">
+                    <BookOpen size={19} />
+                  </span>
+                  <div>
+                    <h3>Graded Stories</h3>
+                    <p>2 open-source chapter books with tap-to-define words &amp; audio.</p>
+                  </div>
+                </div>
+              </button>
             </div>
           </section>
 

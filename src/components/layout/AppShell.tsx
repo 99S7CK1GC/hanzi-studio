@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import {
   BarChart3,
+  BookOpen,
   Flame,
   Headphones,
   Home,
@@ -27,6 +28,7 @@ interface AppShellProps {
 const NAV_ITEMS: { id: AppTab; label: string; shortLabel: string; icon: typeof Home }[] = [
   { id: "home", label: "Home", shortLabel: "Home", icon: Home },
   { id: "path", label: "Learning Path", shortLabel: "Path", icon: Map },
+  { id: "stories", label: "Stories", shortLabel: "Read", icon: BookOpen },
   { id: "review", label: "Vocabulary & Review", shortLabel: "Review", icon: Layers },
   { id: "listen", label: "Listen & Speak", shortLabel: "Listen", icon: Headphones },
   { id: "write", label: "Character Writing", shortLabel: "Write", icon: PenTool },

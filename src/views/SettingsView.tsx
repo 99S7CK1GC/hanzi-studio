@@ -433,6 +433,12 @@ export function SettingsView({
                 </span>
               </div>
               <div className="cap-row">
+                <CheckCircle2 size={16} className="ok-text" style={{ flexShrink: 0, marginTop: 2 }} />
+                <span>
+                  <strong>Graded stories:</strong> Adapted from <code>一字一世界 by @pourteaux</code> (<code>chinesereader.net</code>, CC BY 4.0) with offline tap-to-define glosses.
+                </span>
+              </div>
+              <div className="cap-row">
                 <Info size={16} className="warn-text" style={{ flexShrink: 0, marginTop: 2 }} />
                 <span>
                   <strong>Pronunciation grading:</strong> Not automated yet. Shadowing Studio provides local microphone recording for self-playback only.

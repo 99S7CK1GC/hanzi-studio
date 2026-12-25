@@ -23,6 +23,17 @@
       "units": 6,
       "items": 36,
       "stroke_chars": 12
+    },
+    {
+      "id": "hsk2_pack4",
+      "title": "HSK 2 Core Pack 4 · Units 17–24",
+      "version": "1.0.0",
+      "file": "pack_04_u17_u24.json",
+      "url": "https://raw.githubusercontent.com/99S7CK1GC/hanzi-studio/main/content/packs/pack_04_u17_u24.json",
+      "sha256": "e4bf746251b19079683db7fd1acd02d6fdeaaf5d5a3cf654e1047b307d9b4e8e",
+      "units": 8,
+      "items": 48,
+      "stroke_chars": 16
     }
   ]
 }

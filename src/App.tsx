@@ -17,6 +17,7 @@ import { PathView } from "./views/PathView";
 import { ProgressView } from "./views/ProgressView";
 import { ReviewView } from "./views/ReviewView";
 import { SettingsView } from "./views/SettingsView";
+import { StoriesView } from "./views/StoriesView";
 import { WriteView } from "./views/WriteView";
 
 const DEFAULT_SETTINGS: UserSettings = {
@@ -188,6 +189,8 @@ export function App() {
           onStartLesson={(req) => setActiveLesson(req)}
         />
       )}
+
+      {tab === "stories" && <StoriesView settings={settings} />}
 
       {tab === "review" && (
         <ReviewView
