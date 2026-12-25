@@ -70,6 +70,23 @@ export default function App() {
     }
   };
 
+  const handleCurriculumUpdated = (next: Curriculum) => {
+    setCurriculum(next);
+    if (
+      next.stroke_chars.length > 0 &&
+      !next.stroke_chars.some((c) => c.hanzi === selectedStrokeHanzi)
+    ) {
+      setSelectedStrokeHanzi(next.stroke_chars[0].hanzi);
+    }
+    void api
+      .getDailyChallenge()
+      .then((daily) => {
+        setDailyChallenge(daily.challenge);
+        setDailyCompleted(daily.completed);
+      })
+      .catch(() => {});
+  };
+
   const handleQuickStroke = (char: StrokeChar) => {
     setSelectedStrokeHanzi(char.hanzi);
     setTab("write");
@@ -157,6 +174,7 @@ export default function App() {
                 curriculum={curriculum}
                 progress={progress}
                 onProgressUpdated={handleProgressUpdated}
+                onCurriculumUpdated={handleCurriculumUpdated}
               />
             )}
           </>

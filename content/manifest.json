@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-25",
+  "packs": [
+    {
+      "id": "hsk1_pack2",
+      "title": "HSK 1 Pack 2 · Units 5–10",
+      "version": "1.0.0",
+      "file": "pack_02_u05_u10.json",
+      "url": "https://raw.githubusercontent.com/99S7CK1GC/hanzi-studio/main/content/packs/pack_02_u05_u10.json",
+      "sha256": "7c5cc64243777bd0ebc6403ed52d7fd3cea9b1d6ccf1b5196d574a823da0482c",
+      "units": 6,
+      "items": 36,
+      "stroke_chars": 12
+    }
+  ]
+}

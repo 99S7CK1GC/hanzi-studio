@@ -977,6 +977,46 @@ button:disabled {
   margin: 0;
 }
 
+.ok-text {
+  color: var(--ok);
+  font-size: 13px;
+  margin: 0;
+}
+
+.pack-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.pack-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pack-meta {
+  font-size: 12px;
+}
+
+.pack-sync-btn {
+  width: 100%;
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pack-status {
+  margin-top: 8px;
+  text-align: center;
+}
+
 /* Bottom Mobile Navigation */
 .bottom-nav {
   position: fixed;

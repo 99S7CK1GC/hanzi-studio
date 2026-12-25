@@ -1,12 +1,18 @@
-import { useState } from "react";
-import { Award, Flame, RotateCcw, Target } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Award, Download, Flame, RotateCcw, Target, Trash2 } from "lucide-react";
 import { api } from "../api";
-import type { Curriculum, UserProgress } from "../types";
+import type {
+  Curriculum,
+  InstalledPack,
+  PackManifest,
+  UserProgress,
+} from "../types";
 
 interface ProgressTabProps {
   curriculum: Curriculum;
   progress: UserProgress;
   onProgressUpdated: (next: UserProgress) => void;
+  onCurriculumUpdated: (next: Curriculum) => void;
 }
 
 const GOAL_STEPS = [20, 50, 100, 150];
@@ -15,9 +21,120 @@ export function ProgressTab({
   curriculum,
   progress,
   onProgressUpdated,
+  onCurriculumUpdated,
 }: ProgressTabProps) {
   const [confirmReset, setConfirmReset] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [manifestUrl, setManifestUrl] = useState("");
+  const [installedPacks, setInstalledPacks] = useState<InstalledPack[]>([]);
+  const [syncing, setSyncing] = useState(false);
+  const [syncStatus, setSyncStatus] = useState<{
+    kind: "ok" | "error";
+    text: string;
+  } | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    void api
+      .getPackStatus()
+      .then((res) => {
+        if (!active) return;
+        setManifestUrl(res.manifest_url);
+        setInstalledPacks(res.installed);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleSyncPacks = async () => {
+    if (!manifestUrl) return;
+    setSyncing(true);
+    setSyncStatus(null);
+    try {
+      const resp = await fetch(manifestUrl, { cache: "no-store" });
+      if (!resp.ok) {
+        throw new Error(`Manifest fetch failed (HTTP ${resp.status})`);
+      }
+      const manifest = (await resp.json()) as PackManifest;
+      if (!Array.isArray(manifest.packs)) {
+        throw new Error("Invalid manifest format");
+      }
+
+      const currentById = new Map(installedPacks.map((p) => [p.id, p]));
+      let updatedCount = 0;
+      let latestCurriculum = curriculum;
+      let latestInstalled = installedPacks;
+
+      for (const entry of manifest.packs) {
+        const existing = currentById.get(entry.id);
+        const unchanged =
+          existing &&
+          existing.version === entry.version &&
+          (!entry.sha256 || existing.sha256 === entry.sha256.toLowerCase());
+        if (unchanged) continue;
+
+        const packResp = await fetch(entry.url, { cache: "no-store" });
+        if (!packResp.ok) {
+          throw new Error(`Failed downloading ${entry.file} (HTTP ${packResp.status})`);
+        }
+        const rawJson = await packResp.text();
+        const res = await api.installContentPack({
+          id: entry.id,
+          version: entry.version,
+          filename: entry.file,
+          rawJson,
+          expectedSha256: entry.sha256,
+        });
+        latestCurriculum = res.curriculum;
+        latestInstalled = res.installed;
+        updatedCount += 1;
+      }
+
+      setInstalledPacks(latestInstalled);
+      if (updatedCount > 0) {
+        onCurriculumUpdated(latestCurriculum);
+        setSyncStatus({
+          kind: "ok",
+          text: `Installed ${updatedCount} lesson pack${updatedCount === 1 ? "" : "s"} · ${latestCurriculum.units.length} units total.`,
+        });
+      } else {
+        setSyncStatus({
+          kind: "ok",
+          text: `Up to date (${latestCurriculum.units.length} units, ${latestInstalled.length} extra pack${latestInstalled.length === 1 ? "" : "s"}).`,
+        });
+      }
+    } catch (err) {
+      setSyncStatus({
+        kind: "error",
+        text: err instanceof Error ? err.message : "Failed checking for lesson updates.",
+      });
+    } finally {
+      setSyncing(false);
+    }
+  };
+
+  const handleRemovePack = async (id: string) => {
+    setSyncing(true);
+    setSyncStatus(null);
+    try {
+      const res = await api.removeContentPack(id);
+      setInstalledPacks(res.installed);
+      onCurriculumUpdated(res.curriculum);
+      setSyncStatus({
+        kind: "ok",
+        text: `Removed pack ${id} · ${res.curriculum.units.length} units active.`,
+      });
+    } catch (err) {
+      setSyncStatus({
+        kind: "error",
+        text: err instanceof Error ? err.message : "Failed removing pack.",
+      });
+    } finally {
+      setSyncing(false);
+    }
+  };
 
   const cardsList = Object.values(progress.cards);
   const masteredCount = cardsList.filter((c) => c.repetitions >= 2).length;
@@ -115,6 +232,60 @@ export function ProgressTab({
             <strong>{learningCount}</strong>
           </div>
         </div>
+      </section>
+
+      <section className="panel-card">
+        <div className="section-heading">
+          <h3>
+            <Download size={16} /> Lesson Packs &amp; Updates
+          </h3>
+          <span className="muted">v0.1.0</span>
+        </div>
+        <div className="mastery-rows">
+          <div className="mastery-row">
+            <span>Embedded HSK 1 Baseline</span>
+            <strong>4 units · 24 cards</strong>
+          </div>
+          {installedPacks.map((pack) => (
+            <div key={pack.id} className="pack-row">
+              <div>
+                <div className="pack-title">
+                  {pack.id} <span className="muted">v{pack.version}</span>
+                </div>
+                <div className="muted pack-meta">
+                  {pack.units} units · {pack.items} cards · {pack.stroke_chars} strokes
+                </div>
+              </div>
+              <button
+                type="button"
+                className="icon-btn"
+                title={`Remove ${pack.id}`}
+                disabled={syncing}
+                onClick={() => void handleRemovePack(pack.id)}
+              >
+                <Trash2 size={15} />
+              </button>
+            </div>
+          ))}
+        </div>
+        <button
+          type="button"
+          className="primary-btn pack-sync-btn"
+          disabled={syncing || !manifestUrl}
+          onClick={() => void handleSyncPacks()}
+        >
+          <Download size={16} />{" "}
+          {syncing ? "Checking for Updates…" : "Check for Lesson Updates"}
+        </button>
+        {syncStatus && (
+          <p
+            className={
+              syncStatus.kind === "error" ? "error-text pack-status" : "ok-text pack-status"
+            }
+          >
+            {syncStatus.text}
+          </p>
+        )}
       </section>
 
       <section className="panel-card">

@@ -1,5 +1,5 @@
 use serde::{Deserialize, Serialize};
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::Path;
 
@@ -45,16 +45,119 @@ pub fn embedded_curriculum() -> Curriculum {
     serde_json::from_str(EMBEDDED_HSK1).expect("embedded hsk1.json must be valid Curriculum JSON")
 }
 
-/// Merges optional user/extension `*.json` packs from `dir` on top of the embedded baseline.
-pub fn load_curriculum_with_overrides(dir: &Path) -> Curriculum {
-    let mut merged = embedded_curriculum();
-    let mut unit_ids: HashSet<u32> = merged.units.iter().map(|u| u.id).collect();
-    let mut item_ids: HashSet<String> = merged.items.iter().map(|i| i.id.clone()).collect();
-    let mut stroke_hanzi: HashSet<String> = merged
+/// Validates a downloaded or local curriculum pack before installing it.
+pub fn validate_pack(pack: &Curriculum) -> Result<(), String> {
+    if pack.units.is_empty() && pack.items.is_empty() && pack.stroke_chars.is_empty() {
+        return Err("Pack is empty".into());
+    }
+
+    let mut seen_units = HashSet::new();
+    for u in &pack.units {
+        if u.title.trim().is_empty() {
+            return Err(format!("Unit {} has an empty title", u.id));
+        }
+        if !seen_units.insert(u.id) {
+            return Err(format!("Duplicate unit id {} in pack", u.id));
+        }
+    }
+
+    let mut seen_items = HashSet::new();
+    for item in &pack.items {
+        if item.id.trim().is_empty() || item.hanzi.trim().is_empty() {
+            return Err("Vocab item is missing id or hanzi".into());
+        }
+        if !seen_items.insert(item.id.as_str()) {
+            return Err(format!("Duplicate item id '{}' in pack", item.id));
+        }
+        if item.tones.iter().any(|&t| !(1..=5).contains(&t)) {
+            return Err(format!(
+                "Item '{}' contains invalid tone outside 1..=5",
+                item.id
+            ));
+        }
+    }
+
+    let mut seen_chars = HashSet::new();
+    for sc in &pack.stroke_chars {
+        if sc.hanzi.trim().is_empty() || sc.strokes.is_empty() {
+            return Err(format!("Stroke char '{}' has no strokes", sc.hanzi));
+        }
+        if !seen_chars.insert(sc.hanzi.as_str()) {
+            return Err(format!("Duplicate stroke char '{}' in pack", sc.hanzi));
+        }
+        for stroke in &sc.strokes {
+            if stroke.len() < 2 {
+                return Err(format!(
+                    "Stroke char '{}' contains a stroke with <2 points",
+                    sc.hanzi
+                ));
+            }
+            for &[x, y] in stroke {
+                if !(-50.0..=1050.0).contains(&x) || !(-50.0..=1050.0).contains(&y) {
+                    return Err(format!(
+                        "Stroke char '{}' has out-of-range coordinate ({}, {})",
+                        sc.hanzi, x, y
+                    ));
+                }
+            }
+        }
+    }
+
+    Ok(())
+}
+
+/// Upserts `pack` into `merged`, replacing matching unit/item/stroke_char entries by ID.
+pub fn merge_pack(merged: &mut Curriculum, pack: Curriculum) {
+    let mut unit_index: HashMap<u32, usize> = merged
+        .units
+        .iter()
+        .enumerate()
+        .map(|(i, u)| (u.id, i))
+        .collect();
+    for u in pack.units {
+        if let Some(&idx) = unit_index.get(&u.id) {
+            merged.units[idx] = u;
+        } else {
+            unit_index.insert(u.id, merged.units.len());
+            merged.units.push(u);
+        }
+    }
+
+    let mut item_index: HashMap<String, usize> = merged
+        .items
+        .iter()
+        .enumerate()
+        .map(|(i, it)| (it.id.clone(), i))
+        .collect();
+    for item in pack.items {
+        if let Some(&idx) = item_index.get(&item.id) {
+            merged.items[idx] = item;
+        } else {
+            item_index.insert(item.id.clone(), merged.items.len());
+            merged.items.push(item);
+        }
+    }
+
+    let mut stroke_index: HashMap<String, usize> = merged
         .stroke_chars
         .iter()
-        .map(|s| s.hanzi.clone())
+        .enumerate()
+        .map(|(i, s)| (s.hanzi.clone(), i))
         .collect();
+    for sc in pack.stroke_chars {
+        if let Some(&idx) = stroke_index.get(&sc.hanzi) {
+            merged.stroke_chars[idx] = sc;
+        } else {
+            stroke_index.insert(sc.hanzi.clone(), merged.stroke_chars.len());
+            merged.stroke_chars.push(sc);
+        }
+    }
+}
+
+/// Merges optional user/extension `*.json` packs from `dir` on top of the embedded baseline.
+/// Later files (sorted by filename) upsert matching unit/item/stroke IDs so fixes apply cleanly.
+pub fn load_curriculum_with_overrides(dir: &Path) -> Curriculum {
+    let mut merged = embedded_curriculum();
 
     let Ok(entries) = fs::read_dir(dir) else {
         return merged;
@@ -62,7 +165,15 @@ pub fn load_curriculum_with_overrides(dir: &Path) -> Curriculum {
 
     let mut paths: Vec<_> = entries
         .filter_map(|e| e.ok().map(|ent| ent.path()))
-        .filter(|p| p.extension().and_then(|s| s.to_str()) == Some("json"))
+        .filter(|p| {
+            let is_json = p.extension().and_then(|s| s.to_str()) == Some("json");
+            let name = p
+                .file_name()
+                .and_then(|s| s.to_str())
+                .unwrap_or("")
+                .to_ascii_lowercase();
+            is_json && name != "manifest.json" && name != "installed_packs.json"
+        })
         .collect();
     paths.sort();
 
@@ -73,21 +184,7 @@ pub fn load_curriculum_with_overrides(dir: &Path) -> Curriculum {
         let Ok(pack) = serde_json::from_str::<Curriculum>(&raw) else {
             continue;
         };
-        for u in pack.units {
-            if unit_ids.insert(u.id) {
-                merged.units.push(u);
-            }
-        }
-        for item in pack.items {
-            if item_ids.insert(item.id.clone()) {
-                merged.items.push(item);
-            }
-        }
-        for sc in pack.stroke_chars {
-            if stroke_hanzi.insert(sc.hanzi.clone()) {
-                merged.stroke_chars.push(sc);
-            }
-        }
+        merge_pack(&mut merged, pack);
     }
 
     merged.units.sort_by_key(|u| u.id);
@@ -104,5 +201,41 @@ mod tests {
         assert_eq!(cur.units.len(), 4);
         assert_eq!(cur.items.len(), 24);
         assert_eq!(cur.stroke_chars.len(), 12);
+    }
+
+    #[test]
+    fn merge_pack_upserts_existing_ids() {
+        let mut cur = embedded_curriculum();
+        let patch = Curriculum {
+            units: vec![Unit {
+                id: 1,
+                title: "Unit 1 · Updated".into(),
+                subtitle: "Updated subtitle".into(),
+            }],
+            items: vec![VocabItem {
+                id: "u1_nihao".into(),
+                unit_id: 1,
+                hanzi: "你好".into(),
+                pinyin: "nǐ hǎo".into(),
+                tones: vec![3, 3],
+                meaning: "hello (updated)".into(),
+                example_zh: "你好！".into(),
+                example_py: "Nǐ hǎo!".into(),
+                example_en: "Hello!".into(),
+            }],
+            stroke_chars: vec![],
+        };
+        validate_pack(&patch).unwrap();
+        merge_pack(&mut cur, patch);
+        assert_eq!(cur.units.len(), 4);
+        assert_eq!(cur.items.len(), 24);
+        assert_eq!(
+            cur.units.iter().find(|u| u.id == 1).unwrap().title,
+            "Unit 1 · Updated"
+        );
+        assert_eq!(
+            cur.items.iter().find(|i| i.id == "u1_nihao").unwrap().meaning,
+            "hello (updated)"
+        );
     }
 }

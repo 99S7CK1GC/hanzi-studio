@@ -1,12 +1,17 @@
 mod curriculum;
 mod daily;
 mod db;
+mod packs;
 mod srs;
 mod stroke;
 mod tts;
 
 use curriculum::{load_curriculum_with_overrides, Curriculum};
 use daily::{epoch_to_iso_date, generate_daily_challenge, DailyChallenge};
+use packs::{
+    install_pack, load_installed_packs, remove_pack, PackStatusResponse, PackUpdateResponse,
+    DEFAULT_MANIFEST_URL,
+};
 use rusqlite::Connection;
 use serde::Serialize;
 use srs::{
@@ -57,6 +62,61 @@ fn reload_curriculum(state: State<'_, AppState>) -> Result<Curriculum, String> {
         .map_err(|_| "Curriculum lock poisoned".to_string())?;
     *cur = loaded.clone();
     Ok(loaded)
+}
+
+#[tauri::command]
+fn get_pack_status(state: State<'_, AppState>) -> PackStatusResponse {
+    PackStatusResponse {
+        manifest_url: DEFAULT_MANIFEST_URL.to_string(),
+        installed: load_installed_packs(&state.content_dir),
+    }
+}
+
+#[tauri::command]
+fn install_content_pack(
+    state: State<'_, AppState>,
+    id: String,
+    version: String,
+    filename: String,
+    raw_json: String,
+    expected_sha256: Option<String>,
+) -> Result<PackUpdateResponse, String> {
+    let (pack, installed, merged) = install_pack(
+        &state.content_dir,
+        &id,
+        &version,
+        &filename,
+        &raw_json,
+        expected_sha256.as_deref(),
+    )?;
+    let mut cur = state
+        .curriculum
+        .write()
+        .map_err(|_| "Curriculum lock poisoned".to_string())?;
+    *cur = merged.clone();
+    Ok(PackUpdateResponse {
+        pack: Some(pack),
+        installed,
+        curriculum: merged,
+    })
+}
+
+#[tauri::command]
+fn remove_content_pack(
+    state: State<'_, AppState>,
+    id: String,
+) -> Result<PackUpdateResponse, String> {
+    let (installed, merged) = remove_pack(&state.content_dir, &id)?;
+    let mut cur = state
+        .curriculum
+        .write()
+        .map_err(|_| "Curriculum lock poisoned".to_string())?;
+    *cur = merged.clone();
+    Ok(PackUpdateResponse {
+        pack: None,
+        installed,
+        curriculum: merged,
+    })
 }
 
 #[tauri::command]
@@ -254,6 +314,9 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             get_curriculum,
             reload_curriculum,
+            get_pack_status,
+            install_content_pack,
+            remove_content_pack,
             get_progress,
             get_daily_challenge,
             submit_review,

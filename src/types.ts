@@ -75,4 +75,43 @@ export interface StrokeResult {
   feedback: string;
 }
 
+export interface InstalledPack {
+  id: string;
+  version: string;
+  filename: string;
+  sha256: string;
+  units: number;
+  items: number;
+  stroke_chars: number;
+}
+
+export interface PackStatusResponse {
+  manifest_url: string;
+  installed: InstalledPack[];
+}
+
+export interface PackUpdateResponse {
+  pack: InstalledPack | null;
+  installed: InstalledPack[];
+  curriculum: Curriculum;
+}
+
+export interface ManifestPackEntry {
+  id: string;
+  title?: string;
+  version: string;
+  file: string;
+  url: string;
+  sha256?: string;
+  units?: number;
+  items?: number;
+  stroke_chars?: number;
+}
+
+export interface PackManifest {
+  schema_version: number;
+  updated_at?: string;
+  packs: ManifestPackEntry[];
+}
+
 export type AppTab = "learn" | "review" | "write" | "progress";
