@@ -558,6 +558,50 @@ pre {
 .t4 { color: var(--tone-4); }
 .t5 { color: var(--tone-5); }
 
+/* Screenshots */
+.shots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.shot-card {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.shot-frame {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+}
+
+.shot-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot-card figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shot-card figcaption strong {
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.shot-card figcaption span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
 /* OTA Updates */
 .updates-grid {
   display: grid;
@@ -872,6 +916,7 @@ pre {
   .updates-grid,
   .download-grid,
   .pillars-grid,
+  .shots-grid,
   .units-grid {
     grid-template-columns: minmax(0, 1fr);
   }

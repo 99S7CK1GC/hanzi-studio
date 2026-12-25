@@ -36,6 +36,7 @@
 
         <nav class="nav" aria-label="Primary">
           <a href="#pillars">Method</a>
+          <a href="#screenshots">Preview</a>
           <a href="#updates">Lesson Packs</a>
           <a href="#curriculum">Curriculum</a>
           <a href="#download" class="nav-cta">Download</a>
@@ -193,7 +194,69 @@
         </div>
       </section>
 
-      <section id="updates" class="band">
+      <section id="screenshots" class="band">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Inside the app</p>
+            <h2>Designed for calm, focused sessions.</h2>
+            <p class="section-sub">
+              Rendered from the built Hanzi Studio UI with Units 1–10 and Pack 2 loaded.
+            </p>
+          </div>
+
+          <div class="shots-grid">
+            <figure class="shot-card">
+              <div class="shot-frame">
+                <img
+                  src="./assets/app-learn.png"
+                  alt="Hanzi Studio Learn tab showing Daily Mix and HSK 1 unit cards"
+                  width="412"
+                  height="880"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                <strong>Learn</strong>
+                <span>Daily Mix, completed unit badges, and structured HSK 1 lessons.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <div class="shot-frame">
+                <img
+                  src="./assets/app-write.png"
+                  alt="Hanzi Studio Write tab showing guided stroke tracing for 大"
+                  width="412"
+                  height="880"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                <strong>Calligraphy Atelier</strong>
+                <span>Stroke-by-stroke Tianzige guide with start dots and Rust evaluation.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <div class="shot-frame">
+                <img
+                  src="./assets/app-progress.png"
+                  alt="Hanzi Studio Progress tab showing XP goal, deck mastery, and Lesson Packs & Updates"
+                  width="412"
+                  height="880"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                <strong>Progress &amp; OTA Packs</strong>
+                <span>Daily XP targets, SM-2 mastery counts, and one-tap lesson updates.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="updates" class="band band-paper">
         <div class="container">
           <div class="updates-grid">
             <div>
@@ -235,7 +298,7 @@
         </div>
       </section>
 
-      <section id="curriculum" class="band band-paper">
+      <section id="curriculum" class="band">
         <div class="container">
           <div class="section-head curriculum-head">
             <div>
@@ -256,7 +319,7 @@
         </div>
       </section>
 
-      <section id="download" class="band">
+      <section id="download" class="band band-paper">
         <div class="container">
           <div class="section-head">
             <p class="eyebrow">Get Hanzi Studio</p>
@@ -292,7 +355,7 @@
                 </a>
               </div>
               <p class="dl-note">
-                Prebuilt binaries appear here after the first release tag is published. Until then, build locally from source.
+                Release installers for Linux (.AppImage, .deb, .rpm), Windows (.msi, .exe), and macOS (.dmg) are built automatically by GitHub Actions on each release tag.
               </p>
             </article>
 
