@@ -140,17 +140,10 @@
     clearLayers();
   });
 
-  // Curriculum renderer
+  // Render friendly Units 1-10 cards with meaning reveal on hover/click
   const unitsGrid = document.getElementById("units-grid");
-  const filterBtns = Array.from(document.querySelectorAll(".filter-btn"));
-
-  function renderUnits(filter) {
-    if (!unitsGrid) return;
-    unitsGrid.innerHTML = "";
-    const list =
-      filter === "all" ? data.units : data.units.filter((u) => u.pack === filter);
-
-    list.forEach((unit) => {
+  if (unitsGrid) {
+    data.units.forEach((unit) => {
       const card = document.createElement("article");
       card.className = "unit-card";
 
@@ -164,16 +157,21 @@
       p.textContent = unit.subtitle;
       info.append(h3, p);
 
-      const badge = document.createElement("span");
-      badge.className = unit.pack === "Baseline" ? "badge badge-muted" : "badge";
-      badge.textContent = unit.pack;
+      const count = document.createElement("span");
+      count.className = "badge badge-muted";
+      count.textContent = `${unit.words.length} words`;
 
-      top.append(info, badge);
+      top.append(info, count);
+
+      const meaningNote = document.createElement("p");
+      meaningNote.className = "word-meaning-hint";
+      meaningNote.textContent = "Tap any word to see its meaning";
 
       const words = document.createElement("div");
       words.className = "word-chips";
       unit.words.forEach((w) => {
-        const chip = document.createElement("span");
+        const chip = document.createElement("button");
+        chip.type = "button";
         chip.className = "word-chip";
         chip.title = w.m;
 
@@ -187,71 +185,47 @@
         py.textContent = w.p;
 
         chip.append(zh, py);
+        const showMeaning = () => {
+          meaningNote.textContent = `${w.h} (${w.p}) — ${w.m}`;
+        };
+        chip.addEventListener("mouseenter", showMeaning);
+        chip.addEventListener("focus", showMeaning);
+        chip.addEventListener("click", showMeaning);
         words.appendChild(chip);
       });
 
-      card.append(top, words);
+      card.append(top, words, meaningNote);
       unitsGrid.appendChild(card);
     });
   }
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => {
-        const act = b === btn;
-        b.classList.toggle("active", act);
-        b.setAttribute("aria-selected", String(act));
-      });
-      renderUnits(btn.dataset.filter || "all");
-    });
-  });
+  // Highlight the visitor's own device download card softly
+  const ua = (navigator.userAgent || "").toLowerCase();
+  let detected = "";
+  if (ua.includes("android")) detected = "android";
+  else if (ua.includes("win")) detected = "windows";
+  else if (ua.includes("mac")) detected = "mac";
+  else if (ua.includes("linux")) detected = "linux";
 
-  renderUnits("all");
-
-  // Copy build commands
-  const copyBtn = document.getElementById("btn-copy-cmd");
-  const buildCmd = document.getElementById("build-cmd");
-  copyBtn?.addEventListener("click", async () => {
-    if (!buildCmd) return;
-    try {
-      await navigator.clipboard.writeText(buildCmd.textContent || "");
-      copyBtn.textContent = "Copied!";
-      setTimeout(() => {
-        copyBtn.textContent = "Copy commands";
-      }, 1600);
-    } catch {
-      copyBtn.textContent = "Copy failed";
-    }
-  });
-
-  // Live hydrate latest OTA manifest info (graceful fallback if offline)
-  fetch("https://raw.githubusercontent.com/99S7CK1GC/hanzi-studio/main/content/manifest.json", {
-    cache: "no-store",
-  })
-    .then((res) => (res.ok ? res.json() : null))
-    .then((manifest) => {
-      if (!manifest || !Array.isArray(manifest.packs) || manifest.packs.length === 0) return;
-      const latest = manifest.packs[manifest.packs.length - 1];
-      const statusEl = document.getElementById("manifest-status");
-      if (statusEl) {
-        statusEl.textContent = "";
-        const label = document.createElement("span");
-        label.append("Live manifest: ");
-        const strong = document.createElement("strong");
-        strong.textContent = `${String(latest.id || "pack")} v${String(latest.version || "0.0.0")}`;
-        label.append(strong);
-        label.append(` · updated ${String(manifest.updated_at || "recently")}`);
-        statusEl.appendChild(label);
+  if (detected) {
+    const card = document.querySelector(`.dl-card[data-os="${detected}"]`);
+    if (card) {
+      card.classList.add("dl-card-active");
+      const badge = card.querySelector(".badge-rec");
+      if (badge) badge.hidden = false;
+      const btn = card.querySelector(".btn");
+      if (btn) {
+        btn.classList.remove("btn-secondary");
+        btn.classList.add("btn-primary");
       }
-      const extraUnits = manifest.packs.reduce((s, p) => s + (p.units || 0), 0);
-      const extraItems = manifest.packs.reduce((s, p) => s + (p.items || 0), 0);
-      const extraStrokes = manifest.packs.reduce((s, p) => s + (p.stroke_chars || 0), 0);
-      const uEl = document.getElementById("fact-units");
-      const iEl = document.getElementById("fact-items");
-      const sEl = document.getElementById("fact-strokes");
-      if (uEl) uEl.textContent = String(4 + extraUnits);
-      if (iEl) iEl.textContent = `${24 + extraItems} words`;
-      if (sEl) sEl.textContent = `${12 + extraStrokes} chars`;
-    })
-    .catch(() => {});
+      // Keep Android button secondary only when another OS is detected
+      if (detected !== "android") {
+        const androidBtn = document.querySelector('.dl-card[data-os="android"] .btn');
+        if (androidBtn) {
+          androidBtn.classList.remove("btn-primary");
+          androidBtn.classList.add("btn-secondary");
+        }
+      }
+    }
+  }
 })();
