@@ -417,7 +417,7 @@ export function SettingsView({
               <h3>
                 <Info size={16} /> App Capabilities &amp; Status
               </h3>
-              <Badge>v0.2.1</Badge>
+              <Badge>v0.3.0</Badge>
             </div>
             <div className="cap-list">
               <div className="cap-row">

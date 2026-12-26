@@ -1,0 +1,3835 @@
+{
+  "units": [
+    {
+      "id": 25,
+      "title": "Unit 25 · Colors, Clothes & Describing Things",
+      "subtitle": "Talk about colors, clothing items, and describe how things look",
+      "level": "HSK 2",
+      "est_minutes": 16,
+      "objectives": [
+        "Name common colors and clothing items beyond general clothes",
+        "Use 的 to link two-syllable color words to nouns",
+        "Describe clothing items using measure words 件 and 条"
+      ],
+      "outcome": "Describe what someone is wearing and identify items by color and style.",
+      "grammar": [
+        {
+          "id": "u25_g1",
+          "title": "Modifying nouns with color + 的",
+          "pattern": "Color (红色 / 白色 / 黑色) + 的 + Noun",
+          "explanation": "Two-syllable color words ending in 色 (sè) almost always take 的 before a noun to mean 'a red/white/black [thing]'.",
+          "examples": [
+            {
+              "zh": "我买了一件白色的衬衫。",
+              "py": "Wǒ mǎi le yí jiàn báisè de chènshān.",
+              "en": "I bought a white shirt."
+            },
+            {
+              "zh": "他每天穿黑色的裤子。",
+              "py": "Tā měitiān chuān hēisè de kùzi.",
+              "en": "He wears black pants every day."
+            }
+          ],
+          "common_mistake": "Omitting 的 with two-syllable color words (prefer 红色的衣服 over 红色衣服)."
+        },
+        {
+          "id": "u25_g2",
+          "title": "Measure words for clothes: 件 and 条",
+          "pattern": "Number + 件 (tops) / 条 (bottoms) + Clothing Noun",
+          "explanation": "Use 件 (jiàn) for upper-body clothing such as shirts and jackets, and 条 (tiáo) for long, narrow items like pants and skirts.",
+          "examples": [
+            {
+              "zh": "这件衣服很漂亮。",
+              "py": "Zhè jiàn yīfu hěn piàoliang.",
+              "en": "This piece of clothing is very pretty."
+            },
+            {
+              "zh": "那条蓝色的裤子多少钱？",
+              "py": "Nà tiáo lánsè de kùzi duōshao qián?",
+              "en": "How much are those blue pants?"
+            }
+          ],
+          "common_mistake": "Using 个 instead of 件 or 条 when counting specific garments."
+        }
+      ],
+      "dialogue": {
+        "title": "Picking an Outfit",
+        "context": "Lin and Chen are getting ready to go out and talking about what to wear.",
+        "lines": [
+          {
+            "speaker": "Lin",
+            "zh": "你今天穿什么衣服去？",
+            "py": "Nǐ jīntiān chuān shénme yīfu qù?",
+            "en": "What clothes are you wearing today?"
+          },
+          {
+            "speaker": "Chen",
+            "zh": "我打算穿那件白色的衬衫。",
+            "py": "Wǒ dǎsuàn chuān nà jiàn báisè de chènshān.",
+            "en": "I plan to wear that white shirt."
+          },
+          {
+            "speaker": "Lin",
+            "zh": "白色很好看！配上黑色的裤子吧。",
+            "py": "Báisè hěn hǎokàn! Pèi shàng hēisè de kùzi ba.",
+            "en": "White looks great! Pair it with the black pants."
+          },
+          {
+            "speaker": "Chen",
+            "zh": "好主意，那条裤子也很新。",
+            "py": "Hǎo zhǔyi, nà tiáo kùzi yě hěn xīn.",
+            "en": "Good idea, those pants are also very new."
+          }
+        ],
+        "question": "What color pants does Lin suggest wearing with the white shirt?",
+        "choices": [
+          "Black",
+          "Red",
+          "Blue",
+          "White"
+        ],
+        "answer_idx": 0
+      },
+      "lesson_plan": [
+        {
+          "id": "u25-vocab",
+          "kind": "vocab",
+          "title": "Colors & Clothing Vocab",
+          "subtitle": "6 new HSK 2 words & measure words",
+          "est_minutes": 4
+        },
+        {
+          "id": "u25-grammar",
+          "kind": "grammar",
+          "title": "Describing Things with 的",
+          "subtitle": "Color modifiers, 件 & 条",
+          "est_minutes": 4
+        },
+        {
+          "id": "u25-dialogue",
+          "kind": "dialogue",
+          "title": "Picking an Outfit",
+          "subtitle": "4-line conversation & comprehension",
+          "est_minutes": 4
+        },
+        {
+          "id": "u25-quiz",
+          "kind": "quiz",
+          "title": "Unit Mastery Quiz",
+          "subtitle": "Mixed review & strokes",
+          "est_minutes": 4
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "title": "Unit 26 · Time, Frequency & Schedules",
+      "subtitle": "Express how often you do activities and manage your weekly schedule",
+      "level": "HSK 2",
+      "est_minutes": 16,
+      "objectives": [
+        "Use frequency adverbs like 每天, 经常, and 有时候 before verbs",
+        "Count how many times an action happens with 次",
+        "Ask and answer questions about weekly routines and free time"
+      ],
+      "outcome": "Describe your regular habits, how often you do them, and coordinate schedules.",
+      "grammar": [
+        {
+          "id": "u26_g1",
+          "title": "Frequency adverbs before the verb",
+          "pattern": "Subject + 经常 / 有时候 / 每天 + Verb",
+          "explanation": "Time and frequency words such as 每天 (every day), 经常 (often), and 有时候 (sometimes) normally sit right before the verb. 每天 and 有时候 can also start the sentence for emphasis.",
+          "examples": [
+            {
+              "zh": "我经常去学校看书。",
+              "py": "Wǒ jīngcháng qù xuéxiào kàn shū.",
+              "en": "I often go to school to read."
+            },
+            {
+              "zh": "有时候他晚上工作。",
+              "py": "Yǒushíhou tā wǎnshang gōngzuò.",
+              "en": "Sometimes he works at night."
+            }
+          ],
+          "common_mistake": "Putting 经常 or 有时候 at the end of the sentence like English ('I go often')."
+        },
+        {
+          "id": "u26_g2",
+          "title": "Counting occurrences with 次",
+          "pattern": "Time Period + Verb + Number + 次 (+ Object)",
+          "explanation": "次 (cì) is the measure word for how many times an action happens. Place it after the verb (and after 过 or 了 if present).",
+          "examples": [
+            {
+              "zh": "我每个星期运动三次。",
+              "py": "Wǒ měi ge xīngqī yùndòng sān cì.",
+              "en": "I exercise three times a week."
+            },
+            {
+              "zh": "这个电影我看了两次。",
+              "py": "Zhège diànyǐng wǒ kàn le liǎng cì.",
+              "en": "I watched this movie twice."
+            }
+          ],
+          "common_mistake": "Placing the frequency count before the verb (e.g., 一次看 instead of 看一次)."
+        }
+      ],
+      "dialogue": {
+        "title": "Talking About Exercise",
+        "context": "Mei asks Tao about his weekly workout schedule.",
+        "lines": [
+          {
+            "speaker": "Mei",
+            "zh": "你每个星期运动几次？",
+            "py": "Nǐ měi ge xīngqī yùndòng jǐ cì?",
+            "en": "How many times a week do you exercise?"
+          },
+          {
+            "speaker": "Tao",
+            "zh": "我经常运动，每个星期三次。",
+            "py": "Wǒ jīngcháng yùndòng, měi ge xīngqī sān cì.",
+            "en": "I exercise often, three times a week."
+          },
+          {
+            "speaker": "Mei",
+            "zh": "你每天早上都去跑步吗？",
+            "py": "Nǐ měitiān zǎoshang dōu qù pǎobù ma?",
+            "en": "Do you go running every morning?"
+          },
+          {
+            "speaker": "Tao",
+            "zh": "不，有时候太冷了，我就在家休息。",
+            "py": "Bù, yǒushíhou tài lěng le, wǒ jiù zài jiā xiūxi.",
+            "en": "No, sometimes it's too cold, so I just rest at home."
+          }
+        ],
+        "question": "How many times a week does Tao usually exercise?",
+        "choices": [
+          "Once a week",
+          "Twice a week",
+          "Three times a week",
+          "Every day"
+        ],
+        "answer_idx": 2
+      },
+      "lesson_plan": [
+        {
+          "id": "u26-vocab",
+          "kind": "vocab",
+          "title": "Time & Frequency Vocab",
+          "subtitle": "6 new HSK 2 schedule words",
+          "est_minutes": 4
+        },
+        {
+          "id": "u26-grammar",
+          "kind": "grammar",
+          "title": "Frequency & Occurrences",
+          "subtitle": "Using 经常, 有时候, and 次",
+          "est_minutes": 4
+        },
+        {
+          "id": "u26-dialogue",
+          "kind": "dialogue",
+          "title": "Talking About Exercise",
+          "subtitle": "4-line conversation & comprehension",
+          "est_minutes": 4
+        },
+        {
+          "id": "u26-quiz",
+          "kind": "quiz",
+          "title": "Unit Mastery Quiz",
+          "subtitle": "Mixed review & strokes",
+          "est_minutes": 4
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "title": "Unit 27 · Asking for Help & Directions",
+      "subtitle": "Ask questions, follow directions, and confirm you understand",
+      "level": "HSK 2",
+      "est_minutes": 16,
+      "objectives": [
+        "Use 问 (ask) and 告诉 (tell) naturally with people and topics",
+        "Give simple directions using 往 + direction + 走",
+        "Say whether you understand with 懂 / 不懂"
+      ],
+      "outcome": "Politely ask strangers for help, follow street directions, and check understanding.",
+      "grammar": [
+        {
+          "id": "u27_g1",
+          "title": "Giving directions with 往",
+          "pattern": "往 + Direction (左 / 右 / 前) + 走",
+          "explanation": "往 (wǎng) marks the direction of movement. Put it right before the direction word and follow with a motion verb like 走 (walk) or 开 (drive).",
+          "examples": [
+            {
+              "zh": "一直往前走。",
+              "py": "Yìzhí wǎng qián zǒu.",
+              "en": "Walk straight ahead."
+            },
+            {
+              "zh": "到前面往右走。",
+              "py": "Dào qiánmian wǎng yòu zǒu.",
+              "en": "At the front, turn/go right."
+            }
+          ],
+          "common_mistake": "Putting the verb before 往 (say 往前走, not 走往前)."
+        },
+        {
+          "id": "u27_g2",
+          "title": "Double-object verbs: 问 & 告诉",
+          "pattern": "Subject + 告诉 / 问 + Person + Question/Info",
+          "explanation": "Both 告诉 (to tell) and 问 (to ask) take the listener right after the verb, followed by what you are asking or telling.",
+          "examples": [
+            {
+              "zh": "请问，去机场的路怎么走？",
+              "py": "Qǐngwèn, qù jīchǎng de lù zěnme zǒu?",
+              "en": "Excuse me, how do I get to the airport?"
+            },
+            {
+              "zh": "请告诉我你的电话号码。",
+              "py": "Qǐng gàosu wǒ nǐ de diànhuà hàomǎ.",
+              "en": "Please tell me your phone number."
+            }
+          ],
+          "common_mistake": "Adding 给 after 告诉 (never say 告诉给我; just say 告诉我)."
+        }
+      ],
+      "dialogue": {
+        "title": "Finding the Station",
+        "context": "A traveler asks a local shopkeeper for directions to the train station.",
+        "lines": [
+          {
+            "speaker": "Lin",
+            "zh": "请问，我找火车站，怎么走？",
+            "py": "Qǐngwèn, wǒ zhǎo huǒchēzhàn, zěnme zǒu?",
+            "en": "Excuse me, I'm looking for the train station. How do I get there?"
+          },
+          {
+            "speaker": "Local",
+            "zh": "这条路一直往前走，不远。",
+            "py": "Zhè tiáo lù yìzhí wǎng qián zǒu, bù yuǎn.",
+            "en": "Go straight ahead on this road, it's not far."
+          },
+          {
+            "speaker": "Lin",
+            "zh": "谢谢您告诉我！我懂了。",
+            "py": "Xièxie nín gàosu wǒ! Wǒ dǒng le.",
+            "en": "Thank you for telling me! I understand."
+          },
+          {
+            "speaker": "Local",
+            "zh": "不客气，祝你一路平安。",
+            "py": "Bú kèqi, zhù nǐ yílù píng'ān.",
+            "en": "You're welcome, have a safe trip."
+          }
+        ],
+        "question": "Which way should Lin go on this road?",
+        "choices": [
+          "Turn back",
+          "Straight ahead",
+          "Turn left",
+          "Take a taxi"
+        ],
+        "answer_idx": 1
+      },
+      "lesson_plan": [
+        {
+          "id": "u27-vocab",
+          "kind": "vocab",
+          "title": "Directions & Help Vocab",
+          "subtitle": "6 everyday navigation words",
+          "est_minutes": 4
+        },
+        {
+          "id": "u27-grammar",
+          "kind": "grammar",
+          "title": "往 & 告诉",
+          "subtitle": "Direction markers & double objects",
+          "est_minutes": 4
+        },
+        {
+          "id": "u27-dialogue",
+          "kind": "dialogue",
+          "title": "Finding the Station",
+          "subtitle": "Asking a local for help",
+          "est_minutes": 4
+        },
+        {
+          "id": "u27-quiz",
+          "kind": "quiz",
+          "title": "Unit Mastery Quiz",
+          "subtitle": "Mixed review & strokes",
+          "est_minutes": 4
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "title": "Unit 28 · Rooms, Furniture & Everyday Objects",
+      "subtitle": "Describe what is inside your home and where things are placed",
+      "level": "HSK 2",
+      "est_minutes": 16,
+      "objectives": [
+        "Name key furniture and room fixtures: table, chair, bed, door, window, TV",
+        "Combine furniture words with 上面, 下面, and 里面",
+        "Talk about turning on/off or opening/closing doors and windows"
+      ],
+      "outcome": "Describe a room layout and tell someone where to find everyday objects.",
+      "grammar": [
+        {
+          "id": "u28_g1",
+          "title": "Existential 有 for describing rooms",
+          "pattern": "Place + 有 + Number + Measure Word + Object",
+          "explanation": "To say what exists inside a room or on a surface, put the location FIRST, then 有 (there is/are), then the object.",
+          "examples": [
+            {
+              "zh": "房间里有一张床和一张桌子。",
+              "py": "Fángjiān li yǒu yì zhāng chuáng hé yì zhāng zhuōzi.",
+              "en": "There is a bed and a table in the room."
+            },
+            {
+              "zh": "桌子旁边有两把椅子。",
+              "py": "Zhuōzi pángbiān yǒu liǎng bǎ yǐzi.",
+              "en": "Next to the table there are two chairs."
+            }
+          ],
+          "common_mistake": "Starting with 这里有 when you want a specific spot — put the furniture or room first (e.g. 房间里有电视)."
+        },
+        {
+          "id": "u28_g2",
+          "title": "Measure words 张 and 把",
+          "pattern": "一张桌子 / 一张床 vs. 一把椅子",
+          "explanation": "Flat surfaces like tables (桌子) and beds (床) take 张 (zhāng). Objects with handles or backs you hold/lift, like chairs (椅子), take 把 (bǎ).",
+          "examples": [
+            {
+              "zh": "我要买一张新桌子。",
+              "py": "Wǒ yào mǎi yì zhāng xīn zhuōzi.",
+              "en": "I want to buy a new table."
+            },
+            {
+              "zh": "请给我那把椅子。",
+              "py": "Qǐng gěi wǒ nà bǎ yǐzi.",
+              "en": "Please give me that chair."
+            }
+          ],
+          "common_mistake": "Opening a door uses 开 (kāi), and turning on a TV also uses 开 — same verb, different objects."
+        }
+      ],
+      "dialogue": {
+        "title": "Inside the New Apartment",
+        "context": "Mei visits Tao's newly rented apartment.",
+        "lines": [
+          {
+            "speaker": "Mei",
+            "zh": "你的新房间真干净！",
+            "py": "Nǐ de xīn fángjiān zhēn gānjìng!",
+            "en": "Your new room is really clean!"
+          },
+          {
+            "speaker": "Tao",
+            "zh": "谢谢！窗户很大，白天不用开灯。",
+            "py": "Xièxie! Chuānghu hěn dà, báitiān bú yòng kāi dēng.",
+            "en": "Thanks! The window is huge, no need for lights in the daytime."
+          },
+          {
+            "speaker": "Mei",
+            "zh": "桌子旁边有几把椅子？",
+            "py": "Zhuōzi pángbiān yǒu jǐ bǎ yǐzi?",
+            "en": "How many chairs are next to the table?"
+          },
+          {
+            "speaker": "Tao",
+            "zh": "有两把椅子，那边还有一台电视。",
+            "py": "Yǒu liǎng bǎ yǐzi, nàbiān hái yǒu yì tái diànshì.",
+            "en": "There are two chairs, and over there is a TV too."
+          }
+        ],
+        "question": "Why doesn't Tao need lights during the day?",
+        "choices": [
+          "The door is open",
+          "The window is very big",
+          "The TV is bright",
+          "He is out working"
+        ],
+        "answer_idx": 1
+      },
+      "lesson_plan": [
+        {
+          "id": "u28-vocab",
+          "kind": "vocab",
+          "title": "Furniture & Home Vocab",
+          "subtitle": "6 everyday room items",
+          "est_minutes": 4
+        },
+        {
+          "id": "u28-grammar",
+          "kind": "grammar",
+          "title": "Place + 有 & Measure Words",
+          "subtitle": "Describing rooms with 张 and 把",
+          "est_minutes": 4
+        },
+        {
+          "id": "u28-dialogue",
+          "kind": "dialogue",
+          "title": "Inside the New Apartment",
+          "subtitle": "Touring a friend's room",
+          "est_minutes": 4
+        },
+        {
+          "id": "u28-quiz",
+          "kind": "quiz",
+          "title": "Unit Mastery Quiz",
+          "subtitle": "Mixed review & strokes",
+          "est_minutes": 4
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "title": "Unit 29 · Abilities, Permissions & Opinions",
+      "subtitle": "Express skills, permission, advice, and what you think",
+      "level": "HSK 2",
+      "est_minutes": 16,
+      "objectives": [
+        "Distinguish 会 (learned skill), 能 (physical/circumstantial ability), and 可以 (permission)",
+        "Give gentle advice with 应该 (should)",
+        "Share opinions and knowledge with 觉得 and 知道"
+      ],
+      "outcome": "State what you can do, ask for permission, give advice, and share simple opinions.",
+      "grammar": [
+        {
+          "id": "u29_g1",
+          "title": "会 vs. 能 vs. 可以",
+          "pattern": "Subject + 会 / 能 / 可以 + Verb",
+          "explanation": "Use 会 (huì) for learned skills (like cooking or speaking Chinese), 能 (néng) for physical/practical ability right now, and 可以 (kěyǐ) for permission.",
+          "examples": [
+            {
+              "zh": "我会说一点儿中文。",
+              "py": "Wǒ huì shuō yìdiǎnr Zhōngwén.",
+              "en": "I can speak a little Chinese (learned skill)."
+            },
+            {
+              "zh": "这里可以拍照吗？",
+              "py": "Zhèlǐ kěyǐ pāizhào ma?",
+              "en": "May I take photos here (permission)?"
+            }
+          ],
+          "common_mistake": "Using 会 when asking permission ('Can I sit here?' is 可以坐这里吗, not 会坐)."
+        },
+        {
+          "id": "u29_g2",
+          "title": "Opinions & Advice: 觉得 and 应该",
+          "pattern": "我觉得 + Clause / 你应该 + Verb",
+          "explanation": "我觉得 (I feel/think) introduces personal opinions softly. 应该 (should) expresses what is reasonable or advisable.",
+          "examples": [
+            {
+              "zh": "我觉得这个菜很好吃。",
+              "py": "Wǒ juéde zhège cài hěn hǎochī.",
+              "en": "I think this dish is delicious."
+            },
+            {
+              "zh": "太晚了，你应该睡觉了。",
+              "py": "Tài wǎn le, nǐ yīnggāi shuìjiào le.",
+              "en": "It's too late, you should go to sleep."
+            }
+          ],
+          "common_mistake": "Do not confuse 知道 (know a fact) with 认识 (know a person or recognize a character)."
+        }
+      ],
+      "dialogue": {
+        "title": "Asking for Study Advice",
+        "context": "Lin asks her friend how to improve her spoken Chinese.",
+        "lines": [
+          {
+            "speaker": "Lin",
+            "zh": "你知道怎么把中文学得更好吗？",
+            "py": "Nǐ zhīdào zěnme bǎ Zhōngwén xué de gèng hǎo ma?",
+            "en": "Do you know how to learn Chinese even better?"
+          },
+          {
+            "speaker": "Friend",
+            "zh": "我觉得你应该每天说十分钟。",
+            "py": "Wǒ juéde nǐ yīnggāi měitiān shuō shí fēnzhōng.",
+            "en": "I think you should speak for ten minutes every day."
+          },
+          {
+            "speaker": "Lin",
+            "zh": "我可以经常给你打电话练习吗？",
+            "py": "Wǒ kěyǐ jīngcháng gěi nǐ dǎ diànhuà liànxí ma?",
+            "en": "May I call you often to practice?"
+          },
+          {
+            "speaker": "Friend",
+            "zh": "当然能！你很快就会说得很好。",
+            "py": "Dāngrán néng! Nǐ hěn kuài jiù huì shuō de hěn hǎo.",
+            "en": "Of course you can! You'll speak very well soon."
+          }
+        ],
+        "question": "How long does the friend suggest speaking every day?",
+        "choices": [
+          "Five minutes",
+          "Ten minutes",
+          "Thirty minutes",
+          "One hour"
+        ],
+        "answer_idx": 1
+      },
+      "lesson_plan": [
+        {
+          "id": "u29-vocab",
+          "kind": "vocab",
+          "title": "Modal Verbs & Opinions",
+          "subtitle": "6 essential HSK 2 verbs",
+          "est_minutes": 4
+        },
+        {
+          "id": "u29-grammar",
+          "kind": "grammar",
+          "title": "会, 能, 可以 & 应该",
+          "subtitle": "Skills, permission & advice",
+          "est_minutes": 4
+        },
+        {
+          "id": "u29-dialogue",
+          "kind": "dialogue",
+          "title": "Asking for Study Advice",
+          "subtitle": "Practicing Chinese together",
+          "est_minutes": 4
+        },
+        {
+          "id": "u29-quiz",
+          "kind": "quiz",
+          "title": "Unit Mastery Quiz",
+          "subtitle": "Mixed review & strokes",
+          "est_minutes": 4
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "title": "Unit 30 · Stories, Culture & Milestones",
+      "subtitle": "Talk about stories, holidays, gifts, and send warm wishes",
+      "level": "HSK 2",
+      "est_minutes": 16,
+      "objectives": [
+        "Talk about reading stories (故事) and learning culture (文化)",
+        "Wish friends well on holidays (节日) using 祝你…快乐",
+        "Wrap up HSK 2 core milestones with natural celebratory phrases"
+      ],
+      "outcome": "Discuss stories and traditions, give gifts, and send polite holiday wishes.",
+      "grammar": [
+        {
+          "id": "u30_g1",
+          "title": "Sending wishes with 祝",
+          "pattern": "祝你 + Event/Holiday + 快乐！",
+          "explanation": "祝 (zhù) means 'to wish'. It is the standard polite pattern for birthdays, New Year, and festivals.",
+          "examples": [
+            {
+              "zh": "祝你生日快乐！",
+              "py": "Zhù nǐ shēngrì kuàilè!",
+              "en": "Happy birthday to you!"
+            },
+            {
+              "zh": "祝大家节日快乐！",
+              "py": "Zhù dàjiā jiérì kuàilè!",
+              "en": "Happy holidays to everyone!"
+            }
+          ],
+          "common_mistake": "Use 快乐 for holidays and blessings, while 高兴 describes a personal feeling right now."
+        },
+        {
+          "id": "u30_g2",
+          "title": "Talking about gifts: 送给",
+          "pattern": "Subject + 送给 + Person + Gift",
+          "explanation": "To say you give a gift to someone, use 送 (sòng, to gift) paired with 给 (gěi, to) before the recipient.",
+          "examples": [
+            {
+              "zh": "我送给朋友一个礼物。",
+              "py": "Wǒ sòng gěi péngyou yí ge lǐwù.",
+              "en": "I gave my friend a gift."
+            },
+            {
+              "zh": "他送给我一本故事书。",
+              "py": "Tā sòng gěi wǒ yì běn gùshishū.",
+              "en": "He gave me a storybook."
+            }
+          ],
+          "common_mistake": "For general giving (handing something over) use 给; for presents use 送 or 送给."
+        }
+      ],
+      "dialogue": {
+        "title": "A Holiday Gift",
+        "context": "Lin gives Chen a Chinese storybook for a holiday.",
+        "lines": [
+          {
+            "speaker": "Lin",
+            "zh": "节日快乐！这是送给你的礼物。",
+            "py": "Jiérì kuàilè! Zhè shì sòng gěi nǐ de lǐwù.",
+            "en": "Happy holidays! This is a gift for you."
+          },
+          {
+            "speaker": "Chen",
+            "zh": "哇，是一本中国故事书！谢谢你！",
+            "py": "Wā, shì yì běn Zhōngguó gùshishū! Xièxie nǐ!",
+            "en": "Wow, it's a Chinese storybook! Thank you!"
+          },
+          {
+            "speaker": "Lin",
+            "zh": "你喜欢了解中国文化吗？",
+            "py": "Nǐ xǐhuan liǎojiě Zhōngguó wénhuà ma?",
+            "en": "Do you like learning about Chinese culture?"
+          },
+          {
+            "speaker": "Chen",
+            "zh": "很喜欢！祝你每天都快乐。",
+            "py": "Hěn xǐhuan! Zhù nǐ měitiān dōu kuàilè.",
+            "en": "I love it! Wishing you happiness every day."
+          }
+        ],
+        "question": "What gift does Lin give to Chen?",
+        "choices": [
+          "A cup of tea",
+          "A Chinese storybook",
+          "A new shirt",
+          "A phone"
+        ],
+        "answer_idx": 1
+      },
+      "lesson_plan": [
+        {
+          "id": "u30-vocab",
+          "kind": "vocab",
+          "title": "Culture & Wishes Vocab",
+          "subtitle": "6 words for stories & holidays",
+          "est_minutes": 4
+        },
+        {
+          "id": "u30-grammar",
+          "kind": "grammar",
+          "title": "祝 & 送给",
+          "subtitle": "Warm wishes and gift-giving",
+          "est_minutes": 4
+        },
+        {
+          "id": "u30-dialogue",
+          "kind": "dialogue",
+          "title": "A Holiday Gift",
+          "subtitle": "Sharing stories & wishes",
+          "est_minutes": 4
+        },
+        {
+          "id": "u30-quiz",
+          "kind": "quiz",
+          "title": "Unit 30 Milestone Quiz",
+          "subtitle": "Mixed review & strokes",
+          "est_minutes": 4
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "u25_hongse",
+      "unit_id": 25,
+      "hanzi": "红色",
+      "pinyin": "hóng sè",
+      "tones": [
+        2,
+        4
+      ],
+      "meaning": "red",
+      "example_zh": "她喜欢红色的苹果。",
+      "example_py": "Tā xǐhuan hóngsè de píngguǒ.",
+      "example_en": "She likes red apples.",
+      "part_of_speech": "noun / adjective",
+      "note": "Add 的 before a noun: 红色的衣服 (red clothes)."
+    },
+    {
+      "id": "u25_baise",
+      "unit_id": 25,
+      "hanzi": "白色",
+      "pinyin": "bái sè",
+      "tones": [
+        2,
+        4
+      ],
+      "meaning": "white",
+      "example_zh": "这件白色的衬衫很干净。",
+      "example_py": "Zhè jiàn báisè de chènshān hěn gānjìng.",
+      "example_en": "This white shirt is very clean.",
+      "part_of_speech": "noun / adjective",
+      "note": "色 (sè) turns single-character colors into two-syllable words."
+    },
+    {
+      "id": "u25_heise",
+      "unit_id": 25,
+      "hanzi": "黑色",
+      "pinyin": "hēi sè",
+      "tones": [
+        1,
+        4
+      ],
+      "meaning": "black",
+      "example_zh": "他买了一条黑色的裤子。",
+      "example_py": "Tā mǎi le yì tiáo hēisè de kùzi.",
+      "example_en": "He bought a pair of black pants.",
+      "part_of_speech": "noun / adjective",
+      "note": "Commonly used for shoes, pants, and formal clothes."
+    },
+    {
+      "id": "u25_lanse",
+      "unit_id": 25,
+      "hanzi": "蓝色",
+      "pinyin": "lán sè",
+      "tones": [
+        2,
+        4
+      ],
+      "meaning": "blue",
+      "example_zh": "今天的天空是蓝色的。",
+      "example_py": "Jīntiān de tiānkōng shì lánsè de.",
+      "example_en": "Today's sky is blue.",
+      "part_of_speech": "noun / adjective",
+      "note": "Pair with 是...的 when stating what color something is."
+    },
+    {
+      "id": "u25_chuan",
+      "unit_id": 25,
+      "hanzi": "穿",
+      "pinyin": "chuān",
+      "tones": [
+        1
+      ],
+      "meaning": "to wear; to put on",
+      "example_zh": "今天很冷，你多穿点衣服。",
+      "example_py": "Jīntiān hěn lěng, nǐ duō chuān diǎn yīfu.",
+      "example_en": "It's cold today, put on some more clothes.",
+      "part_of_speech": "verb",
+      "note": "Used for clothes, shoes, and socks (not hats or glasses)."
+    },
+    {
+      "id": "u25_kuzi",
+      "unit_id": 25,
+      "hanzi": "裤子",
+      "pinyin": "kù zi",
+      "tones": [
+        4,
+        5
+      ],
+      "meaning": "pants; trousers",
+      "example_zh": "这条裤子太长了，不合适。",
+      "example_py": "Zhè tiáo kùzi tài cháng le, bù héshì.",
+      "example_en": "These pants are too long, they don't fit.",
+      "part_of_speech": "noun",
+      "note": "Uses the measure word 条 (tiáo), never 个."
+    },
+    {
+      "id": "u26_meitian",
+      "unit_id": 26,
+      "hanzi": "每天",
+      "pinyin": "měi tiān",
+      "tones": [
+        3,
+        1
+      ],
+      "meaning": "every day",
+      "example_zh": "我每天早上七点起床。",
+      "example_py": "Wǒ měitiān zǎoshang qī diǎn qǐchuáng.",
+      "example_en": "I get up at seven every morning.",
+      "part_of_speech": "noun / adverb",
+      "note": "Often paired with 都 (dōu) before the verb for emphasis."
+    },
+    {
+      "id": "u26_jingchang",
+      "unit_id": 26,
+      "hanzi": "经常",
+      "pinyin": "jīng cháng",
+      "tones": [
+        1,
+        2
+      ],
+      "meaning": "often; frequently",
+      "example_zh": "我们经常一起去喝茶。",
+      "example_py": "Wǒmen jīngcháng yìqǐ qù hē chá.",
+      "example_en": "We often go drink tea together.",
+      "part_of_speech": "adverb",
+      "note": "Place directly before the verb phrase, never at the end."
+    },
+    {
+      "id": "u26_youshihou",
+      "unit_id": 26,
+      "hanzi": "有时候",
+      "pinyin": "yǒu shí hou",
+      "tones": [
+        3,
+        2,
+        5
+      ],
+      "meaning": "sometimes",
+      "example_zh": "有时候我晚上在家看电影。",
+      "example_py": "Yǒushíhou wǒ wǎnshang zài jiā kàn diànyǐng.",
+      "example_en": "Sometimes I watch movies at home at night.",
+      "part_of_speech": "adverb",
+      "note": "Can be shortened to 有时 (yǒushí) in slightly more formal speech."
+    },
+    {
+      "id": "u26_xingqi",
+      "unit_id": 26,
+      "hanzi": "星期",
+      "pinyin": "xīng qī",
+      "tones": [
+        1,
+        1
+      ],
+      "meaning": "week",
+      "example_zh": "这个星期我很忙，没有时间休息。",
+      "example_py": "Zhège xīngqī wǒ hěn máng, méiyǒu shíjiān xiūxi.",
+      "example_en": "I am very busy this week and don't have time to rest.",
+      "part_of_speech": "noun",
+      "note": "Takes 个: 一个星期 (one week), 每个星期 (every week)."
+    },
+    {
+      "id": "u26_ci",
+      "unit_id": 26,
+      "hanzi": "次",
+      "pinyin": "cì",
+      "tones": [
+        4
+      ],
+      "meaning": "time (occurrence)",
+      "example_zh": "我去过中国一次。",
+      "example_py": "Wǒ qù guo Zhōngguó yí cì.",
+      "example_en": "I have been to China once.",
+      "part_of_speech": "measure word",
+      "note": "Follows the verb to count how many times an action happens."
+    },
+    {
+      "id": "u26_shijian",
+      "unit_id": 26,
+      "hanzi": "时间",
+      "pinyin": "shí jiān",
+      "tones": [
+        2,
+        1
+      ],
+      "meaning": "time (available/duration)",
+      "example_zh": "你明天下午有时间吗？",
+      "example_py": "Nǐ míngtiān xiàwǔ yǒu shíjiān ma?",
+      "example_en": "Do you have time tomorrow afternoon?",
+      "part_of_speech": "noun",
+      "note": "Available time or duration, not clock time (which uses 点)."
+    },
+    {
+      "id": "u27_wen",
+      "unit_id": 27,
+      "hanzi": "问",
+      "pinyin": "wèn",
+      "tones": [
+        4
+      ],
+      "meaning": "to ask",
+      "example_zh": "你可以问老师这个问题。",
+      "example_py": "Nǐ kěyǐ wèn lǎoshī zhège wèntí.",
+      "example_en": "You can ask the teacher this question.",
+      "part_of_speech": "verb",
+      "note": "请问 (qǐngwèn) means 'excuse me, may I ask...'."
+    },
+    {
+      "id": "u27_gaosu",
+      "unit_id": 27,
+      "hanzi": "告诉",
+      "pinyin": "gào su",
+      "tones": [
+        4,
+        5
+      ],
+      "meaning": "to tell; to let know",
+      "example_zh": "请告诉我你的名字。",
+      "example_py": "Qǐng gàosu wǒ nǐ de míngzi.",
+      "example_en": "Please tell me your name.",
+      "part_of_speech": "verb",
+      "note": "Never add 给 after 告诉 — say 告诉我 directly."
+    },
+    {
+      "id": "u27_zhao",
+      "unit_id": 27,
+      "hanzi": "找",
+      "pinyin": "zhǎo",
+      "tones": [
+        3
+      ],
+      "meaning": "to look for; to find",
+      "example_zh": "我在找我的手机。",
+      "example_py": "Wǒ zài zhǎo wǒ de shǒujī.",
+      "example_en": "I am looking for my phone.",
+      "part_of_speech": "verb",
+      "note": "To say you found it, add 到: 找到了 (zhǎodào le)."
+    },
+    {
+      "id": "u27_dong",
+      "unit_id": 27,
+      "hanzi": "懂",
+      "pinyin": "dǒng",
+      "tones": [
+        3
+      ],
+      "meaning": "to understand",
+      "example_zh": "我听懂了。",
+      "example_py": "Wǒ tīng dǒng le.",
+      "example_en": "I understood (by listening).",
+      "part_of_speech": "verb",
+      "note": "Often follows 看 (read) or 听 (listen): 看懂, 听懂."
+    },
+    {
+      "id": "u27_lu",
+      "unit_id": 27,
+      "hanzi": "路",
+      "pinyin": "lù",
+      "tones": [
+        4
+      ],
+      "meaning": "road; way",
+      "example_zh": "这条路很远。",
+      "example_py": "Zhè tiáo lù hěn yuǎn.",
+      "example_en": "This road is very long.",
+      "part_of_speech": "noun",
+      "note": "Uses the measure word 条 (tiáo) like pants and rivers."
+    },
+    {
+      "id": "u27_wang",
+      "unit_id": 27,
+      "hanzi": "往",
+      "pinyin": "wǎng",
+      "tones": [
+        3
+      ],
+      "meaning": "toward; in the direction of",
+      "example_zh": "一直往前走。",
+      "example_py": "Yìzhí wǎng qián zǒu.",
+      "example_en": "Walk straight ahead.",
+      "part_of_speech": "preposition",
+      "note": "Always goes before the verb phrase: 往左走, 往右走."
+    },
+    {
+      "id": "u28_zhuozi",
+      "unit_id": 28,
+      "hanzi": "桌子",
+      "pinyin": "zhuō zi",
+      "tones": [
+        1,
+        5
+      ],
+      "meaning": "table; desk",
+      "example_zh": "桌子上有一本书。",
+      "example_py": "Zhuōzi shang yǒu yì běn shū.",
+      "example_en": "There is a book on the table.",
+      "part_of_speech": "noun",
+      "note": "Takes the measure word 张 (zhāng) for flat surfaces."
+    },
+    {
+      "id": "u28_yizi",
+      "unit_id": 28,
+      "hanzi": "椅子",
+      "pinyin": "yǐ zi",
+      "tones": [
+        3,
+        5
+      ],
+      "meaning": "chair",
+      "example_zh": "房间里有两把椅子。",
+      "example_py": "Fángjiān li yǒu liǎng bǎ yǐzi.",
+      "example_en": "There are two chairs in the room.",
+      "part_of_speech": "noun",
+      "note": "Takes the measure word 把 (bǎ)."
+    },
+    {
+      "id": "u28_chuang",
+      "unit_id": 28,
+      "hanzi": "床",
+      "pinyin": "chuáng",
+      "tones": [
+        2
+      ],
+      "meaning": "bed",
+      "example_zh": "这张床很舒服。",
+      "example_py": "Zhè zhāng chuáng hěn shūfu.",
+      "example_en": "This bed is very comfortable.",
+      "part_of_speech": "noun",
+      "note": "Also uses the measure word 张 (zhāng)."
+    },
+    {
+      "id": "u28_men_door",
+      "unit_id": 28,
+      "hanzi": "门",
+      "pinyin": "mén",
+      "tones": [
+        2
+      ],
+      "meaning": "door; gate",
+      "example_zh": "请关一下门。",
+      "example_py": "Qǐng guān yíxià mén.",
+      "example_en": "Please close the door for a moment.",
+      "part_of_speech": "noun",
+      "note": "开门 = open the door; 关门 = close the door."
+    },
+    {
+      "id": "u28_chuanghu",
+      "unit_id": 28,
+      "hanzi": "窗户",
+      "pinyin": "chuāng hu",
+      "tones": [
+        1,
+        5
+      ],
+      "meaning": "window",
+      "example_zh": "打开窗户，房间很热。",
+      "example_py": "Dǎkāi chuānghu, fángjiān hěn rè.",
+      "example_en": "Open the window, the room is very hot.",
+      "part_of_speech": "noun",
+      "note": "Measure word is 扇 (shàn) or 个 in casual speech."
+    },
+    {
+      "id": "u28_dianshi",
+      "unit_id": 28,
+      "hanzi": "电视",
+      "pinyin": "diàn shì",
+      "tones": [
+        4,
+        4
+      ],
+      "meaning": "television; TV",
+      "example_zh": "晚上我喜欢看电视。",
+      "example_py": "Wǎnshang wǒ xǐhuan kàn diànshì.",
+      "example_en": "At night I like watching TV.",
+      "part_of_speech": "noun",
+      "note": "Uses the measure word 台 (tái) for appliances/screens."
+    },
+    {
+      "id": "u29_hui",
+      "unit_id": 29,
+      "hanzi": "会",
+      "pinyin": "huì",
+      "tones": [
+        4
+      ],
+      "meaning": "can (learned skill); will",
+      "example_zh": "我会写很多汉字。",
+      "example_py": "Wǒ huì xiě hěn duō Hànzì.",
+      "example_en": "I can write many Chinese characters.",
+      "part_of_speech": "verb",
+      "note": "Used for skills you learn, or for things that will happen."
+    },
+    {
+      "id": "u29_neng",
+      "unit_id": 29,
+      "hanzi": "能",
+      "pinyin": "néng",
+      "tones": [
+        2
+      ],
+      "meaning": "can (be able to)",
+      "example_zh": "今天我能早点回家。",
+      "example_py": "Jīntiān wǒ néng zǎodiǎn huíjiā.",
+      "example_en": "Today I can go home a bit early.",
+      "part_of_speech": "verb",
+      "note": "Focuses on practical or physical possibility right now."
+    },
+    {
+      "id": "u29_keyi",
+      "unit_id": 29,
+      "hanzi": "可以",
+      "pinyin": "kě yǐ",
+      "tones": [
+        3,
+        3
+      ],
+      "meaning": "may; can (permission)",
+      "example_zh": "我可以坐在这里吗？",
+      "example_py": "Wǒ kěyǐ zuò zài zhèlǐ ma?",
+      "example_en": "May I sit here?",
+      "part_of_speech": "verb",
+      "note": "Polite way to ask or grant permission."
+    },
+    {
+      "id": "u29_yinggai",
+      "unit_id": 29,
+      "hanzi": "应该",
+      "pinyin": "yīng gāi",
+      "tones": [
+        1,
+        1
+      ],
+      "meaning": "should; ought to",
+      "example_zh": "下雨了，你应该带伞。",
+      "example_py": "Xiàyǔ le, nǐ yīnggāi dài sǎn.",
+      "example_en": "It's raining, you should bring an umbrella.",
+      "part_of_speech": "verb",
+      "note": "Negate with 不应该 (should not)."
+    },
+    {
+      "id": "u29_juede",
+      "unit_id": 29,
+      "hanzi": "觉得",
+      "pinyin": "jué de",
+      "tones": [
+        2,
+        5
+      ],
+      "meaning": "to feel; to think",
+      "example_zh": "我觉得学中文很有趣。",
+      "example_py": "Wǒ juéde xué Zhōngwén hěn yǒuqù.",
+      "example_en": "I think learning Chinese is very interesting.",
+      "part_of_speech": "verb",
+      "note": "Soft way to give your personal opinion."
+    },
+    {
+      "id": "u29_zhidao",
+      "unit_id": 29,
+      "hanzi": "知道",
+      "pinyin": "zhī dào",
+      "tones": [
+        1,
+        4
+      ],
+      "meaning": "to know (a fact)",
+      "example_zh": "我不知道他的电话。",
+      "example_py": "Wǒ bù zhīdào tā de diànhuà.",
+      "example_en": "I don't know his phone number.",
+      "part_of_speech": "verb",
+      "note": "Negate with 不知道 (don't know), never 没知道."
+    },
+    {
+      "id": "u30_gushi",
+      "unit_id": 30,
+      "hanzi": "故事",
+      "pinyin": "gù shi",
+      "tones": [
+        4,
+        5
+      ],
+      "meaning": "story",
+      "example_zh": "我喜欢看中国故事。",
+      "example_py": "Wǒ xǐhuan kàn Zhōngguó gùshi.",
+      "example_en": "I like reading Chinese stories.",
+      "part_of_speech": "noun",
+      "note": "讲故事 (jiǎng gùshi) means 'to tell a story'."
+    },
+    {
+      "id": "u30_wenhua",
+      "unit_id": 30,
+      "hanzi": "文化",
+      "pinyin": "wén huà",
+      "tones": [
+        2,
+        4
+      ],
+      "meaning": "culture",
+      "example_zh": "中国文化很有意思。",
+      "example_py": "Zhōngguó wénhuà hěn yǒuyìsi.",
+      "example_en": "Chinese culture is very interesting.",
+      "part_of_speech": "noun",
+      "note": "Pairs naturally with 历史 (history) or 语言 (language)."
+    },
+    {
+      "id": "u30_jieri",
+      "unit_id": 30,
+      "hanzi": "节日",
+      "pinyin": "jié rì",
+      "tones": [
+        2,
+        4
+      ],
+      "meaning": "festival; holiday",
+      "example_zh": "明天是一个重要的节日。",
+      "example_py": "Míngtiān shì yí ge zhòngyào de jiérì.",
+      "example_en": "Tomorrow is an important holiday.",
+      "part_of_speech": "noun",
+      "note": "节日快乐 = Happy Holidays!"
+    },
+    {
+      "id": "u30_liwu",
+      "unit_id": 30,
+      "hanzi": "礼物",
+      "pinyin": "lǐ wù",
+      "tones": [
+        3,
+        4
+      ],
+      "meaning": "gift; present",
+      "example_zh": "这是送给你的礼物。",
+      "example_py": "Zhè shì sòng gěi nǐ de lǐwù.",
+      "example_en": "This is a gift for you.",
+      "part_of_speech": "noun",
+      "note": "Pairs with 送 (to gift) and 收 (to receive)."
+    },
+    {
+      "id": "u30_kuaile",
+      "unit_id": 30,
+      "hanzi": "快乐",
+      "pinyin": "kuài lè",
+      "tones": [
+        4,
+        4
+      ],
+      "meaning": "happy; joyful",
+      "example_zh": "祝你生日快乐！",
+      "example_py": "Zhù nǐ shēngrì kuàilè!",
+      "example_en": "Happy birthday to you!",
+      "part_of_speech": "adjective",
+      "note": "Used in wishes and festivals; 高兴 is for immediate mood."
+    },
+    {
+      "id": "u30_zhu",
+      "unit_id": 30,
+      "hanzi": "祝",
+      "pinyin": "zhù",
+      "tones": [
+        4
+      ],
+      "meaning": "to wish (well)",
+      "example_zh": "祝你学习进步！",
+      "example_py": "Zhù nǐ xuéxí jìnbù!",
+      "example_en": "Wishing you progress in your studies!",
+      "part_of_speech": "verb",
+      "note": "Standard verb for blessings: 祝你 + wish."
+    }
+  ],
+  "stroke_chars": [
+    {
+      "hanzi": "红",
+      "pinyin": "hóng",
+      "meaning": "red",
+      "strokes": [
+        [
+          [
+            287.1,
+            118.2
+          ],
+          [
+            302.7,
+            130.9
+          ],
+          [
+            319.3,
+            174.8
+          ],
+          [
+            272.5,
+            269.5
+          ],
+          [
+            177.7,
+            429.7
+          ],
+          [
+            172.9,
+            453.1
+          ],
+          [
+            228.5,
+            458.0
+          ],
+          [
+            305.7,
+            451.2
+          ],
+          [
+            325.2,
+            437.5
+          ]
+        ],
+        [
+          [
+            397.5,
+            307.6
+          ],
+          [
+            415.0,
+            348.6
+          ],
+          [
+            328.1,
+            476.6
+          ],
+          [
+            241.2,
+            585.9
+          ],
+          [
+            227.5,
+            612.3
+          ],
+          [
+            225.6,
+            630.9
+          ],
+          [
+            252.9,
+            630.9
+          ],
+          [
+            416.0,
+            581.1
+          ]
+        ],
+        [
+          [
+            126.0,
+            796.9
+          ],
+          [
+            134.8,
+            801.8
+          ],
+          [
+            190.4,
+            802.7
+          ],
+          [
+            448.2,
+            654.3
+          ]
+        ],
+        [
+          [
+            509.8,
+            415.0
+          ],
+          [
+            532.2,
+            421.9
+          ],
+          [
+            571.3,
+            421.9
+          ],
+          [
+            684.6,
+            400.4
+          ],
+          [
+            793.0,
+            370.1
+          ],
+          [
+            841.8,
+            373.0
+          ]
+        ],
+        [
+          [
+            640.6,
+            436.5
+          ],
+          [
+            668.0,
+            459.0
+          ],
+          [
+            674.8,
+            474.6
+          ],
+          [
+            657.2,
+            649.4
+          ],
+          [
+            633.8,
+            670.9
+          ]
+        ],
+        [
+          [
+            447.3,
+            710.0
+          ],
+          [
+            497.1,
+            718.8
+          ],
+          [
+            856.4,
+            675.8
+          ],
+          [
+            903.3,
+            682.6
+          ],
+          [
+            936.5,
+            694.3
+          ]
+        ]
+      ],
+      "radical": "纟",
+      "radical_meaning": "silk",
+      "tip": "Silk radical 纟 on the left, then 工 on the right."
+    },
+    {
+      "hanzi": "白",
+      "pinyin": "bái",
+      "meaning": "white",
+      "strokes": [
+        [
+          [
+            438.5,
+            88.9
+          ],
+          [
+            458.0,
+            101.6
+          ],
+          [
+            475.6,
+            135.7
+          ],
+          [
+            413.1,
+            229.5
+          ],
+          [
+            322.3,
+            342.8
+          ],
+          [
+            304.7,
+            355.5
+          ]
+        ],
+        [
+          [
+            179.7,
+            357.4
+          ],
+          [
+            205.1,
+            377.9
+          ],
+          [
+            230.5,
+            418.9
+          ],
+          [
+            264.6,
+            713.9
+          ],
+          [
+            285.2,
+            793.0
+          ]
+        ],
+        [
+          [
+            229.5,
+            363.3
+          ],
+          [
+            270.5,
+            379.9
+          ],
+          [
+            328.1,
+            374.0
+          ],
+          [
+            537.1,
+            344.7
+          ],
+          [
+            702.1,
+            314.5
+          ],
+          [
+            724.6,
+            318.4
+          ],
+          [
+            748.0,
+            335.0
+          ],
+          [
+            765.6,
+            355.5
+          ],
+          [
+            739.3,
+            552.7
+          ],
+          [
+            710.0,
+            722.7
+          ],
+          [
+            680.7,
+            772.5
+          ],
+          [
+            678.7,
+            833.0
+          ]
+        ],
+        [
+          [
+            280.3,
+            551.8
+          ],
+          [
+            293.0,
+            559.6
+          ],
+          [
+            307.6,
+            559.6
+          ],
+          [
+            556.6,
+            522.5
+          ],
+          [
+            605.5,
+            532.2
+          ]
+        ],
+        [
+          [
+            303.7,
+            732.4
+          ],
+          [
+            316.4,
+            743.2
+          ],
+          [
+            329.1,
+            744.1
+          ],
+          [
+            571.3,
+            722.7
+          ],
+          [
+            639.6,
+            721.7
+          ]
+        ]
+      ],
+      "radical": "白",
+      "radical_meaning": "white",
+      "tip": "Short top drop, box closed with inner line, then bottom bar."
+    },
+    {
+      "hanzi": "黑",
+      "pinyin": "hēi",
+      "meaning": "black",
+      "strokes": [
+        [
+          [
+            232.4,
+            154.3
+          ],
+          [
+            256.8,
+            171.9
+          ],
+          [
+            276.4,
+            207.0
+          ],
+          [
+            331.1,
+            426.8
+          ]
+        ],
+        [
+          [
+            278.3,
+            154.3
+          ],
+          [
+            313.5,
+            166.0
+          ],
+          [
+            393.6,
+            151.4
+          ],
+          [
+            637.7,
+            123.0
+          ],
+          [
+            675.8,
+            124.0
+          ],
+          [
+            696.3,
+            130.9
+          ],
+          [
+            727.5,
+            170.9
+          ],
+          [
+            647.5,
+            391.6
+          ]
+        ],
+        [
+          [
+            356.4,
+            244.1
+          ],
+          [
+            399.4,
+            287.1
+          ],
+          [
+            410.2,
+            309.6
+          ]
+        ],
+        [
+          [
+            591.8,
+            201.2
+          ],
+          [
+            611.3,
+            227.5
+          ],
+          [
+            550.8,
+            303.7
+          ]
+        ],
+        [
+          [
+            352.5,
+            410.2
+          ],
+          [
+            367.2,
+            396.5
+          ],
+          [
+            564.5,
+            369.1
+          ],
+          [
+            604.5,
+            369.1
+          ],
+          [
+            626.0,
+            381.8
+          ]
+        ],
+        [
+          [
+            453.1,
+            166.0
+          ],
+          [
+            488.3,
+            187.5
+          ],
+          [
+            491.2,
+            227.5
+          ],
+          [
+            486.3,
+            571.3
+          ],
+          [
+            469.7,
+            593.8
+          ]
+        ],
+        [
+          [
+            338.9,
+            518.6
+          ],
+          [
+            373.0,
+            518.6
+          ],
+          [
+            587.9,
+            484.4
+          ],
+          [
+            629.9,
+            492.2
+          ]
+        ],
+        [
+          [
+            262.7,
+            636.7
+          ],
+          [
+            315.4,
+            643.6
+          ],
+          [
+            399.4,
+            627.9
+          ],
+          [
+            647.5,
+            597.7
+          ],
+          [
+            705.1,
+            602.5
+          ],
+          [
+            735.4,
+            613.3
+          ]
+        ],
+        [
+          [
+            182.6,
+            722.7
+          ],
+          [
+            168.0,
+            787.1
+          ],
+          [
+            129.9,
+            878.9
+          ]
+        ],
+        [
+          [
+            328.1,
+            738.3
+          ],
+          [
+            377.0,
+            789.1
+          ],
+          [
+            393.6,
+            825.2
+          ]
+        ],
+        [
+          [
+            502.9,
+            709.0
+          ],
+          [
+            563.5,
+            768.6
+          ],
+          [
+            581.1,
+            801.8
+          ]
+        ],
+        [
+          [
+            715.8,
+            695.3
+          ],
+          [
+            829.1,
+            792.0
+          ],
+          [
+            855.5,
+            830.1
+          ],
+          [
+            865.2,
+            864.3
+          ]
+        ]
+      ],
+      "radical": "黑",
+      "radical_meaning": "black",
+      "tip": "Top box with dots, vertical backbone, finish with 灬 four dots."
+    },
+    {
+      "hanzi": "穿",
+      "pinyin": "chuān",
+      "meaning": "wear",
+      "strokes": [
+        [
+          [
+            440.4,
+            32.2
+          ],
+          [
+            509.8,
+            68.4
+          ],
+          [
+            542.0,
+            106.4
+          ]
+        ],
+        [
+          [
+            252.0,
+            168.9
+          ],
+          [
+            261.7,
+            198.2
+          ],
+          [
+            257.8,
+            219.7
+          ],
+          [
+            210.9,
+            294.9
+          ],
+          [
+            202.1,
+            341.8
+          ]
+        ],
+        [
+          [
+            290.0,
+            199.2
+          ],
+          [
+            298.8,
+            210.0
+          ],
+          [
+            324.2,
+            210.0
+          ],
+          [
+            551.8,
+            172.9
+          ],
+          [
+            749.0,
+            155.3
+          ],
+          [
+            776.4,
+            165.0
+          ],
+          [
+            797.9,
+            194.3
+          ],
+          [
+            728.5,
+            260.7
+          ]
+        ],
+        [
+          [
+            398.4,
+            244.1
+          ],
+          [
+            411.1,
+            277.3
+          ],
+          [
+            404.3,
+            292.0
+          ],
+          [
+            346.7,
+            342.8
+          ],
+          [
+            289.1,
+            375.0
+          ]
+        ],
+        [
+          [
+            566.4,
+            219.7
+          ],
+          [
+            655.3,
+            275.4
+          ],
+          [
+            681.6,
+            311.5
+          ]
+        ],
+        [
+          [
+            387.7,
+            425.8
+          ],
+          [
+            420.9,
+            425.8
+          ],
+          [
+            624.0,
+            386.7
+          ],
+          [
+            666.0,
+            392.6
+          ]
+        ],
+        [
+          [
+            294.9,
+            462.9
+          ],
+          [
+            318.4,
+            493.2
+          ],
+          [
+            293.0,
+            590.8
+          ],
+          [
+            306.6,
+            596.7
+          ],
+          [
+            467.8,
+            566.4
+          ],
+          [
+            637.7,
+            545.9
+          ],
+          [
+            733.4,
+            539.1
+          ],
+          [
+            803.7,
+            554.7
+          ]
+        ],
+        [
+          [
+            544.9,
+            429.7
+          ],
+          [
+            574.2,
+            447.3
+          ],
+          [
+            581.1,
+            458.0
+          ],
+          [
+            578.1,
+            804.7
+          ],
+          [
+            571.3,
+            862.3
+          ],
+          [
+            550.8,
+            895.5
+          ],
+          [
+            502.9,
+            882.8
+          ],
+          [
+            437.5,
+            852.5
+          ]
+        ],
+        [
+          [
+            543.9,
+            580.1
+          ],
+          [
+            434.6,
+            699.2
+          ],
+          [
+            361.3,
+            757.8
+          ],
+          [
+            261.7,
+            816.4
+          ],
+          [
+            173.8,
+            848.6
+          ]
+        ]
+      ],
+      "radical": "穴",
+      "radical_meaning": "cave",
+      "tip": "Hole radical 穴 over 牙 (tooth): top-to-bottom balance."
+    },
+    {
+      "hanzi": "每",
+      "pinyin": "měi",
+      "meaning": "every",
+      "strokes": [
+        [
+          [
+            394.5,
+            62.5
+          ],
+          [
+            419.9,
+            102.5
+          ],
+          [
+            375.0,
+            187.5
+          ],
+          [
+            310.5,
+            265.6
+          ],
+          [
+            277.3,
+            296.9
+          ],
+          [
+            222.7,
+            334.0
+          ]
+        ],
+        [
+          [
+            400.4,
+            206.1
+          ],
+          [
+            525.4,
+            194.3
+          ],
+          [
+            682.6,
+            165.0
+          ],
+          [
+            727.5,
+            166.0
+          ]
+        ],
+        [
+          [
+            341.8,
+            308.6
+          ],
+          [
+            372.1,
+            345.7
+          ],
+          [
+            377.0,
+            364.3
+          ],
+          [
+            371.1,
+            406.2
+          ],
+          [
+            328.1,
+            562.5
+          ],
+          [
+            308.6,
+            616.2
+          ],
+          [
+            277.3,
+            676.8
+          ],
+          [
+            264.6,
+            718.8
+          ],
+          [
+            307.6,
+            726.6
+          ],
+          [
+            396.5,
+            716.8
+          ],
+          [
+            570.3,
+            714.8
+          ],
+          [
+            757.8,
+            737.3
+          ],
+          [
+            804.7,
+            764.6
+          ]
+        ],
+        [
+          [
+            403.3,
+            332.0
+          ],
+          [
+            413.1,
+            340.8
+          ],
+          [
+            427.7,
+            341.8
+          ],
+          [
+            593.8,
+            310.5
+          ],
+          [
+            623.0,
+            315.4
+          ],
+          [
+            656.2,
+            345.7
+          ],
+          [
+            626.0,
+            676.8
+          ],
+          [
+            592.8,
+            837.9
+          ],
+          [
+            573.2,
+            873.0
+          ],
+          [
+            543.0,
+            895.5
+          ],
+          [
+            445.3,
+            841.8
+          ]
+        ],
+        [
+          [
+            460.9,
+            393.6
+          ],
+          [
+            500.0,
+            435.5
+          ],
+          [
+            511.7,
+            458.0
+          ]
+        ],
+        [
+          [
+            74.2,
+            535.2
+          ],
+          [
+            135.7,
+            554.7
+          ],
+          [
+            418.9,
+            522.5
+          ],
+          [
+            846.7,
+            494.1
+          ],
+          [
+            922.9,
+            522.5
+          ]
+        ],
+        [
+          [
+            442.4,
+            583.0
+          ],
+          [
+            483.4,
+            627.0
+          ],
+          [
+            496.1,
+            650.4
+          ]
+        ]
+      ],
+      "radical": "毋",
+      "radical_meaning": "mother/do not",
+      "tip": "Short slant-bar roof over 母 with a steady middle stroke."
+    },
+    {
+      "hanzi": "常",
+      "pinyin": "cháng",
+      "meaning": "often",
+      "strokes": [
+        [
+          [
+            461.9,
+            56.6
+          ],
+          [
+            501.0,
+            95.7
+          ],
+          [
+            494.1,
+            235.4
+          ],
+          [
+            477.5,
+            247.1
+          ]
+        ],
+        [
+          [
+            308.6,
+            135.7
+          ],
+          [
+            369.1,
+            179.7
+          ],
+          [
+            387.7,
+            213.9
+          ]
+        ],
+        [
+          [
+            660.2,
+            85.0
+          ],
+          [
+            676.8,
+            118.2
+          ],
+          [
+            577.1,
+            205.1
+          ]
+        ],
+        [
+          [
+            195.3,
+            265.6
+          ],
+          [
+            206.1,
+            297.9
+          ],
+          [
+            170.9,
+            382.8
+          ],
+          [
+            167.0,
+            429.7
+          ]
+        ],
+        [
+          [
+            233.4,
+            297.9
+          ],
+          [
+            250.0,
+            307.6
+          ],
+          [
+            293.0,
+            304.7
+          ],
+          [
+            576.2,
+            256.8
+          ],
+          [
+            716.8,
+            241.2
+          ],
+          [
+            756.8,
+            242.2
+          ],
+          [
+            781.2,
+            252.9
+          ],
+          [
+            800.8,
+            281.2
+          ],
+          [
+            732.4,
+            356.4
+          ]
+        ],
+        [
+          [
+            324.2,
+            361.3
+          ],
+          [
+            348.6,
+            380.9
+          ],
+          [
+            356.4,
+            394.5
+          ],
+          [
+            386.7,
+            516.6
+          ]
+        ],
+        [
+          [
+            375.0,
+            360.4
+          ],
+          [
+            388.7,
+            371.1
+          ],
+          [
+            587.9,
+            336.9
+          ],
+          [
+            600.6,
+            343.8
+          ],
+          [
+            621.1,
+            369.1
+          ],
+          [
+            600.6,
+            417.0
+          ],
+          [
+            573.2,
+            433.6
+          ]
+        ],
+        [
+          [
+            403.3,
+            481.4
+          ],
+          [
+            413.1,
+            488.3
+          ],
+          [
+            569.3,
+            458.0
+          ],
+          [
+            624.0,
+            463.9
+          ]
+        ],
+        [
+          [
+            278.3,
+            586.9
+          ],
+          [
+            306.6,
+            610.4
+          ],
+          [
+            310.5,
+            635.7
+          ],
+          [
+            298.8,
+            802.7
+          ]
+        ],
+        [
+          [
+            341.8,
+            627.0
+          ],
+          [
+            358.4,
+            610.4
+          ],
+          [
+            637.7,
+            571.3
+          ],
+          [
+            677.7,
+            573.2
+          ],
+          [
+            698.2,
+            595.7
+          ],
+          [
+            700.2,
+            607.4
+          ],
+          [
+            700.2,
+            728.5
+          ],
+          [
+            686.5,
+            770.5
+          ],
+          [
+            673.8,
+            774.4
+          ],
+          [
+            641.6,
+            766.6
+          ],
+          [
+            577.1,
+            740.2
+          ]
+        ],
+        [
+          [
+            451.2,
+            502.0
+          ],
+          [
+            489.3,
+            526.4
+          ],
+          [
+            487.3,
+            938.5
+          ]
+        ]
+      ],
+      "radical": "巾",
+      "radical_meaning": "cloth",
+      "tip": "Small cap on top, 口 box in the middle, 巾 cloth at the base."
+    },
+    {
+      "hanzi": "问",
+      "pinyin": "wèn",
+      "meaning": "ask",
+      "strokes": [
+        [
+          [
+            308.6,
+            114.3
+          ],
+          [
+            377.9,
+            170.9
+          ],
+          [
+            395.5,
+            193.4
+          ]
+        ],
+        [
+          [
+            190.4,
+            219.7
+          ],
+          [
+            199.2,
+            223.6
+          ],
+          [
+            233.4,
+            267.6
+          ],
+          [
+            236.3,
+            315.4
+          ],
+          [
+            238.3,
+            459.0
+          ],
+          [
+            231.4,
+            622.1
+          ],
+          [
+            208.0,
+            773.4
+          ],
+          [
+            210.0,
+            832.0
+          ]
+        ],
+        [
+          [
+            503.9,
+            163.1
+          ],
+          [
+            536.1,
+            170.9
+          ],
+          [
+            568.4,
+            168.9
+          ],
+          [
+            670.9,
+            142.6
+          ],
+          [
+            761.7,
+            130.9
+          ],
+          [
+            789.1,
+            139.6
+          ],
+          [
+            812.5,
+            169.9
+          ],
+          [
+            809.6,
+            223.6
+          ],
+          [
+            822.3,
+            660.2
+          ],
+          [
+            817.4,
+            793.9
+          ],
+          [
+            800.8,
+            832.0
+          ],
+          [
+            753.9,
+            824.2
+          ],
+          [
+            654.3,
+            786.1
+          ]
+        ],
+        [
+          [
+            355.5,
+            407.2
+          ],
+          [
+            379.9,
+            427.7
+          ],
+          [
+            389.6,
+            446.3
+          ],
+          [
+            425.8,
+            632.8
+          ]
+        ],
+        [
+          [
+            411.1,
+            409.2
+          ],
+          [
+            420.9,
+            417.0
+          ],
+          [
+            438.5,
+            418.9
+          ],
+          [
+            581.1,
+            384.8
+          ],
+          [
+            619.1,
+            390.6
+          ],
+          [
+            644.5,
+            416.0
+          ],
+          [
+            615.2,
+            515.6
+          ],
+          [
+            590.8,
+            533.2
+          ]
+        ],
+        [
+          [
+            446.3,
+            593.8
+          ],
+          [
+            459.0,
+            579.1
+          ],
+          [
+            588.9,
+            559.6
+          ],
+          [
+            626.0,
+            558.6
+          ],
+          [
+            650.4,
+            567.4
+          ]
+        ]
+      ],
+      "radical": "门",
+      "radical_meaning": "gate",
+      "tip": "Frame the gate 门 first, then place 口 inside the doorway."
+    },
+    {
+      "hanzi": "找",
+      "pinyin": "zhǎo",
+      "meaning": "look for",
+      "strokes": [
+        [
+          [
+            139.6,
+            378.9
+          ],
+          [
+            199.2,
+            378.9
+          ],
+          [
+            301.8,
+            353.5
+          ],
+          [
+            354.5,
+            333.0
+          ],
+          [
+            419.9,
+            327.1
+          ]
+        ],
+        [
+          [
+            275.4,
+            104.5
+          ],
+          [
+            291.0,
+            112.3
+          ],
+          [
+            321.3,
+            143.6
+          ],
+          [
+            312.5,
+            318.4
+          ],
+          [
+            315.4,
+            764.6
+          ],
+          [
+            309.6,
+            795.9
+          ],
+          [
+            293.9,
+            825.2
+          ],
+          [
+            253.9,
+            812.5
+          ],
+          [
+            189.5,
+            778.3
+          ],
+          [
+            187.5,
+            771.5
+          ],
+          [
+            176.8,
+            771.5
+          ]
+        ],
+        [
+          [
+            75.2,
+            663.1
+          ],
+          [
+            123.0,
+            668.9
+          ],
+          [
+            251.0,
+            572.3
+          ],
+          [
+            409.2,
+            463.9
+          ]
+        ],
+        [
+          [
+            432.6,
+            390.6
+          ],
+          [
+            502.9,
+            388.7
+          ],
+          [
+            601.6,
+            358.4
+          ],
+          [
+            701.2,
+            318.4
+          ],
+          [
+            725.6,
+            313.5
+          ],
+          [
+            752.0,
+            317.4
+          ]
+        ],
+        [
+          [
+            514.6,
+            93.8
+          ],
+          [
+            532.2,
+            105.5
+          ],
+          [
+            558.6,
+            139.6
+          ],
+          [
+            557.6,
+            226.6
+          ],
+          [
+            566.4,
+            341.8
+          ],
+          [
+            599.6,
+            502.9
+          ],
+          [
+            643.6,
+            623.0
+          ],
+          [
+            702.1,
+            726.6
+          ],
+          [
+            756.8,
+            793.0
+          ],
+          [
+            788.1,
+            820.3
+          ],
+          [
+            820.3,
+            838.9
+          ],
+          [
+            849.6,
+            842.8
+          ],
+          [
+            876.0,
+            768.6
+          ],
+          [
+            892.6,
+            659.2
+          ]
+        ],
+        [
+          [
+            726.6,
+            425.8
+          ],
+          [
+            740.2,
+            458.0
+          ],
+          [
+            737.3,
+            475.6
+          ],
+          [
+            679.7,
+            561.5
+          ],
+          [
+            627.0,
+            619.1
+          ],
+          [
+            588.9,
+            650.4
+          ],
+          [
+            518.6,
+            693.4
+          ],
+          [
+            412.1,
+            735.4
+          ]
+        ],
+        [
+          [
+            665.0,
+            147.5
+          ],
+          [
+            753.9,
+            193.4
+          ],
+          [
+            781.2,
+            227.5
+          ]
+        ]
+      ],
+      "radical": "扌",
+      "radical_meaning": "hand",
+      "tip": "Slim hand radical 扌 on left, 戈 spear sweeping down right."
+    },
+    {
+      "hanzi": "桌",
+      "pinyin": "zhuō",
+      "meaning": "table",
+      "strokes": [
+        [
+          [
+            446.3,
+            69.3
+          ],
+          [
+            484.4,
+            101.6
+          ],
+          [
+            482.4,
+            231.4
+          ],
+          [
+            478.5,
+            244.1
+          ],
+          [
+            466.8,
+            253.9
+          ]
+        ],
+        [
+          [
+            514.6,
+            159.2
+          ],
+          [
+            669.9,
+            131.8
+          ],
+          [
+            710.9,
+            132.8
+          ]
+        ],
+        [
+          [
+            281.2,
+            287.1
+          ],
+          [
+            307.6,
+            307.6
+          ],
+          [
+            315.4,
+            328.1
+          ],
+          [
+            359.4,
+            508.8
+          ]
+        ],
+        [
+          [
+            334.0,
+            290.0
+          ],
+          [
+            350.6,
+            299.8
+          ],
+          [
+            593.8,
+            258.8
+          ],
+          [
+            629.9,
+            259.8
+          ],
+          [
+            649.4,
+            268.6
+          ],
+          [
+            669.9,
+            297.9
+          ],
+          [
+            644.5,
+            355.5
+          ],
+          [
+            604.5,
+            475.6
+          ]
+        ],
+        [
+          [
+            363.3,
+            395.5
+          ],
+          [
+            369.1,
+            389.6
+          ],
+          [
+            511.7,
+            363.3
+          ],
+          [
+            547.9,
+            367.2
+          ]
+        ],
+        [
+          [
+            376.0,
+            486.3
+          ],
+          [
+            407.2,
+            474.6
+          ],
+          [
+            542.0,
+            454.1
+          ],
+          [
+            571.3,
+            454.1
+          ],
+          [
+            579.1,
+            461.9
+          ]
+        ],
+        [
+          [
+            150.4,
+            628.9
+          ],
+          [
+            204.1,
+            637.7
+          ],
+          [
+            424.8,
+            607.4
+          ],
+          [
+            735.4,
+            580.1
+          ],
+          [
+            783.2,
+            585.0
+          ],
+          [
+            819.3,
+            597.7
+          ]
+        ],
+        [
+          [
+            455.1,
+            501.0
+          ],
+          [
+            465.8,
+            507.8
+          ],
+          [
+            481.4,
+            537.1
+          ],
+          [
+            480.5,
+            755.9
+          ],
+          [
+            473.6,
+            842.8
+          ],
+          [
+            485.4,
+            918.0
+          ]
+        ],
+        [
+          [
+            452.1,
+            626.0
+          ],
+          [
+            379.9,
+            714.8
+          ],
+          [
+            314.5,
+            772.5
+          ],
+          [
+            229.5,
+            827.1
+          ],
+          [
+            142.6,
+            864.3
+          ]
+        ],
+        [
+          [
+            506.8,
+            623.0
+          ],
+          [
+            520.5,
+            646.5
+          ],
+          [
+            605.5,
+            725.6
+          ],
+          [
+            717.8,
+            809.6
+          ],
+          [
+            777.3,
+            826.2
+          ],
+          [
+            897.5,
+            838.9
+          ]
+        ]
+      ],
+      "radical": "木",
+      "radical_meaning": "wood",
+      "tip": "Short top 卜, sun box 日, grounded by a wide 木 base."
+    },
+    {
+      "hanzi": "会",
+      "pinyin": "huì",
+      "meaning": "can / meet",
+      "strokes": [
+        [
+          [
+            447.3,
+            89.8
+          ],
+          [
+            469.7,
+            111.3
+          ],
+          [
+            480.5,
+            132.8
+          ],
+          [
+            444.3,
+            212.9
+          ],
+          [
+            385.7,
+            305.7
+          ],
+          [
+            306.6,
+            403.3
+          ],
+          [
+            243.2,
+            467.8
+          ],
+          [
+            156.2,
+            537.1
+          ],
+          [
+            92.8,
+            577.1
+          ]
+        ],
+        [
+          [
+            498.0,
+            191.4
+          ],
+          [
+            505.9,
+            210.0
+          ],
+          [
+            630.9,
+            338.9
+          ],
+          [
+            766.6,
+            453.1
+          ],
+          [
+            805.7,
+            469.7
+          ],
+          [
+            966.8,
+            500.0
+          ]
+        ],
+        [
+          [
+            345.7,
+            471.7
+          ],
+          [
+            368.2,
+            478.5
+          ],
+          [
+            404.3,
+            478.5
+          ],
+          [
+            561.5,
+            444.3
+          ],
+          [
+            613.3,
+            444.3
+          ]
+        ],
+        [
+          [
+            202.1,
+            616.2
+          ],
+          [
+            253.9,
+            624.0
+          ],
+          [
+            468.8,
+            587.9
+          ],
+          [
+            688.5,
+            563.5
+          ],
+          [
+            765.6,
+            582.0
+          ]
+        ],
+        [
+          [
+            485.4,
+            634.8
+          ],
+          [
+            445.3,
+            647.5
+          ],
+          [
+            400.4,
+            718.8
+          ],
+          [
+            338.9,
+            792.0
+          ],
+          [
+            327.1,
+            828.1
+          ],
+          [
+            383.8,
+            825.2
+          ],
+          [
+            630.9,
+            767.6
+          ],
+          [
+            644.5,
+            774.4
+          ]
+        ],
+        [
+          [
+            600.6,
+            688.5
+          ],
+          [
+            708.0,
+            794.9
+          ],
+          [
+            730.5,
+            834.0
+          ],
+          [
+            738.3,
+            868.2
+          ]
+        ]
+      ],
+      "radical": "人",
+      "radical_meaning": "person",
+      "tip": "Wide 人 roof first, then two horizontals and 厶 below."
+    },
+    {
+      "hanzi": "能",
+      "pinyin": "néng",
+      "meaning": "be able",
+      "strokes": [
+        [
+          [
+            292.0,
+            91.8
+          ],
+          [
+            312.5,
+            105.5
+          ],
+          [
+            329.1,
+            134.8
+          ],
+          [
+            269.5,
+            226.6
+          ],
+          [
+            200.2,
+            313.5
+          ],
+          [
+            188.5,
+            352.5
+          ],
+          [
+            219.7,
+            354.5
+          ],
+          [
+            304.7,
+            324.2
+          ],
+          [
+            386.7,
+            304.7
+          ],
+          [
+            414.1,
+            307.6
+          ]
+        ],
+        [
+          [
+            388.7,
+            232.4
+          ],
+          [
+            441.4,
+            295.9
+          ],
+          [
+            457.0,
+            346.7
+          ]
+        ],
+        [
+          [
+            191.4,
+            460.9
+          ],
+          [
+            217.8,
+            486.3
+          ],
+          [
+            223.6,
+            554.7
+          ],
+          [
+            210.0,
+            718.8
+          ],
+          [
+            186.5,
+            855.5
+          ]
+        ],
+        [
+          [
+            248.0,
+            472.7
+          ],
+          [
+            257.8,
+            478.5
+          ],
+          [
+            371.1,
+            448.2
+          ],
+          [
+            386.7,
+            454.1
+          ],
+          [
+            407.2,
+            476.6
+          ],
+          [
+            411.1,
+            789.1
+          ],
+          [
+            404.3,
+            825.2
+          ],
+          [
+            391.6,
+            843.8
+          ],
+          [
+            306.6,
+            810.5
+          ]
+        ],
+        [
+          [
+            245.1,
+            584.0
+          ],
+          [
+            257.8,
+            574.2
+          ],
+          [
+            295.9,
+            566.4
+          ],
+          [
+            343.8,
+            570.3
+          ]
+        ],
+        [
+          [
+            236.3,
+            693.4
+          ],
+          [
+            250.0,
+            682.6
+          ],
+          [
+            285.2,
+            676.8
+          ],
+          [
+            322.3,
+            674.8
+          ],
+          [
+            346.7,
+            680.7
+          ]
+        ],
+        [
+          [
+            720.7,
+            129.9
+          ],
+          [
+            734.4,
+            150.4
+          ],
+          [
+            736.3,
+            170.9
+          ],
+          [
+            668.9,
+            218.8
+          ],
+          [
+            584.0,
+            265.6
+          ],
+          [
+            574.2,
+            277.3
+          ]
+        ],
+        [
+          [
+            534.2,
+            91.8
+          ],
+          [
+            567.4,
+            135.7
+          ],
+          [
+            556.6,
+            196.3
+          ],
+          [
+            551.8,
+            282.2
+          ],
+          [
+            559.6,
+            354.5
+          ],
+          [
+            577.1,
+            388.7
+          ],
+          [
+            606.4,
+            404.3
+          ],
+          [
+            672.9,
+            414.1
+          ],
+          [
+            732.4,
+            413.1
+          ],
+          [
+            784.2,
+            404.3
+          ],
+          [
+            808.6,
+            391.6
+          ],
+          [
+            804.7,
+            297.9
+          ]
+        ],
+        [
+          [
+            746.1,
+            518.6
+          ],
+          [
+            754.9,
+            531.2
+          ],
+          [
+            758.8,
+            565.4
+          ],
+          [
+            703.1,
+            598.6
+          ],
+          [
+            597.7,
+            648.4
+          ],
+          [
+            592.8,
+            658.2
+          ]
+        ],
+        [
+          [
+            543.0,
+            482.4
+          ],
+          [
+            579.1,
+            530.3
+          ],
+          [
+            565.4,
+            621.1
+          ],
+          [
+            565.4,
+            739.3
+          ],
+          [
+            579.1,
+            800.8
+          ],
+          [
+            605.5,
+            822.3
+          ],
+          [
+            651.4,
+            837.9
+          ],
+          [
+            742.2,
+            842.8
+          ],
+          [
+            823.2,
+            835.9
+          ],
+          [
+            874.0,
+            818.4
+          ],
+          [
+            883.8,
+            807.6
+          ],
+          [
+            886.7,
+            669.9
+          ]
+        ]
+      ],
+      "radical": "月",
+      "radical_meaning": "moon/flesh",
+      "tip": "Left column 厶+月, right side two stacked 匕 strokes."
+    },
+    {
+      "hanzi": "乐",
+      "pinyin": "lè",
+      "meaning": "joy / happy",
+      "strokes": [
+        [
+          [
+            679.7,
+            150.4
+          ],
+          [
+            605.5,
+            142.6
+          ],
+          [
+            496.1,
+            209.0
+          ],
+          [
+            353.5,
+            272.5
+          ],
+          [
+            339.8,
+            272.5
+          ],
+          [
+            338.9,
+            281.2
+          ]
+        ],
+        [
+          [
+            256.8,
+            246.1
+          ],
+          [
+            277.3,
+            263.7
+          ],
+          [
+            296.9,
+            293.9
+          ],
+          [
+            269.5,
+            507.8
+          ],
+          [
+            313.5,
+            508.8
+          ],
+          [
+            436.5,
+            481.4
+          ],
+          [
+            621.1,
+            460.0
+          ],
+          [
+            749.0,
+            458.0
+          ],
+          [
+            804.7,
+            480.5
+          ]
+        ],
+        [
+          [
+            477.5,
+            308.6
+          ],
+          [
+            504.9,
+            331.1
+          ],
+          [
+            528.3,
+            363.3
+          ],
+          [
+            527.3,
+            713.9
+          ],
+          [
+            520.5,
+            797.9
+          ],
+          [
+            511.7,
+            822.3
+          ],
+          [
+            502.0,
+            832.0
+          ],
+          [
+            437.5,
+            809.6
+          ],
+          [
+            366.2,
+            772.5
+          ]
+        ],
+        [
+          [
+            297.9,
+            627.9
+          ],
+          [
+            261.7,
+            698.2
+          ],
+          [
+            203.1,
+            769.5
+          ],
+          [
+            189.5,
+            794.9
+          ]
+        ],
+        [
+          [
+            678.7,
+            611.3
+          ],
+          [
+            771.5,
+            692.4
+          ],
+          [
+            810.5,
+            735.4
+          ],
+          [
+            827.1,
+            764.6
+          ],
+          [
+            837.9,
+            804.7
+          ]
+        ]
+      ],
+      "radical": "丿",
+      "radical_meaning": "slant",
+      "tip": "Angled corner, vertical hook center, balanced outer dots."
+    }
+  ]
+}

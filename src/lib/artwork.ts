@@ -37,6 +37,12 @@ const UNIT_MOTIFS: Record<number, UnitMotif> = {
   22: { hanzi: "过", tone: "ok" },
   23: { hanzi: "净", tone: "ok" },
   24: { hanzi: "约", tone: "accent" },
+  25: { hanzi: "衣", tone: "accent" },
+  26: { hanzi: "常", tone: "info" },
+  27: { hanzi: "问", tone: "warn" },
+  28: { hanzi: "桌", tone: "ok" },
+  29: { hanzi: "能", tone: "info" },
+  30: { hanzi: "乐", tone: "accent" },
 };
 
 export function getUnitImage(unitId: number): string | null {

@@ -749,7 +749,15 @@ export function StoriesView({ settings }: StoriesViewProps) {
           >
             GitHub
           </a>
-          ), licensed under{" "}
+          ) and{" "}
+          <a
+            href="https://github.com/KarlClinckspoor/bilingual-zh-en-book"
+            target="_blank"
+            rel="noreferrer"
+          >
+            bilingual-zh-en-book by Karl Clinckspoor
+          </a>
+          , licensed under{" "}
           <a
             href="https://creativecommons.org/licenses/by/4.0/"
             target="_blank"
@@ -757,7 +765,8 @@ export function StoriesView({ settings }: StoriesViewProps) {
           >
             CC BY 4.0
           </a>
-          . Formatted offline into chapter views with tap-to-hear Mandarin audio.
+          , with supplemental glosses from CC-CEDICT (CC BY-SA 4.0). Formatted offline into chapter
+          views with tap-to-hear Mandarin audio.
         </p>
       </section>
     </div>
