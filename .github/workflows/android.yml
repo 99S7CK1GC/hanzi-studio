@@ -140,8 +140,13 @@ jobs:
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$APK" --clobber
-          elif [ -f .github/RELEASE_NOTES.md ]; then
-            gh release create "$TAG" "$APK" --title "Hanzi Studio $TAG" --notes-file .github/RELEASE_NOTES.md
           else
-            gh release create "$TAG" "$APK" --title "Hanzi Studio $TAG" --notes "Android APK for Hanzi Studio $TAG."
+            if [ -f .github/RELEASE_NOTES.md ]; then
+              NOTES_ARGS=(--notes-file .github/RELEASE_NOTES.md)
+            else
+              NOTES_ARGS=(--notes "Android APK for Hanzi Studio $TAG.")
+            fi
+            # Handle race when release.yml creates the release concurrently.
+            gh release create "$TAG" "$APK" --title "Hanzi Studio $TAG" "${NOTES_ARGS[@]}" || \
+              gh release upload "$TAG" "$APK" --clobber
           fi
