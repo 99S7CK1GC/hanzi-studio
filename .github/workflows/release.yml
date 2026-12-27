@@ -79,7 +79,7 @@ jobs:
           set -euo pipefail
           VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
           TAG="v${VERSION}"
-          mapfile -t ASSETS < <(find src-tauri/target/release/bundle -type f \( -name "*.AppImage" -o -name "*.deb" \) | sort)
+          mapfile -t ASSETS < <(find src-tauri/target/release/bundle -maxdepth 2 -type f \( -name "Hanzi*.AppImage" -o -name "Hanzi*.deb" -o -name "Hanzi*.rpm" \) | sort)
           if [ "${#ASSETS[@]}" -eq 0 ]; then
             echo "No Linux bundle artifacts found for checksum generation."
             exit 0
@@ -88,7 +88,9 @@ jobs:
           gh release download "$TAG" -p SHA256SUMS.txt -O /tmp/SHA256SUMS.txt 2>/dev/null || touch /tmp/SHA256SUMS.txt
           cp /tmp/SHA256SUMS.txt /tmp/SHA256SUMS.next.txt
           for asset in "${ASSETS[@]}"; do
-            base="$(basename "$asset")"
+            raw_base="$(basename "$asset")"
+            # GitHub Releases normalizes spaces in uploaded asset filenames to dots.
+            base="${raw_base// /.}"
             hash="$(sha256sum "$asset" | awk '{print $1}')"
             grep -vF "  $base" /tmp/SHA256SUMS.next.txt > /tmp/SHA256SUMS.filtered.txt || true
             mv /tmp/SHA256SUMS.filtered.txt /tmp/SHA256SUMS.next.txt
