@@ -266,7 +266,6 @@ mod desktop {
     use sha2::{Digest, Sha256};
     use std::fs::{self, File};
     use std::io::{Read, Write};
-    use std::os::unix::fs::PermissionsExt;
     use std::path::{Path, PathBuf};
     use std::process::Command;
     use std::time::{Duration, Instant};
@@ -276,6 +275,20 @@ mod desktop {
     const CHUNK_SIZE: usize = 64 * 1024;
     const PROGRESS_THROTTLE_MS: u128 = 150;
     const PROGRESS_THROTTLE_BYTES: u64 = 256 * 1024;
+
+    fn set_executable(_path: &Path) -> Result<(), String> {
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mut perms = fs::metadata(_path)
+                .map_err(|e| format!("Failed reading downloaded file permissions: {}", e))?
+                .permissions();
+            perms.set_mode(0o755);
+            fs::set_permissions(_path, perms)
+                .map_err(|e| format!("Failed setting executable permission: {}", e))?;
+        }
+        Ok(())
+    }
 
     fn build_agent() -> ureq::Agent {
         ureq::AgentBuilder::new()
@@ -698,14 +711,10 @@ mod desktop {
                 return Err(err);
             }
 
-            let mut perms = fs::metadata(&tmp_path)
-                .map_err(|e| format!("Failed reading downloaded file permissions: {}", e))?
-                .permissions();
-            perms.set_mode(0o755);
-            fs::set_permissions(&tmp_path, perms).map_err(|e| {
+            if let Err(err) = set_executable(&tmp_path) {
                 let _ = fs::remove_file(&tmp_path);
-                format!("Failed setting executable permission: {}", e)
-            })?;
+                return Err(err);
+            }
 
             fs::rename(&tmp_path, &target).map_err(|e| {
                 let _ = fs::remove_file(&tmp_path);
@@ -841,11 +850,7 @@ mod desktop {
         }
 
         // Fallback AppImage saved to ~/Downloads when not running as an AppImage.
-        if let Ok(meta) = fs::metadata(&final_path) {
-            let mut perms = meta.permissions();
-            perms.set_mode(0o755);
-            let _ = fs::set_permissions(&final_path, perms);
-        }
+        let _ = set_executable(&final_path);
         let msg = format!("Verified update saved to {}.", path_str);
         emit_progress(
             app,
