@@ -5,6 +5,7 @@ mod packs;
 mod srs;
 mod stroke;
 mod tts;
+mod updater;
 
 use curriculum::{load_curriculum_with_overrides, Curriculum};
 use daily::{epoch_to_iso_date, generate_daily_challenge, DailyChallenge};
@@ -367,6 +368,30 @@ fn get_analytics(state: State<'_, AppState>) -> Result<db::AnalyticsSnapshot, St
     db::load_analytics(&conn, now)
 }
 
+#[tauri::command]
+fn app_version() -> String {
+    updater::app_version().to_string()
+}
+
+#[tauri::command]
+async fn update_check() -> Result<updater::UpdateCheckResult, String> {
+    tauri::async_runtime::spawn_blocking(updater::check_for_update)
+        .await
+        .map_err(|e| format!("Update check task failed: {}", e))?
+}
+
+#[tauri::command]
+async fn update_install(app: tauri::AppHandle) -> Result<updater::UpdateInstallResult, String> {
+    tauri::async_runtime::spawn_blocking(move || updater::install_update(&app))
+        .await
+        .map_err(|e| format!("Update install task failed: {}", e))?
+}
+
+#[tauri::command]
+fn update_restart(app: tauri::AppHandle) -> Result<(), String> {
+    updater::restart_app(&app)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -415,6 +440,10 @@ pub fn run() {
             record_study_session,
             complete_sublesson,
             get_analytics,
+            app_version,
+            update_check,
+            update_install,
+            update_restart,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Hanzi Studio");

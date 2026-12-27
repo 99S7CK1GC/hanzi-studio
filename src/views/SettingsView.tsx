@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { api } from "../api";
 import { speakMandarin } from "../audio";
+import { AppUpdatesCard, type AppUpdateState } from "../components/AppUpdatesCard";
 import { Badge } from "../components/ui";
 import type {
   Curriculum,
@@ -24,6 +25,10 @@ interface SettingsViewProps {
   curriculum: Curriculum;
   progress: UserProgress;
   settings: UserSettings;
+  updateState: AppUpdateState;
+  onCheckUpdate: () => void;
+  onInstallUpdate: () => void;
+  onRestartApp: () => void;
   onSettingsChange: (next: UserSettings) => void;
   onProgressUpdated: (next: UserProgress) => void;
   onCurriculumUpdated: (next: Curriculum) => void;
@@ -37,6 +42,10 @@ export function SettingsView({
   curriculum,
   progress,
   settings,
+  updateState,
+  onCheckUpdate,
+  onInstallUpdate,
+  onRestartApp,
   onSettingsChange,
   onProgressUpdated,
   onCurriculumUpdated,
@@ -351,6 +360,13 @@ export function SettingsView({
         </div>
 
         <div className="settings-stack">
+          <AppUpdatesCard
+            state={updateState}
+            onCheck={onCheckUpdate}
+            onInstall={onInstallUpdate}
+            onRestart={onRestartApp}
+          />
+
           <section className="hs-card">
             <div className="hs-card-head">
               <h3>
@@ -417,7 +433,7 @@ export function SettingsView({
               <h3>
                 <Info size={16} /> App Capabilities &amp; Status
               </h3>
-              <Badge>v0.3.0</Badge>
+              <Badge>v{updateState.currentVersion || "0.3.1"}</Badge>
             </div>
             <div className="cap-list">
               <div className="cap-row">

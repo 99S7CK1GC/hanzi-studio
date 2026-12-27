@@ -70,3 +70,31 @@ jobs:
           releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}
+
+      - name: Update SHA256SUMS.txt for Linux artifacts
+        if: matrix.platform == 'ubuntu-22.04'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          TAG="v${VERSION}"
+          mapfile -t ASSETS < <(find src-tauri/target/release/bundle -type f \( -name "*.AppImage" -o -name "*.deb" \) | sort)
+          if [ "${#ASSETS[@]}" -eq 0 ]; then
+            echo "No Linux bundle artifacts found for checksum generation."
+            exit 0
+          fi
+          rm -f /tmp/SHA256SUMS.txt /tmp/SHA256SUMS.next.txt
+          gh release download "$TAG" -p SHA256SUMS.txt -O /tmp/SHA256SUMS.txt 2>/dev/null || touch /tmp/SHA256SUMS.txt
+          cp /tmp/SHA256SUMS.txt /tmp/SHA256SUMS.next.txt
+          for asset in "${ASSETS[@]}"; do
+            base="$(basename "$asset")"
+            hash="$(sha256sum "$asset" | awk '{print $1}')"
+            grep -vF "  $base" /tmp/SHA256SUMS.next.txt > /tmp/SHA256SUMS.filtered.txt || true
+            mv /tmp/SHA256SUMS.filtered.txt /tmp/SHA256SUMS.next.txt
+            echo "${hash}  ${base}" >> /tmp/SHA256SUMS.next.txt
+          done
+          cp /tmp/SHA256SUMS.next.txt /tmp/SHA256SUMS.txt
+          gh release upload "$TAG" /tmp/SHA256SUMS.txt --clobber
+          echo "Updated SHA256SUMS.txt:"
+          cat /tmp/SHA256SUMS.txt

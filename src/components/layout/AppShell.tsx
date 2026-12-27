@@ -21,6 +21,7 @@ interface AppShellProps {
   progress: UserProgress | null;
   settings: UserSettings;
   dueCount: number;
+  updateAvailable?: boolean;
   onToggleTheme: () => void;
   children: ReactNode;
 }
@@ -41,6 +42,7 @@ export function AppShell({
   progress,
   settings,
   dueCount,
+  updateAvailable = false,
   onToggleTheme,
   children,
 }: AppShellProps) {
@@ -127,6 +129,9 @@ export function AppShell({
           >
             <Settings size={18} strokeWidth={tab === "settings" ? 2.2 : 1.9} />
             <span>{settings.display_name ? `${settings.display_name} · Settings` : "Profile & Settings"}</span>
+            {updateAvailable && (
+              <span className="hs-nav-dot" aria-label="Update available" />
+            )}
           </button>
         </div>
       </aside>
@@ -178,6 +183,9 @@ export function AppShell({
                   <Icon size={19} />
                   {id === "review" && dueCount > 0 && (
                     <span className="hs-bottom-badge">{dueCount > 99 ? "99+" : dueCount}</span>
+                  )}
+                  {id === "settings" && updateAvailable && (
+                    <span className="hs-bottom-dot" aria-label="Update available" />
                   )}
                 </span>
                 <span>{shortLabel}</span>

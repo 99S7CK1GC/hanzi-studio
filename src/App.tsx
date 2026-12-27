@@ -1,6 +1,17 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "./api";
+import type { AppUpdateState } from "./components/AppUpdatesCard";
 import { AppShell } from "./components/layout/AppShell";
+import {
+  checkForAppUpdate,
+  getAppVersion,
+  hasCachedAndroidUpdate,
+  installAppUpdate,
+  installCachedAndroidUpdate,
+  isAndroidUpdater,
+  restartApp,
+  subscribeToUpdateEvents,
+} from "./lib/updater";
 import type {
   ActiveLessonRequest,
   AnalyticsSnapshot,
@@ -40,6 +51,20 @@ const EMPTY_ANALYTICS: AnalyticsSnapshot = {
   completed_lessons: [],
 };
 
+const EMPTY_UPDATE_STATE: AppUpdateState = {
+  currentVersion: "",
+  stage: "idle",
+  checkResult: null,
+  message: null,
+  error: null,
+  progress: null,
+  downloadedBytes: 0,
+  totalBytes: null,
+  filePath: null,
+  restartRequired: false,
+  cachedReady: false,
+};
+
 export function App() {
   const [tab, setTab] = useState<AppTab>("home");
   const [pathUnitId, setPathUnitId] = useState<number | undefined>(undefined);
@@ -50,6 +75,167 @@ export function App() {
   const [daily, setDaily] = useState<DailyChallengeResponse | null>(null);
   const [activeLesson, setActiveLesson] = useState<ActiveLessonRequest | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [updateState, setUpdateState] = useState<AppUpdateState>(EMPTY_UPDATE_STATE);
+  const silentCheckRanRef = useRef(false);
+
+  const handleCheckForUpdate = useCallback(async (silent = false) => {
+    if (!silent) {
+      setUpdateState((prev) => ({
+        ...prev,
+        stage: "checking",
+        error: null,
+        message: "Checking GitHub Releases…",
+      }));
+    }
+    try {
+      const version = updateState.currentVersion || (await getAppVersion());
+      const res = await checkForAppUpdate(version);
+      const cached = isAndroidUpdater() && hasCachedAndroidUpdate(version);
+      setUpdateState((prev) => ({
+        ...prev,
+        currentVersion: version,
+        stage: res.update_available ? "available" : "up_to_date",
+        checkResult: res,
+        error: null,
+        cachedReady: cached,
+        message: silent && !res.update_available
+          ? null
+          : res.update_available
+            ? `Version v${res.latest_version} is ready to download and verify.`
+            : `You are up to date (v${version}).`,
+      }));
+    } catch (err: unknown) {
+      if (silent) return;
+      setUpdateState((prev) => ({
+        ...prev,
+        stage: "error",
+        error: err instanceof Error ? err.message : "Failed checking for updates.",
+        message: null,
+      }));
+    }
+  }, [updateState.currentVersion]);
+
+  const handleInstallUpdate = useCallback(async () => {
+    const version = updateState.currentVersion || (await getAppVersion().catch(() => ""));
+    setUpdateState((prev) => ({
+      ...prev,
+      stage: "checking",
+      error: null,
+      progress: null,
+      downloadedBytes: 0,
+      totalBytes: prev.checkResult?.asset_size ?? null,
+      message: "Preparing verified download…",
+    }));
+    try {
+      const res =
+        isAndroidUpdater() && (updateState.stage === "permission_required" || updateState.cachedReady)
+          ? await installCachedAndroidUpdate()
+          : await installAppUpdate(version);
+      setUpdateState((prev) => ({
+        ...prev,
+        stage:
+          res.status === "permission_required"
+            ? "permission_required"
+            : res.restart_required
+              ? "ready_to_restart"
+              : "done",
+        message: res.message,
+        filePath: res.file_path ?? null,
+        restartRequired: res.restart_required,
+        cachedReady: res.status === "permission_required",
+        error: null,
+        progress: res.status === "permission_required" || res.restart_required ? 100 : prev.progress,
+      }));
+    } catch (err: unknown) {
+      setUpdateState((prev) => ({
+        ...prev,
+        stage: "error",
+        error: err instanceof Error ? err.message : "Update failed.",
+        message: null,
+      }));
+    }
+  }, [updateState.currentVersion, updateState.stage, updateState.cachedReady]);
+
+  const handleRestartApp = useCallback(() => {
+    void restartApp().catch((err: unknown) => {
+      setUpdateState((prev) => ({
+        ...prev,
+        stage: "error",
+        error: err instanceof Error ? err.message : "Could not restart Hanzi Studio.",
+      }));
+    });
+  }, []);
+
+  useEffect(() => {
+    const unlisten = subscribeToUpdateEvents((ev) => {
+      if (ev.type === "check_result") return;
+      setUpdateState((prev) => ({
+        ...prev,
+        stage: ev.stage,
+        progress: ev.progress !== undefined ? ev.progress : prev.progress,
+        downloadedBytes: ev.downloaded_bytes ?? prev.downloadedBytes,
+        totalBytes: ev.total_bytes !== undefined ? ev.total_bytes : prev.totalBytes,
+        message: ev.stage === "error" ? null : ev.message || prev.message,
+        error: ev.stage === "error" ? ev.message : null,
+        filePath: ev.file_path ?? prev.filePath,
+        restartRequired: Boolean(ev.restart_required) || ev.stage === "ready_to_restart",
+        cachedReady: ev.stage === "permission_required" ? true : prev.cachedReady,
+      }));
+    });
+    return unlisten;
+  }, []);
+
+  useEffect(() => {
+    if (silentCheckRanRef.current) return;
+    silentCheckRanRef.current = true;
+    let active = true;
+    let loadedVersion = "";
+
+    const versionPromise = getAppVersion()
+      .then((version) => {
+        loadedVersion = version;
+        if (!active) return version;
+        const cached = isAndroidUpdater() && hasCachedAndroidUpdate(version);
+        setUpdateState((prev) => ({
+          ...prev,
+          currentVersion: version,
+          cachedReady: cached,
+        }));
+        return version;
+      })
+      .catch(() => "");
+
+    const timer = window.setTimeout(() => {
+      if (!active) return;
+      void (async () => {
+        try {
+          const version = loadedVersion || (await versionPromise);
+          const res = await checkForAppUpdate(version || undefined);
+          if (!active) return;
+          const resolvedVersion = version || res.current_version;
+          const cached = isAndroidUpdater() && hasCachedAndroidUpdate(resolvedVersion);
+          setUpdateState((prev) => ({
+            ...prev,
+            currentVersion: resolvedVersion || prev.currentVersion,
+            stage: res.update_available ? "available" : "up_to_date",
+            checkResult: res,
+            error: null,
+            cachedReady: cached,
+            message: res.update_available
+              ? `Version v${res.latest_version} is ready to download and verify.`
+              : null,
+          }));
+        } catch {
+          // Ignore offline/network errors during silent background check.
+        }
+      })();
+    }, 2500);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   const refreshState = useCallback(async () => {
     try {
@@ -164,6 +350,11 @@ export function App() {
       progress={progress}
       settings={settings}
       dueCount={dueCount}
+      updateAvailable={
+        Boolean(updateState.checkResult?.update_available) ||
+        updateState.cachedReady ||
+        updateState.restartRequired
+      }
       onToggleTheme={handleToggleTheme}
     >
       {tab === "home" && (
@@ -237,6 +428,10 @@ export function App() {
           curriculum={curriculum}
           progress={progress}
           settings={settings}
+          updateState={updateState}
+          onCheckUpdate={() => void handleCheckForUpdate(false)}
+          onInstallUpdate={() => void handleInstallUpdate()}
+          onRestartApp={handleRestartApp}
           onSettingsChange={setSettings}
           onProgressUpdated={setProgress}
           onCurriculumUpdated={(next) => {

@@ -1,10 +1,17 @@
 const STORY_COVERS: Record<string, string> = {
   "the-ones-who-are-awake": "/images/stories/awake.webp",
   "rain-in-beijing": "/images/stories/rain-in-beijing.webp",
+  "whats-for-breakfast": "/images/stories/whats-for-breakfast.webp",
+  "train-to-beijing": "/images/stories/train-to-beijing.webp",
+  "making-dumplings": "/images/stories/making-dumplings.webp",
+  "morning-in-the-park": "/images/stories/morning-in-the-park.webp",
+  "chinese-fables": "/images/stories/chinese-fables.webp",
+  "sima-guang": "/images/stories/sima-guang.webp",
 };
 
 const AVAILABLE_UNIT_IMAGES = new Set<number>([
-  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+  27, 28, 29, 30,
 ]);
 
 export interface UnitMotif {

@@ -253,6 +253,62 @@ p {
   justify-content: center;
 }
 
+.hs-nav-dot {
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.hs-update-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13.5px;
+  margin-bottom: 12px;
+}
+
+.hs-update-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.hs-update-progress-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.hs-update-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.hs-progress-indeterminate {
+  width: 40% !important;
+  animation: hs-indeterminate 1.2s ease-in-out infinite;
+}
+
+@keyframes hs-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+
+.hs-spin {
+  animation: hs-spin 0.9s linear infinite;
+}
+
+@keyframes hs-spin {
+  to { transform: rotate(360deg); }
+}
+
 .hs-sidebar-footer {
   display: flex;
   flex-direction: column;
@@ -2581,6 +2637,17 @@ p {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .hs-bottom-dot {
+    position: absolute;
+    top: -2px;
+    right: -4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 1.5px solid var(--surface);
   }
 
   .home-activities {
