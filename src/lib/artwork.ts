@@ -7,11 +7,17 @@ const STORY_COVERS: Record<string, string> = {
   "morning-in-the-park": "/images/stories/morning-in-the-park.webp",
   "chinese-fables": "/images/stories/chinese-fables.webp",
   "sima-guang": "/images/stories/sima-guang.webp",
+  "my-family": "/images/stories/my-family.webp",
+  "new-year": "/images/stories/new-year.webp",
+  "grandmas-phone": "/images/stories/grandmas-phone.webp",
+  "our-cat": "/images/stories/our-cat.webp",
+  "white-snake": "/images/stories/white-snake.webp",
+  "kites": "/images/stories/kites.webp",
 };
 
 const AVAILABLE_UNIT_IMAGES = new Set<number>([
   1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
-  27, 28, 29, 30,
+  27, 28, 29, 30, 31, 32, 33, 34, 35, 36,
 ]);
 
 export interface UnitMotif {
@@ -50,6 +56,12 @@ const UNIT_MOTIFS: Record<number, UnitMotif> = {
   28: { hanzi: "桌", tone: "ok" },
   29: { hanzi: "能", tone: "info" },
   30: { hanzi: "乐", tone: "accent" },
+  31: { hanzi: "林", tone: "ok" },
+  32: { hanzi: "网", tone: "info" },
+  33: { hanzi: "考", tone: "warn" },
+  34: { hanzi: "居", tone: "accent" },
+  35: { hanzi: "史", tone: "info" },
+  36: { hanzi: "思", tone: "accent" },
 };
 
 export function getUnitImage(unitId: number): string | null {

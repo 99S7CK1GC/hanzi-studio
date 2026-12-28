@@ -74,6 +74,60 @@ BOOKS = [
         "difficulty": "Intermediate",
         "summary": "Two classic stories of young quick-thinking and generosity — Sima Guang breaking the water jar and Kong Rong sharing pears — woven into a modern family moment.",
     },
+    {
+        "id": "my-family",
+        "file": "my-family.json",
+        "rel": "stories/hsk1/22-my-family/22-my-family.jsonl",
+        "title_py": "Wǒ de Jiā",
+        "level": "HSK 1",
+        "difficulty": "Beginner",
+        "summary": "When a new classmate joins Xiaowen's Beijing primary school class, introducing their families sparks an instant friendship over warm moments at home.",
+    },
+    {
+        "id": "new-year",
+        "file": "new-year.json",
+        "rel": "stories/hsk1/31-new-year/31-new-year.jsonl",
+        "title_py": "Xīnnián Hǎo",
+        "level": "HSK 1",
+        "difficulty": "Beginner",
+        "summary": "With Lunar New Year approaching, Grandpa and Grandma wait for their three grown children working far across China to journey home for a joyful reunion.",
+    },
+    {
+        "id": "grandmas-phone",
+        "file": "grandmas-phone.json",
+        "rel": "stories/hsk2/32-grandmas-phone/32-grandmas-phone.jsonl",
+        "title_py": "Nǎinai de Shǒujī",
+        "level": "HSK 2",
+        "difficulty": "Elementary",
+        "summary": "For her seventieth birthday, Grandma receives a shiny new smartphone that feels too confusing — until patient family lessons help her connect with everyone she loves.",
+    },
+    {
+        "id": "our-cat",
+        "file": "our-cat.json",
+        "rel": "stories/hsk2/39-our-cat/39-our-cat.jsonl",
+        "title_py": "Wǒjiā de Māo",
+        "level": "HSK 2",
+        "difficulty": "Elementary",
+        "summary": "Nine-year-old Lele tells the heartwarming story of how a tiny white cat named Xiaobai won over a reluctant mom and became part of the family.",
+    },
+    {
+        "id": "white-snake",
+        "file": "white-snake.json",
+        "rel": "stories/hsk3/44-white-snake/44-white-snake.jsonl",
+        "title_py": "Báishé Zhuàn",
+        "level": "HSK 3",
+        "difficulty": "Intermediate",
+        "summary": "A rainy May trip to Hangzhou's famous West Lake draws a young couple into the timeless Chinese legend of the White Snake, loyalty, and enduring love.",
+    },
+    {
+        "id": "kites",
+        "file": "kites.json",
+        "rel": "stories/hsk3/48-kites/48-kites.jsonl",
+        "title_py": "Fēngzheng",
+        "level": "HSK 3",
+        "difficulty": "Intermediate",
+        "summary": "Sent to stay with her grandfather in Weifang for the summer, twelve-year-old Xiaoxue discovers the patient craft and joy of handmade Chinese kites.",
+    },
 ]
 
 SOURCE_INFO = {
@@ -256,11 +310,19 @@ def main() -> None:
     dict_map: dict[str, dict[str, str]] = json.loads(dict_path.read_text(encoding="utf-8"))
     catalog: list[dict[str, Any]] = json.loads(catalog_path.read_text(encoding="utf-8"))
 
-    # Keep existing books that are not in BOOKS
+    # Keep existing books that are not being re-imported
     import_ids = {b["id"] for b in BOOKS}
+    existing_by_id = {c["id"]: c for c in catalog if c.get("id")}
     kept = [c for c in catalog if c.get("id") not in import_ids]
 
-    new_entries = [fetch_book(spec, dict_map, cedict) for spec in BOOKS]
+    new_entries = []
+    for spec in BOOKS:
+        out_path = STORIES_DIR / spec["file"]
+        if out_path.exists() and spec["id"] in existing_by_id:
+            new_entries.append(existing_by_id[spec["id"]])
+            print(f"Skipping already imported {spec['id']}")
+        else:
+            new_entries.append(fetch_book(spec, dict_map, cedict))
     updated_catalog = kept + new_entries
 
     dict_path.write_text(json.dumps(dict_map, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")

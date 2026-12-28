@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-28",
   "packs": [
     {
       "id": "hsk1_pack2",
@@ -42,6 +42,17 @@
       "file": "pack_05_u25_u30.json",
       "url": "https://raw.githubusercontent.com/99S7CK1GC/hanzi-studio/main/content/packs/pack_05_u25_u30.json",
       "sha256": "3696ab50e8884967dc27632091d28c0a0d7b070975e5745ba59bd06bf81c61ae",
+      "units": 6,
+      "items": 36,
+      "stroke_chars": 12
+    },
+    {
+      "id": "hsk3_pack6",
+      "title": "HSK 3 Pack 6 · Units 31–36",
+      "version": "1.0.0",
+      "file": "pack_06_u31_u36.json",
+      "url": "https://raw.githubusercontent.com/99S7CK1GC/hanzi-studio/main/content/packs/pack_06_u31_u36.json",
+      "sha256": "d10db67e7a18519084339f82c5299961edcd6fc74dedaa07e1470076f85e3102",
       "units": 6,
       "items": 36,
       "stroke_chars": 12
