@@ -4,6 +4,7 @@ import { api } from "../api";
 import { speakMandarin } from "../audio";
 import { ToneHanzi, TonePinyin } from "../components/ToneText";
 import { AudioButton, Badge, EmptyState } from "../components/ui";
+import { triggerHaptic } from "../lib/native";
 import type {
   CardProgress,
   Curriculum,
@@ -70,6 +71,7 @@ export function ReviewView({
       if (!activeItem || busy) return;
       setBusy(true);
       try {
+        triggerHaptic(quality >= 3 ? "success" : "light");
         const res = await api.submitReview(activeItem.id, quality);
         onProgressUpdated(res.progress);
         setReviewedThisVisit((c) => c + 1);

@@ -56,6 +56,8 @@ interface AndroidUpdaterBridge {
   installUpdate: (currentVersion: string) => void;
   installCachedUpdate?: () => void;
   hasCachedVerifiedUpdate?: (currentVersion: string) => boolean;
+  setSystemBarsTheme?: (isDark: boolean) => void;
+  haptic?: (kind: string) => void;
 }
 
 declare global {

@@ -2,8 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "./api";
 import type { AppUpdateState } from "./components/AppUpdatesCard";
 import { AppShell } from "./components/layout/AppShell";
+import { registerBackHandler, triggerHaptic } from "./lib/native";
 import {
   checkForAppUpdate,
+  getAndroidBridge,
   getAppVersion,
   hasCachedAndroidUpdate,
   installAppUpdate,
@@ -279,7 +281,13 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = settings.theme === "dark" ? "dark" : "light";
+    const isDark = settings.theme === "dark";
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", isDark ? "#161412" : "#F6F1E7");
+    }
+    getAndroidBridge()?.setSystemBarsTheme?.(isDark);
   }, [settings.theme]);
 
   const dueCount = useMemo(() => {
@@ -291,13 +299,29 @@ export function App() {
     }).length;
   }, [curriculum, progress]);
 
-  const handleNavigate = (nextTab: AppTab, unitId?: number) => {
+  const handleNavigate = useCallback((nextTab: AppTab, unitId?: number) => {
     if (unitId !== undefined) setPathUnitId(unitId);
     setTab(nextTab);
+    triggerHaptic("selection");
     window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  }, []);
+
+  useEffect(() => {
+    return registerBackHandler(() => {
+      if (activeLesson) {
+        setActiveLesson(null);
+        return true;
+      }
+      if (tab !== "home") {
+        handleNavigate("home");
+        return true;
+      }
+      return false;
+    });
+  }, [activeLesson, tab, handleNavigate]);
 
   const handleToggleTheme = () => {
+    triggerHaptic("light");
     const next: UserSettings = {
       ...settings,
       theme: settings.theme === "dark" ? "light" : "dark",

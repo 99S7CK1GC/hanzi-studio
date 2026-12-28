@@ -3,13 +3,16 @@ package com.ayoub.hanzistudio
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.SystemClock
 import android.provider.Settings
+import android.view.HapticFeedbackConstants
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import androidx.core.content.FileProvider
+import androidx.core.view.WindowInsetsControllerCompat
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.BufferedInputStream
@@ -163,6 +166,46 @@ class AppUpdaterBridge(
                 launchInstallerOrRequestPermission(cachedApk, cachedVersion, cachedSha)
             } catch (e: Exception) {
                 emitError(e.message ?: "Could not launch APK installer.")
+            }
+        }
+    }
+
+    @JavascriptInterface
+    fun haptic(kind: String) {
+        activity.runOnUiThread {
+            val constant = when (kind) {
+                "selection" -> HapticFeedbackConstants.CLOCK_TICK
+                "success" -> if (Build.VERSION.SDK_INT >= 30) {
+                    HapticFeedbackConstants.CONFIRM
+                } else {
+                    HapticFeedbackConstants.VIRTUAL_KEY
+                }
+                "error" -> if (Build.VERSION.SDK_INT >= 30) {
+                    HapticFeedbackConstants.REJECT
+                } else {
+                    HapticFeedbackConstants.LONG_PRESS
+                }
+                else -> HapticFeedbackConstants.VIRTUAL_KEY
+            }
+            webView.performHapticFeedback(constant)
+        }
+    }
+
+    @JavascriptInterface
+    fun setSystemBarsTheme(isDark: Boolean) {
+        val bgColor = Color.parseColor(if (isDark) "#161412" else "#F6F1E7")
+        activity.runOnUiThread {
+            val window = activity.window
+            window.decorView.setBackgroundColor(bgColor)
+            activity.findViewById<android.view.View>(android.R.id.content)?.setBackgroundColor(bgColor)
+            @Suppress("DEPRECATION")
+            if (Build.VERSION.SDK_INT < 35) {
+                window.statusBarColor = bgColor
+                window.navigationBarColor = bgColor
+            }
+            WindowInsetsControllerCompat(window, window.decorView).apply {
+                isAppearanceLightStatusBars = !isDark
+                isAppearanceLightNavigationBars = !isDark
             }
         }
     }

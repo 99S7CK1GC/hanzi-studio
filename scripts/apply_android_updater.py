@@ -37,26 +37,84 @@ def patch_main_activity() -> None:
         main_kt = candidates[0]
 
     text = main_kt.read_text(encoding="utf-8")
-    if "HanziStudioUpdater" in text:
+    if (
+        "HanziStudioUpdater" in text
+        and "setOnApplyWindowInsetsListener" in text
+        and "setupBackNavigation" in text
+    ):
         print(f"MainActivity already patched: {main_kt.relative_to(ROOT)}")
         return
 
-    if "import android.webkit.WebView" not in text:
-        text = re.sub(
-            r"(package\s+[^\n]+\n)",
-            r"\1\nimport android.webkit.WebView\n",
-            text,
-            count=1,
-        )
+    needed_imports = [
+        "import android.graphics.Color",
+        "import android.os.Build",
+        "import android.view.View",
+        "import android.webkit.WebView",
+        "import androidx.activity.OnBackPressedCallback",
+        "import androidx.core.view.ViewCompat",
+        "import androidx.core.view.WindowInsetsCompat",
+        "import androidx.core.view.WindowInsetsControllerCompat",
+    ]
+    missing_imports = [imp for imp in needed_imports if imp not in text]
+    if missing_imports:
+        block = "\n".join(missing_imports) + "\n"
+        text = re.sub(r"(package\s+[^\n]+\n)", r"\1\n" + block, text, count=1)
 
     override_block = (
+        "\n  private fun setupSystemBars() {\n"
+        '    val bgColor = Color.parseColor("#F6F1E7")\n'
+        "    window.decorView.setBackgroundColor(bgColor)\n"
+        '    @Suppress("DEPRECATION")\n'
+        "    if (Build.VERSION.SDK_INT < 35) {\n"
+        "      window.statusBarColor = bgColor\n"
+        "      window.navigationBarColor = bgColor\n"
+        "    }\n"
+        "    WindowInsetsControllerCompat(window, window.decorView).apply {\n"
+        "      isAppearanceLightStatusBars = true\n"
+        "      isAppearanceLightNavigationBars = true\n"
+        "    }\n"
+        "    val contentView = findViewById<View>(android.R.id.content) ?: return\n"
+        "    contentView.setBackgroundColor(bgColor)\n"
+        "    ViewCompat.setOnApplyWindowInsetsListener(contentView) { view, windowInsets ->\n"
+        "      val bars = windowInsets.getInsets(\n"
+        "        WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()\n"
+        "      )\n"
+        "      val ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime())\n"
+        "      view.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))\n"
+        "      WindowInsetsCompat.CONSUMED\n"
+        "    }\n"
+        "    ViewCompat.requestApplyInsets(contentView)\n"
+        "  }\n"
+        "\n  private fun setupBackNavigation(webView: WebView) {\n"
+        "    val callback = object : OnBackPressedCallback(true) {\n"
+        "      override fun handleOnBackPressed() {\n"
+        '        webView.evaluateJavascript("window.__hanziHandleBack ? window.__hanziHandleBack() : false") { result ->\n'
+        '          if (result != "true") {\n'
+        "            isEnabled = false\n"
+        "            onBackPressedDispatcher.onBackPressed()\n"
+        "            isEnabled = true\n"
+        "          }\n"
+        "        }\n"
+        "      }\n"
+        "    }\n"
+        "    onBackPressedDispatcher.addCallback(this, callback)\n"
+        "  }\n"
         "\n  override fun onWebViewCreate(webView: WebView) {\n"
         "    super.onWebViewCreate(webView)\n"
+        "    setupSystemBars()\n"
+        "    setupBackNavigation(webView)\n"
         '    webView.addJavascriptInterface(AppUpdaterBridge(this, webView), "HanziStudioUpdater")\n'
         "  }\n"
     )
 
-    if re.search(r"class\s+MainActivity\s*:\s*TauriActivity\s*\(\s*\)\s*\{", text):
+    if "HanziStudioUpdater" in text and "override fun onWebViewCreate" in text:
+        text = re.sub(
+            r"\n?\s*override fun onWebViewCreate\s*\(\s*webView:\s*WebView\s*\)\s*\{[^}]*\}\n?",
+            "\n" + override_block,
+            text,
+            count=1,
+        )
+    elif re.search(r"class\s+MainActivity\s*:\s*TauriActivity\s*\(\s*\)\s*\{", text):
         text = re.sub(
             r"(class\s+MainActivity\s*:\s*TauriActivity\s*\(\s*\)\s*\{)",
             r"\1" + override_block,
@@ -75,6 +133,41 @@ def patch_main_activity() -> None:
 
     main_kt.write_text(text, encoding="utf-8")
     print(f"Patched {main_kt.relative_to(ROOT)}")
+
+
+def sync_android_icons() -> None:
+    icons_src = ROOT / "src-tauri" / "icons" / "android"
+    res_dst = ANDROID_APP / "src" / "main" / "res"
+    if not icons_src.exists():
+        print(f"Skipping icon sync; missing {icons_src.relative_to(ROOT)}")
+        return
+    if not res_dst.exists():
+        sys.exit(f"Missing Android res directory at {res_dst}")
+
+    copied = 0
+    for src_dir in sorted(icons_src.iterdir()):
+        if not src_dir.is_dir():
+            continue
+        dst_dir = res_dst / src_dir.name
+        dst_dir.mkdir(parents=True, exist_ok=True)
+        for src_file in sorted(src_dir.iterdir()):
+            if not src_file.is_file():
+                continue
+            # Remove same-stem conflicting extensions (e.g. .xml vs .png) to avoid AAPT2 duplicate resource errors.
+            for existing in dst_dir.glob(f"{src_file.stem}.*"):
+                if existing.name != src_file.name:
+                    existing.unlink()
+            shutil.copy2(src_file, dst_dir / src_file.name)
+            copied += 1
+
+    anydpi = res_dst / "mipmap-anydpi-v26"
+    launcher_xml = anydpi / "ic_launcher.xml"
+    round_xml = anydpi / "ic_launcher_round.xml"
+    if launcher_xml.exists():
+        shutil.copy2(launcher_xml, round_xml)
+        copied += 1
+
+    print(f"Synced {copied} Android icon files into {res_dst.relative_to(ROOT)}")
 
 
 def patch_manifest() -> None:
@@ -153,6 +246,7 @@ def patch_proguard() -> None:
 def main() -> None:
     ensure_bridge_file()
     patch_main_activity()
+    sync_android_icons()
     patch_manifest()
     patch_file_paths()
     patch_proguard()

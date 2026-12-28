@@ -14,6 +14,7 @@ import { StrokeCanvas } from "../components/StrokeCanvas";
 import { ToneHanzi, TonePinyin } from "../components/ToneText";
 import { AudioButton, Badge, ProgressBar } from "../components/ui";
 import { buildExercises, type Exercise } from "../lib/lessonBuilder";
+import { triggerHaptic } from "../lib/native";
 import type {
   ActiveLessonRequest,
   Curriculum,
@@ -109,6 +110,7 @@ export function LessonRunner({
   }, []);
 
   const recordOutcome = useCallback((kind: string, ok: boolean) => {
+    triggerHaptic(ok ? "success" : "error");
     setTotalScorePossible((p) => p + 1);
     if (ok) setTotalScoreCorrect((c) => c + 1);
     setKindStats((prev) => {

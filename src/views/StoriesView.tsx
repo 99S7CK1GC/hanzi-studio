@@ -18,6 +18,7 @@ import {
 import { speakMandarin, stopSpeaking } from "../audio";
 import { AudioButton, Badge, ProgressBar } from "../components/ui";
 import { getStoryCover } from "../lib/artwork";
+import { registerBackHandler } from "../lib/native";
 import type { UserSettings } from "../types";
 
 interface StoryCatalogEntry {
@@ -125,6 +126,26 @@ export function StoriesView({ settings }: StoriesViewProps) {
   const [cardIdx, setCardIdx] = useState(0);
   const [cardFlipped, setCardFlipped] = useState(false);
   const [shuffleSeed, setShuffleSeed] = useState(0);
+
+  useEffect(() => {
+    return registerBackHandler(() => {
+      if (selectedWord) {
+        setSelectedWord(null);
+        return true;
+      }
+      if (flashcardsOpen) {
+        setFlashcardsOpen(false);
+        return true;
+      }
+      if (activeBook) {
+        stopSpeaking();
+        setSpeakingIdx(null);
+        setActiveBook(null);
+        return true;
+      }
+      return false;
+    });
+  }, [selectedWord, flashcardsOpen, activeBook]);
 
   useEffect(() => {
     let alive = true;
